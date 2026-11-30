@@ -1,1 +1,57 @@
+# Raw and processed datasets
+data/raw/
+data/interim/
+data/processed/
+data/clean/
+data/baseline/
+
+# Large data files
+*.parquet
+*.orc
+*.avro
+*.pkl
+*.zip
+*.tar
+*.tar.gz
+
+# Hadoop runtime
+hadoop_runtime/
+namenode/
+datanode/
+logs/
+*.log
+
+# Spark and Hive runtime
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoint/
+checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
 .idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Keep important CSV reports
+!data_manifest.csv
+!reports/data_profile.csv
