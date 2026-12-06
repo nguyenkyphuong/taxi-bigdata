@@ -1,99 +1,64 @@
-# NYC Taxi Big Data Analytics
+# Taxi Big Data — Replication and Improvement
 
-## 1. Project Overview
+Research based on *Big Data Trip Classification on the New York City Taxi and Uber Sensor Network*, DOI: 10.3966/160792642018031902027.
 
-Replication and improvement of the paper:
-**Big Data Trip Classification on the New York City Taxi and Uber Sensor Network (Sun et al., 2018).**
+## Status
+Raw collection and infrastructure acceptance completed. Official V2 release installed; legacy cleanup pending. Official research profiling, preprocessing, baseline classification, improvements and evaluation have not started. Next task: Task 8 — Research Protocol.
 
-The project applies Big Data technologies to process, analyse and classify NYC taxi and Uber trips.
+## Start here
+Open `notebooks/00_bootstrap_environment.ipynb` in Colab, select a High-RAM CPU runtime and execute B0–B7 sequentially. Stop on failure. B0 verifies the official source against `configs/release_manifest.json`; no candidate ZIP upload is required. Same-kernel reuse is supported. Never manually format existing HDFS metadata.
 
-## 2. Dataset
+## Architecture
+One Colab physical VM, three logical workers, ten Hadoop daemons, HDFS replication 2, MapReduce and Spark on YARN, Hive with embedded Derby. Google Drive provides persistent storage. This is not a three-machine cluster.
 
-Period: April – September 2014.
-
-| Service | Files | Records |
+## Raw dataset (April–September 2014)
+| Service | Files | Bytes |
 |---|---:|---:|
-| Yellow Taxi | 97 | 82,375,087 |
-| Green Taxi | 26 | 8,049,224 |
-| Uber | 6 | 4,534,327 |
-| Total | 129 | 94,958,638 |
+| Yellow | 97 | 12014491921 |
+| Green | 26 | 1322450213 |
+| Uber | 6 | 209715627 |
+| Total | 129 | 13546657761 |
 
-Total raw data size: 13.55 GB.
+Source: `data/raw/`; manifest: `data_manifest.csv`; HDFS: `/taxi-bigdata/raw`. Historical row counts are not new profiling results. Raw data remains immutable.
 
-Raw datasets are stored externally on Google Drive.
+## Project layout
+- `src/`, `configs/`: official implementation and policy.
+- `notebooks/`: bootstrap and research workflows.
+- `data/`, `models/`, `benchmarks/`: research inputs and outputs.
+- `docs/`, `reports/`: methodology, technical documentation and evidence.
+- `cache/`: installer and acceptance evidence, not research inputs.
+- `smoke_tests/`: isolated infrastructure tests, not research results.
 
-## 3. Technologies
+## Research rules
+Lock the protocol before profiling; replicate the paper before improvements; distinguish paper-defined methods from implementation assumptions; control leakage; use full accepted datasets for official experiments; sample only for development; record data and configuration fingerprints. Never collect the entire raw dataset to the driver or overwrite raw files. Synthetic accuracy and infrastructure timings are not research results.
 
-- Python
-- Hadoop 3.4.1
-- HDFS
-- YARN
-- Hadoop MapReduce
-- Apache Spark (planned)
-- Apache Hive (planned)
-- Google Colab
+Read `docs/paper_review.md`, `docs/environment_setup.md`, `docs/research_infrastructure.md`, `reports/distributed_acceptance.json` and `reports/environment_release.json`.
 
-## 4. Project Structure
 
-```text
-taxi-bigdata/
-├── configs/
-│   └── hadoop/
-├── data/
-│   └── raw/                 # External storage
-├── docs/
-│   └── schema_mapping.md
-├── notebooks/
-│   └── 04_05_hadoop_profiling.ipynb
-├── reports/
-│   ├── data_profile.csv
-│   └── hadoop_environment.json
-├── data_manifest.csv
-├── .gitignore
-└── README.md
-```
+## Final release acceptance
 
-## 5. Project Progress
+- Architecture version: 2.0.
+- Official Bootstrap release: 2.0.1.
+- Fresh-runtime deployment: PASS.
+- Research shuffle partitions: 101.
+- Full raw recovery: 129/129 files verified.
+- Candidate ZIP runtime dependency: NONE.
+- Research experiments: NOT STARTED.
 
-- [x] Task 1 – Yellow Taxi data
-- [x] Task 2 – Green Taxi data
-- [x] Task 3 – Uber data collection
-- [x] Task 4 – Data profiling and schema mapping
-- [ ] Task 5 – Big Data environment
-- [ ] Task 6 – Data preprocessing
-- [ ] Task 7 – Baseline dataset preparation
+Notebook integrity is verified using ordered cell
+types and source contents, excluding execution
+outputs, counts and mutable metadata.
 
-## 6. Data Profiling Results
+All other protected files retain byte-level SHA256
+verification.
 
-| Metric | Result |
-|---|---:|
-| Total records | 94,958,638 |
-| Malformed records | 0 |
-| GPS flagged records | 2,026,358 |
-| Potential duplicate excess records | 82,998 |
-| Baseline candidates | 92,932,280 |
-| Validation checks | 24/24 PASS |
+The three logical workers share one physical VM.
 
-No raw records were removed during profiling.
+The current release status is recorded in
+reports/environment_release.json and
+reports/migration_acceptance.json.
 
-## 7. Reproduction
+Recovery of non-empty research artifacts after
+complete VM loss has not yet been validated.
 
-1. Mount Google Drive in Google Colab.
-2. Restore Hadoop configuration.
-3. Initialise HDFS and YARN.
-4. Upload raw datasets to HDFS.
-5. Execute the profiling notebook.
-
-## 8. Planned Improvements
-
-- Random Forest classification.
-- Spatial and temporal feature engineering.
-- MapReduce and Spark performance comparison.
-- Historical trip streaming simulation.
-
-## 9. Limitations
-
-- Single-node pseudo-distributed environment.
-- NYC bounding box is an approximate spatial filter.
-- Duplicate candidates are not confirmed duplicate trips.
-- Raw datasets are excluded from Git.
+Next research task: Task 8 — Research Protocol.

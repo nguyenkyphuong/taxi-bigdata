@@ -1,0 +1,81 @@
+{
+  "release_version": "2.0.1",
+  "release_id": "distributed_v2_c5ccda3a164f",
+  "architecture": "MULTI_PROCESS_LOOPBACK",
+  "created_at_utc": "2026-12-06T03:16:44.877198+00:00",
+  "accepted_candidate_sha256": "a6581d871d53ffbfd1ede5373b7860374da0cec78a544abd0c66ef3dcee89c41",
+  "distributed_acceptance_sha256": "478e05909c0b007ec07f7bcbf1232f465b7adf3a40af3bc2b563516b06997249",
+  "files": {
+    "configs/bootstrap_templates.json": {
+      "size_bytes": 4464,
+      "sha256": "8c76b31df7c2ccad35e7d45b3a232d6d366b282a0b500c3e0b66657d6622b0c9"
+    },
+    "configs/spark/resource_policy.json": {
+      "size_bytes": 2747,
+      "sha256": "e0b0470dcab8d8583978d5a06904ebf89288a41dd48f4058de4bd89dbdfab4a2"
+    },
+    "src/_bootstrap_hadoop.py": {
+      "size_bytes": 37739,
+      "sha256": "71b847a7afe6b3ba52cd860e2e6f30d0b2fd7d8a227d4b591d72364eb481900c"
+    },
+    "src/_bootstrap_hive.py": {
+      "size_bytes": 1489,
+      "sha256": "978b075c247b3f0a07e0111ba0ce417b7d39475f3fb22acd9fea315c60780eb8"
+    },
+    "src/_bootstrap_installer.py": {
+      "size_bytes": 15626,
+      "sha256": "73b7a8283c7348b80d2a68ae14ff65ac61a34a2704662b826bbff6b7799d03e5"
+    },
+    "src/_bootstrap_network.py": {
+      "size_bytes": 19671,
+      "sha256": "c5be08aa895708710907e7f44f5636458d425dfb456acd94e04ad22fff1a3135"
+    },
+    "src/_bootstrap_raw.py": {
+      "size_bytes": 28552,
+      "sha256": "d19b035f634d59aa8e136db0241787d576f3cc9e30f84c477485894937571903"
+    },
+    "src/_bootstrap_spark.py": {
+      "size_bytes": 7355,
+      "sha256": "4b934ff882d527a156a30313d6dc0642d8159b7595670b28c78fbf285f02c32e"
+    },
+    "src/_bootstrap_supervisor.py": {
+      "size_bytes": 7640,
+      "sha256": "e9ebe67564533b2207355595b6e8855f6f40953f08b9f66f39f36dfbdf1e7099"
+    },
+    "src/artifact_manager.py": {
+      "size_bytes": 13006,
+      "sha256": "fee1fa130ce2517069dbaada22a7d25e858eb1c11c92ba4cee758d9ebd7d081f"
+    },
+    "src/benchmark.py": {
+      "size_bytes": 20422,
+      "sha256": "bf91dacba006a551404f40b0fc26af5662d3cbe2de474e03ee6f71fe8d683792"
+    },
+    "src/bootstrap.py": {
+      "size_bytes": 14946,
+      "sha256": "2ed346d363b11f3b9bb47b36783fb4fa3f89f5dc53561f08199d256d859514f2"
+    },
+    "src/config_loader.py": {
+      "size_bytes": 15655,
+      "sha256": "17f69624018c126d866eace057d395a20b810cd7d7491cdef029e3f208b95708"
+    },
+    "src/hdfs_artifact_adapter.py": {
+      "size_bytes": 23734,
+      "sha256": "232b66d5e38ca721706eb3e183a7385644f124cfa62409fa54872a4cf03480d1"
+    },
+    "src/hive_artifact_adapter.py": {
+      "size_bytes": 8860,
+      "sha256": "9bcb493ef47108eae211bbbe623f085e4b686bdcf0979c1dd96444e319f01536"
+    },
+    "src/resource_monitor.py": {
+      "size_bytes": 15528,
+      "sha256": "cf40950ad4449282e94c6c9f58d472dcd490d50a7e3c83392d935f89c5284f58"
+    }
+  },
+  "python_modules": 14,
+  "configuration_files": 2,
+  "runtime_logic_modified": false,
+  "parent_release_manifest_sha256": "e964ca9103fbf4a9ab9de541e277823bb81a34031fd98f3666644c6b00a3104f",
+  "patch_scope": "Notebook project integrity hashing only; required protected files must exist",
+  "integrity_logic_modified": true,
+  "patched_at_utc": "2026-12-06T03:51:54.694967+00:00"
+}

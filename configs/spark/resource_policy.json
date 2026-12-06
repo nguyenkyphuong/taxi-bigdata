@@ -1,0 +1,97 @@
+{
+  "benchmark": {
+    "avoid_concurrent_heavy_jobs": true,
+    "freeze_resource_configuration": true,
+    "optimization_status": "Validated starting configuration; not benchmark optimized",
+    "require_equivalent_comparison_resources": true
+  },
+  "deployment": {
+    "fallback_to_local_mode": false,
+    "hard_resource_isolation": false,
+    "method": "MULTI_PROCESS_LOOPBACK",
+    "network_namespace_isolation": false,
+    "physical_hosts": 1,
+    "worker_count": 3
+  },
+  "hdfs": {
+    "block_size_bytes": 134217728,
+    "capacity_source": "UNDERLYING_PHYSICAL_DISK",
+    "checksum_fallback": "HDFS_NATIVE_CLIENT",
+    "checksum_primary": "WEBHDFS_STREAMING",
+    "fallback_on_checksum_mismatch": false,
+    "raw_path": "/taxi-bigdata/raw",
+    "replication": 2,
+    "warehouse_path": "/taxi-bigdata/warehouse"
+  },
+  "hive": {
+    "catalog": "hive",
+    "concurrent_driver_access": false,
+    "external_table_purge": false,
+    "metastore_type": "EMBEDDED_DERBY",
+    "research_database": "taxi_bigdata",
+    "smoke_database": "taxi_smoke_test"
+  },
+  "network": {
+    "fallback_port_range": [
+      21000,
+      29999
+    ],
+    "master_host": "127.0.0.1",
+    "port_strategy": "PREFERRED_WITH_ADAPTIVE_FALLBACK",
+    "worker_hosts": [
+      "127.0.0.2",
+      "127.0.0.3",
+      "127.0.0.4"
+    ]
+  },
+  "policy_version": "2.0",
+  "runtime_requirements": {
+    "gpu_required": false,
+    "minimum_available_ram_gib_before_bootstrap": 36,
+    "minimum_cpu_cores": 8,
+    "minimum_total_ram_gib": 48,
+    "preferred_profile": "HIGH_RAM",
+    "standard_ram_validated": false
+  },
+  "software": {
+    "hadoop_java_major": 11,
+    "hadoop_version": "3.4.1",
+    "hive_version": "2.3.10",
+    "spark_java_major": 17,
+    "spark_version": "4.0.4"
+  },
+  "spark": {
+    "adaptive_query_execution": true,
+    "am_cores": 1,
+    "am_memory_gib": 1,
+    "am_overhead_mb": 512,
+    "deploy_mode": "client",
+    "driver_max_result_size": "512m",
+    "driver_memory_gib": 3,
+    "dynamic_allocation": false,
+    "event_log_enabled": true,
+    "executor_cores": 2,
+    "executor_instances": 2,
+    "executor_memory_gib": 5,
+    "executor_overhead_gib": 1,
+    "input_partition_bytes": 134217728,
+    "master": "yarn",
+    "shuffle_cpu_multiplier": 4,
+    "smoke_shuffle_partitions": 16
+  },
+  "storage": {
+    "cache_allowance_independently_measured": false,
+    "estimated_overhead_fraction": 0.1,
+    "fresh_recovery_cache_allowance_multiplier": 1.0,
+    "minimum_reserve_gib": 30
+  },
+  "yarn": {
+    "maximum_allocation_mb": 8192,
+    "maximum_allocation_vcores": 2,
+    "minimum_allocation_mb": 512,
+    "scheduler_resource_calculator": "DominantResourceCalculator",
+    "worker_count": 3,
+    "worker_memory_mb": 8192,
+    "worker_vcores": 2
+  }
+}

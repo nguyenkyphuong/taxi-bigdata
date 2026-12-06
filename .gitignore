@@ -55,3 +55,53 @@ temp/
 # Keep important CSV reports
 !data_manifest.csv
 !reports/data_profile.csv
+
+# Taxi Big Data — generated and persistent data
+/data/
+/cache/
+/smoke_tests/
+/models/
+/benchmarks/
+
+# Large data and binary artifacts
+*.csv
+!data_manifest.csv
+*.parquet
+*.orc
+*.avro
+*.tar.gz
+*.zip
+*.pkl
+*.joblib
+*.jar
+*.pdf
+*.xlsx
+*.xlsm
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# IDE and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Runtime outputs
+*.log
+metastore_db/
+derby.log
+spark-warehouse/
+spark-events/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
