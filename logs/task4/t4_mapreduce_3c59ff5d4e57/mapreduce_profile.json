@@ -1,0 +1,2771 @@
+{
+  "status": "PASS",
+  "engine": "Hadoop MapReduce",
+  "framework": "yarn",
+  "application_id": "application_1796633147190_0003",
+  "manifest_sha256": "27237e288c78d1d68175886b31f702c006c08870a6dcd92c15ff63140ec1ec1a",
+  "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+  "files_profiled": 129,
+  "schema_variants": 4,
+  "total_rows": 94958638,
+  "expected_rows": 94958638,
+  "core_service_month_pairs": 18,
+  "timezone": "America/New_York",
+  "timestamp_semantics": "local wall clock",
+  "file_profile": [
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_01_02.csv",
+      "service": "green",
+      "outside_diagnostic_bbox": 1,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 74221,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 108
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_03_04.csv",
+      "service": "green",
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "zero_coordinate": 173,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 93664
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_05_06.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 104335,
+      "missing_longitude": 0,
+      "outside_diagnostic_bbox": 0,
+      "zero_coordinate": 136,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_07_16.csv",
+      "service": "green",
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 419311,
+      "invalid_coordinate": 0,
+      "outside_diagnostic_bbox": 3,
+      "zero_coordinate": 761,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_17_26.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 3,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 830,
+      "invalid_timestamp": 0,
+      "row_count": 446658
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_27_30.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "row_count": 170966,
+      "zero_coordinate": 312,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_01_10.csv",
+      "service": "green",
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 477127,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 8,
+      "zero_coordinate": 928,
+      "malformed": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_11_20.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 8,
+      "zero_coordinate": 970,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 445168
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_21_30.csv",
+      "service": "green",
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 844,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "row_count": 439282,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 7
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_31_31.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "zero_coordinate": 97,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 59926,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 4
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_01_10.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 8,
+      "row_count": 439334,
+      "zero_coordinate": 936
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_11_15.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 244757,
+      "invalid_timestamp": 0,
+      "outside_diagnostic_bbox": 2,
+      "zero_coordinate": 488,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_16_20.csv",
+      "service": "green",
+      "out_of_scope_time": 0,
+      "row_count": 207358,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "zero_coordinate": 395,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 6
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_21_30.csv",
+      "service": "green",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 6,
+      "row_count": 446310,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "zero_coordinate": 920
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_01_10.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "row_count": 401389,
+      "zero_coordinate": 919,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 6
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_11_20.csv",
+      "service": "green",
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 442152,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 936,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 2
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_21_30.csv",
+      "service": "green",
+      "missing_latitude": 0,
+      "zero_coordinate": 758,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 13,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 388889
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_31_31.csv",
+      "service": "green",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 1,
+      "row_count": 41543,
+      "zero_coordinate": 72,
+      "missing_latitude": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_01_10.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 6,
+      "zero_coordinate": 816,
+      "out_of_scope_time": 0,
+      "row_count": 454276,
+      "missing_latitude": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_11_20.csv",
+      "service": "green",
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 404586,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "outside_diagnostic_bbox": 5,
+      "zero_coordinate": 597
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_21_25.csv",
+      "service": "green",
+      "malformed": 0,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 222241,
+      "zero_coordinate": 277,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 2
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_26_30.csv",
+      "service": "green",
+      "malformed": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 4,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 215431,
+      "zero_coordinate": 311,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_31_31.csv",
+      "service": "green",
+      "out_of_scope_time": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 1,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "row_count": 48407,
+      "zero_coordinate": 57
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_09/green_taxi_2014_09_01_10.csv",
+      "service": "green",
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 428983,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 3,
+      "zero_coordinate": 652,
+      "invalid_coordinate": 0,
+      "malformed": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_09/green_taxi_2014_09_11_20.csv",
+      "service": "green",
+      "outside_diagnostic_bbox": 2,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 615,
+      "out_of_scope_time": 0,
+      "row_count": 483522
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_09/green_taxi_2014_09_21_30.csv",
+      "service": "green",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "missing_latitude": 0,
+      "row_count": 449388,
+      "zero_coordinate": 600,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 20
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-apr14.csv",
+      "service": "uber",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 0,
+      "out_of_scope_time": 0,
+      "row_count": 564516,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 9
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-aug14.csv",
+      "service": "uber",
+      "out_of_scope_time": 0,
+      "zero_coordinate": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 69,
+      "row_count": 829275,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-jul14.csv",
+      "service": "uber",
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 68,
+      "row_count": 796121,
+      "zero_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-jun14.csv",
+      "service": "uber",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 9,
+      "zero_coordinate": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "missing_latitude": 0,
+      "row_count": 663844
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-may14.csv",
+      "service": "uber",
+      "outside_diagnostic_bbox": 12,
+      "zero_coordinate": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 652435
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-sep14.csv",
+      "service": "uber",
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 24,
+      "row_count": 1028136,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_01.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "row_count": 462503,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 7,
+      "zero_coordinate": 6862
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_02.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "row_count": 483841,
+      "zero_coordinate": 7411,
+      "out_of_scope_time": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 12
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_03.csv",
+      "service": "yellow",
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "row_count": 499912,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 16,
+      "zero_coordinate": 8179
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_04.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 8246,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 10,
+      "row_count": 544519
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_05_06.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "zero_coordinate": 16549,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 20,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 1018442
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_07_08.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 927632,
+      "outside_diagnostic_bbox": 29,
+      "zero_coordinate": 14587
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_09_10.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 17950,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 29,
+      "row_count": 983533
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_11.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 506025,
+      "zero_coordinate": 8806,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 13,
+      "malformed": 0,
+      "missing_latitude": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_12.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 8,
+      "row_count": 540202,
+      "zero_coordinate": 9395,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_13.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 8529,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "outside_diagnostic_bbox": 19,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "row_count": 472041
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_14.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "row_count": 419268,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 12,
+      "zero_coordinate": 7331,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_15.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 481424,
+      "outside_diagnostic_bbox": 18,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 9880
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_16_17.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "zero_coordinate": 24378,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 37,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 1003853
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_18_19.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 39,
+      "row_count": 998809,
+      "zero_coordinate": 23535,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "malformed": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_20.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 10,
+      "row_count": 429066,
+      "zero_coordinate": 10837
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_21_25.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "outside_diagnostic_bbox": 72,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "row_count": 2417427,
+      "zero_coordinate": 57652,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_26_27.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 23503,
+      "invalid_coordinate": 1,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 34,
+      "row_count": 1013300
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_28_29.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 919393,
+      "zero_coordinate": 22066,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 41
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_30_30.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 31,
+      "row_count": 497569,
+      "zero_coordinate": 11380
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_01_02.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 33,
+      "zero_coordinate": 21502,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 1009676
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_03_04.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 23561,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 31,
+      "row_count": 1019852
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_05_06.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "outside_diagnostic_bbox": 21,
+      "row_count": 944587,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 22835
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_07_08.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 992656,
+      "zero_coordinate": 23575,
+      "outside_diagnostic_bbox": 17
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_09_10.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 1051473,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 22957,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 62
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_11_12.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "row_count": 891612,
+      "zero_coordinate": 20527,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 39
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_13_14.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 27,
+      "zero_coordinate": 23435,
+      "missing_latitude": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 939710
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_15_16.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 1010837,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 36,
+      "zero_coordinate": 23190
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_17_18.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 38,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 980763,
+      "zero_coordinate": 25550
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_19_20.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 27,
+      "row_count": 925122,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 23903
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_21_22.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 56,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "zero_coordinate": 23312,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 973241
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_23_24.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "row_count": 909170,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 31,
+      "zero_coordinate": 21640,
+      "malformed": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_25_26.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 36,
+      "zero_coordinate": 16132,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 714246,
+      "invalid_coordinate": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_27_28.csv",
+      "service": "yellow",
+      "invalid_coordinate": 28,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 30,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 905389,
+      "zero_coordinate": 21825
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_29_30.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 11,
+      "outside_diagnostic_bbox": 34,
+      "row_count": 993716,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 25282
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_31_31.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 13126,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 16,
+      "row_count": 511991,
+      "invalid_coordinate": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_01_02.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 27,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "missing_longitude": 0,
+      "row_count": 863285,
+      "zero_coordinate": 23202
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_03_04.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "row_count": 945018,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "zero_coordinate": 24724,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 21
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_05_06.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 21,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "row_count": 996864,
+      "zero_coordinate": 26722,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_07_08.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "zero_coordinate": 24857,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 26,
+      "row_count": 939012
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_09_10.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "zero_coordinate": 22692,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 26,
+      "row_count": 903776,
+      "missing_longitude": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_11_12.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 24084,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 22,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "row_count": 976076
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_13_14.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 26,
+      "row_count": 984127,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 25887
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_15_16.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 18,
+      "row_count": 837592,
+      "zero_coordinate": 21958,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_17_18.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 28,
+      "zero_coordinate": 24172,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "row_count": 922035
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_19_20.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 30,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 972652,
+      "zero_coordinate": 25986,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_21_22.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 21,
+      "zero_coordinate": 25088,
+      "invalid_coordinate": 1,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 904166
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_23_24.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 20,
+      "row_count": 855083,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 22976
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_25_26.csv",
+      "service": "yellow",
+      "outside_diagnostic_bbox": 24,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "out_of_scope_time": 0,
+      "row_count": 954973,
+      "zero_coordinate": 24443
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_27_28.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 946173,
+      "invalid_coordinate": 1,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 30,
+      "zero_coordinate": 25022,
+      "malformed": 0,
+      "missing_latitude": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_29_30.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 13,
+      "row_count": 812197,
+      "zero_coordinate": 21747,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_01_02.csv",
+      "service": "yellow",
+      "outside_diagnostic_bbox": 17,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 22921,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 885166
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_03_04.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 727112,
+      "zero_coordinate": 18897,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 23,
+      "invalid_coordinate": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_05_06.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 20,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 621848,
+      "zero_coordinate": 15978
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_07_08.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "row_count": 813307,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 18,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 22259
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_09_10.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 18,
+      "row_count": 904582,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 25051
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_11_12.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "row_count": 905687,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 19,
+      "zero_coordinate": 24391,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_13_14.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "missing_longitude": 0,
+      "row_count": 826886,
+      "zero_coordinate": 21938,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 25
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_15_16.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "missing_longitude": 0,
+      "zero_coordinate": 24180,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 30,
+      "out_of_scope_time": 0,
+      "row_count": 885808
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_17_18.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "outside_diagnostic_bbox": 34,
+      "row_count": 917370,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 25501
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_19_20.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "outside_diagnostic_bbox": 24,
+      "row_count": 843925,
+      "zero_coordinate": 22142
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_21_22.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 846236,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_timestamp": 0,
+      "outside_diagnostic_bbox": 37,
+      "zero_coordinate": 22084
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_23_24.csv",
+      "service": "yellow",
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 38,
+      "row_count": 928423,
+      "zero_coordinate": 24777,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_25_26.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "zero_coordinate": 24244,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 19,
+      "row_count": 909881
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_27_28.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 772681,
+      "zero_coordinate": 19681,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 12
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_29_30.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "zero_coordinate": 23945,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 22,
+      "row_count": 863938
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_31_31.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 11,
+      "row_count": 453515,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 12443,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_01_02.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "row_count": 893524,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 19,
+      "zero_coordinate": 23050
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_03_04.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 32,
+      "row_count": 790636,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 19924
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_05_06.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "zero_coordinate": 22582,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 29,
+      "row_count": 861751
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_07_08.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 892428,
+      "zero_coordinate": 23471,
+      "outside_diagnostic_bbox": 31,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_09_10.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 25,
+      "zero_coordinate": 20694,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 792438
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_11_12.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "row_count": 790791,
+      "zero_coordinate": 20504,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 35,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_13_14.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 873680,
+      "missing_latitude": 0,
+      "outside_diagnostic_bbox": 29,
+      "zero_coordinate": 22456
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_15_16.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 863501,
+      "invalid_coordinate": 0,
+      "outside_diagnostic_bbox": 25,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 23290
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_17_18.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 756802,
+      "zero_coordinate": 20066,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 15
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_19_20.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 21509,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 30,
+      "row_count": 828386
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_21_22.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_timestamp": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 861478,
+      "zero_coordinate": 23011,
+      "missing_longitude": 0,
+      "outside_diagnostic_bbox": 32
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_23_24.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 32,
+      "zero_coordinate": 20279,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 766726
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_25_26.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "row_count": 747264,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 35,
+      "zero_coordinate": 19994
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_27_28.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 15,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "row_count": 830259,
+      "zero_coordinate": 23285,
+      "invalid_coordinate": 0,
+      "missing_longitude": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_29_30.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 19,
+      "row_count": 786824,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "zero_coordinate": 22632
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_31_31.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "missing_longitude": 0,
+      "outside_diagnostic_bbox": 8,
+      "row_count": 352389,
+      "zero_coordinate": 9446,
+      "invalid_timestamp": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_01_02.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "missing_latitude": 0,
+      "row_count": 727490,
+      "zero_coordinate": 20343,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 10
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_03_04.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "zero_coordinate": 25679,
+      "malformed": 0,
+      "outside_diagnostic_bbox": 25,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 910540
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_05_06.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "missing_latitude": 0,
+      "row_count": 999814,
+      "zero_coordinate": 28411,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 35
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_07_08.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 36,
+      "row_count": 876570,
+      "missing_latitude": 0,
+      "zero_coordinate": 24854
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_09_10.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 24,
+      "row_count": 917355,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "zero_coordinate": 20291
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_11_12.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 21,
+      "missing_latitude": 0,
+      "row_count": 965536,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 15282
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_13_14.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "zero_coordinate": 15592,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 24,
+      "row_count": 964350
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_15_16.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 20,
+      "row_count": 869598,
+      "zero_coordinate": 14605,
+      "out_of_scope_time": 0
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_17_18.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "zero_coordinate": 15022,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "row_count": 915574,
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 23
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_19_20.csv",
+      "service": "yellow",
+      "out_of_scope_time": 0,
+      "row_count": 981410,
+      "zero_coordinate": 15984,
+      "missing_latitude": 0,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 45
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_21_22.csv",
+      "service": "yellow",
+      "missing_latitude": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "row_count": 796609,
+      "invalid_coordinate": 0,
+      "out_of_scope_time": 0,
+      "outside_diagnostic_bbox": 17,
+      "zero_coordinate": 12579
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_23_24.csv",
+      "service": "yellow",
+      "invalid_timestamp": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 17,
+      "row_count": 817893,
+      "missing_latitude": 0,
+      "out_of_scope_time": 0,
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "zero_coordinate": 13236
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_25_26.csv",
+      "service": "yellow",
+      "invalid_coordinate": 0,
+      "malformed": 0,
+      "out_of_scope_time": 0,
+      "row_count": 874801,
+      "zero_coordinate": 13811,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "outside_diagnostic_bbox": 27
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_27_28.csv",
+      "service": "yellow",
+      "outside_diagnostic_bbox": 19,
+      "zero_coordinate": 13970,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "malformed": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "out_of_scope_time": 0,
+      "row_count": 920741
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_29_30.csv",
+      "service": "yellow",
+      "malformed": 0,
+      "outside_diagnostic_bbox": 21,
+      "row_count": 835735,
+      "zero_coordinate": 12666,
+      "invalid_coordinate": 0,
+      "invalid_timestamp": 0,
+      "missing_latitude": 0,
+      "missing_longitude": 0,
+      "missing_timestamp": 0,
+      "out_of_scope_time": 0
+    }
+  ],
+  "monthly_profile": [
+    {
+      "service": "green",
+      "pickup_month": "2014-05",
+      "count": 1421503
+    },
+    {
+      "service": "green",
+      "pickup_month": "2014-08",
+      "count": 1344941
+    },
+    {
+      "service": "uber",
+      "pickup_month": "2014-04",
+      "count": 564516
+    },
+    {
+      "service": "uber",
+      "pickup_month": "2014-07",
+      "count": 796121
+    },
+    {
+      "service": "yellow",
+      "pickup_month": "2014-05",
+      "count": 14774041
+    },
+    {
+      "service": "yellow",
+      "pickup_month": "2014-08",
+      "count": 12688877
+    },
+    {
+      "service": "green",
+      "pickup_month": "2014-06",
+      "count": 1337759
+    },
+    {
+      "service": "green",
+      "pickup_month": "2014-09",
+      "count": 1361893
+    },
+    {
+      "service": "uber",
+      "pickup_month": "2014-05",
+      "count": 652435
+    },
+    {
+      "service": "uber",
+      "pickup_month": "2014-08",
+      "count": 829275
+    },
+    {
+      "service": "yellow",
+      "pickup_month": "2014-06",
+      "count": 13813029
+    },
+    {
+      "service": "yellow",
+      "pickup_month": "2014-09",
+      "count": 13374016
+    },
+    {
+      "service": "green",
+      "pickup_month": "2014-04",
+      "count": 1309155
+    },
+    {
+      "service": "green",
+      "pickup_month": "2014-07",
+      "count": 1273973
+    },
+    {
+      "service": "uber",
+      "pickup_month": "2014-06",
+      "count": 663844
+    },
+    {
+      "service": "uber",
+      "pickup_month": "2014-09",
+      "count": 1028136
+    },
+    {
+      "service": "yellow",
+      "pickup_month": "2014-04",
+      "count": 14618759
+    },
+    {
+      "service": "yellow",
+      "pickup_month": "2014-07",
+      "count": 13106365
+    }
+  ],
+  "quality_reasons": [
+    {
+      "service": "yellow",
+      "primary_quality_reason": "INVALID_COORDINATE",
+      "count": 42
+    },
+    {
+      "service": "yellow",
+      "primary_quality_reason": "ZERO_COORDINATE",
+      "count": 1961938
+    },
+    {
+      "service": "green",
+      "primary_quality_reason": "CORE_VALID",
+      "count": 8034716
+    },
+    {
+      "service": "green",
+      "primary_quality_reason": "ZERO_COORDINATE",
+      "count": 14508
+    },
+    {
+      "service": "uber",
+      "primary_quality_reason": "CORE_VALID",
+      "count": 4534327
+    },
+    {
+      "service": "yellow",
+      "primary_quality_reason": "CORE_VALID",
+      "count": 80413107
+    }
+  ],
+  "missing_profile": [
+    {
+      "service": "green",
+      "field": "trip_type",
+      "count": 84118
+    },
+    {
+      "service": "yellow",
+      "field": "extra",
+      "count": 82375087
+    },
+    {
+      "service": "green",
+      "field": "ehail_fee",
+      "count": 8049224
+    },
+    {
+      "service": "yellow",
+      "field": "store_and_fwd_flag",
+      "count": 42114351
+    }
+  ],
+  "parser_diagnostics": [
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_27_30.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_01_10.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_11_20.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_21_30.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_05/green_taxi_2014_05_31_31.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_16_20.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_11_20.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_21_30.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_31_31.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_26_30.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_09/green_taxi_2014_09_21_30.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-apr14.csv",
+      "service": "uber",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-jul14.csv",
+      "service": "uber",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-jun14.csv",
+      "service": "uber",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-may14.csv",
+      "service": "uber",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_05_06.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_12.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_14.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_16_17.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_28_29.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_01_02.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_13_14.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_23_24.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_25_26.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_31_31.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_05_06.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_07_08.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_09_10.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_17_18.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_19_20.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_21_22.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_03_04.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_13_14.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_15_16.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_25_26.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_29_30.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_07_08.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_09_10.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_11_12.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_21_22.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_23_24.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_03_04.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_15_16.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_19_20.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_27_28.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_29_30.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_01_02.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_03_04.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_05_06.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_07_16.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_04/green_taxi_2014_04_17_26.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_11_15.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_21_30.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_07/green_taxi_2014_07_01_10.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_21_25.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_09/green_taxi_2014_09_01_10.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_09/green_taxi_2014_09_11_20.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-sep14.csv",
+      "service": "uber",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_01.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_03.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_20.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_21_25.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_26_27.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_07_08.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_09_10.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_11_12.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_17_18.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_21_22.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_03_04.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_15_16.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_25_26.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_27_28.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_29_30.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_01_02.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_07_08.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_11_12.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_23_24.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_31_31.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_05_06.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_15_16.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_17_18.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_19_20.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_27_28.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_29_30.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_01_02.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_13_14.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_23_24.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_25_26.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_06/green_taxi_2014_06_01_10.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_01_10.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_11_20.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/green/green_taxi_2014_08/green_taxi_2014_08_31_31.csv",
+      "service": "green",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/uber/uber-raw-data-aug14.csv",
+      "service": "uber",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_02.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_04.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_07_08.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_09_10.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_11.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_13.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_15.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_18_19.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_04/yellow_taxi_2014_04_30_30.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_03_04.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_05_06.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_15_16.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_19_20.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_27_28.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_05/yellow_taxi_2014_05_29_30.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_01_02.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_11_12.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_13_14.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_06/yellow_taxi_2014_06_23_24.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_05_06.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_09_10.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_17_18.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_19_20.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_21_22.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_07/yellow_taxi_2014_07_27_28.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_01_02.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_03_04.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_13_14.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_25_26.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_08/yellow_taxi_2014_08_31_31.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_05_06.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_07_08.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_09_10.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_11_12.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_17_18.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    },
+    {
+      "hdfs_path": "/taxi-bigdata/raw/yellow/yellow_taxi_2014_09/yellow_taxi_2014_09_21_22.csv",
+      "service": "yellow",
+      "metric": "headers_skipped",
+      "count": 1
+    }
+  ],
+  "missing_files": [],
+  "unexpected_files": [],
+  "count_mismatches": [],
+  "spark_comparison": {
+    "common_metrics": [
+      "row_count",
+      "malformed",
+      "missing_timestamp",
+      "invalid_timestamp",
+      "out_of_scope_time",
+      "missing_latitude",
+      "missing_longitude",
+      "invalid_coordinate",
+      "zero_coordinate",
+      "outside_diagnostic_bbox"
+    ],
+    "file_metric_mismatches": [],
+    "monthly_mismatches": [],
+    "quality_mismatches": [],
+    "missing_value_mismatches": [],
+    "headers_skipped": 129,
+    "parser_column_mismatches": 0
+  },
+  "submit_wall_seconds": 1140.7286819080005,
+  "raw_data_modified": false,
+  "records_removed": 0
+}

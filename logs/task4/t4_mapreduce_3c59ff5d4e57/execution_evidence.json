@@ -1,0 +1,595 @@
+{
+  "run_id": "t4_mapreduce_3c59ff5d4e57",
+  "application": {
+    "application_id": "application_1796633147190_0003",
+    "application_name": "t4_mapreduce_3c59ff5d4e57",
+    "application_type": "MAPREDUCE",
+    "yarn_state": "FINISHED",
+    "yarn_final_status": "SUCCEEDED",
+    "yarn_elapsed_ms": 1133742,
+    "yarn_memory_seconds": 8355289,
+    "yarn_vcore_seconds": 6621,
+    "registration_404_count": 0,
+    "log_path": "/content/t4_mapreduce_3c59ff5d4e57/mapreduce_execution.log"
+  },
+  "job_id": "job_1796633147190_0003",
+  "job_history": {
+    "job": {
+      "job": {
+        "submitTime": 1796635841276,
+        "startTime": 1796635848564,
+        "finishTime": 1796636974793,
+        "id": "job_1796633147190_0003",
+        "name": "t4_mapreduce_3c59ff5d4e57",
+        "queue": "root.default",
+        "user": "root",
+        "state": "SUCCEEDED",
+        "mapsTotal": 142,
+        "mapsCompleted": 142,
+        "reducesTotal": 3,
+        "reducesCompleted": 3,
+        "uberized": false,
+        "diagnostics": "",
+        "avgMapTime": 27917,
+        "avgReduceTime": 361,
+        "avgShuffleTime": 485988,
+        "avgMergeTime": 29,
+        "failedReduceAttempts": 0,
+        "killedReduceAttempts": 0,
+        "successfulReduceAttempts": 3,
+        "failedMapAttempts": 0,
+        "killedMapAttempts": 0,
+        "successfulMapAttempts": 142
+      }
+    },
+    "counters": {
+      "jobCounters": {
+        "id": "job_1796633147190_0003",
+        "counterGroup": [
+          {
+            "counterGroupName": "org.apache.hadoop.mapreduce.FileSystemCounter",
+            "counter": [
+              {
+                "name": "FILE_BYTES_READ",
+                "totalCounterValue": 211391,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 211391
+              },
+              {
+                "name": "FILE_BYTES_WRITTEN",
+                "totalCounterValue": 47868895,
+                "mapCounterValue": 46676219,
+                "reduceCounterValue": 1192676
+              },
+              {
+                "name": "FILE_READ_OPS",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "FILE_LARGE_READ_OPS",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "FILE_WRITE_OPS",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "HDFS_BYTES_READ",
+                "totalCounterValue": 13548382437,
+                "mapCounterValue": 13548382437,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "HDFS_BYTES_WRITTEN",
+                "totalCounterValue": 163275,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 163275
+              },
+              {
+                "name": "HDFS_READ_OPS",
+                "totalCounterValue": 441,
+                "mapCounterValue": 426,
+                "reduceCounterValue": 15
+              },
+              {
+                "name": "HDFS_LARGE_READ_OPS",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "HDFS_WRITE_OPS",
+                "totalCounterValue": 6,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 6
+              },
+              {
+                "name": "HDFS_BYTES_READ_EC",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              }
+            ]
+          },
+          {
+            "counterGroupName": "org.apache.hadoop.mapreduce.JobCounter",
+            "counter": [
+              {
+                "name": "TOTAL_LAUNCHED_MAPS",
+                "totalCounterValue": 142,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "TOTAL_LAUNCHED_REDUCES",
+                "totalCounterValue": 3,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "DATA_LOCAL_MAPS",
+                "totalCounterValue": 121,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "RACK_LOCAL_MAPS",
+                "totalCounterValue": 21,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "SLOTS_MILLIS_MAPS",
+                "totalCounterValue": 7928704,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "SLOTS_MILLIS_REDUCES",
+                "totalCounterValue": 5836548,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MILLIS_MAPS",
+                "totalCounterValue": 3964352,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MILLIS_REDUCES",
+                "totalCounterValue": 1459137,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "VCORES_MILLIS_MAPS",
+                "totalCounterValue": 3964352,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "VCORES_MILLIS_REDUCES",
+                "totalCounterValue": 1459137,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MB_MILLIS_MAPS",
+                "totalCounterValue": 4059496448,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MB_MILLIS_REDUCES",
+                "totalCounterValue": 2988312576,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              }
+            ]
+          },
+          {
+            "counterGroupName": "org.apache.hadoop.mapreduce.TaskCounter",
+            "counter": [
+              {
+                "name": "MAP_INPUT_RECORDS",
+                "totalCounterValue": 94958767,
+                "mapCounterValue": 94958767,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MAP_OUTPUT_RECORDS",
+                "totalCounterValue": 2249,
+                "mapCounterValue": 2249,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MAP_OUTPUT_BYTES",
+                "totalCounterValue": 206875,
+                "mapCounterValue": 206875,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MAP_OUTPUT_MATERIALIZED_BYTES",
+                "totalCounterValue": 213929,
+                "mapCounterValue": 213929,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "SPLIT_RAW_BYTES",
+                "totalCounterValue": 20740,
+                "mapCounterValue": 20740,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "COMBINE_INPUT_RECORDS",
+                "totalCounterValue": 2249,
+                "mapCounterValue": 2249,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "COMBINE_OUTPUT_RECORDS",
+                "totalCounterValue": 2249,
+                "mapCounterValue": 2249,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "REDUCE_INPUT_GROUPS",
+                "totalCounterValue": 1447,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 1447
+              },
+              {
+                "name": "REDUCE_SHUFFLE_BYTES",
+                "totalCounterValue": 213929,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 213929
+              },
+              {
+                "name": "REDUCE_INPUT_RECORDS",
+                "totalCounterValue": 2249,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 2249
+              },
+              {
+                "name": "REDUCE_OUTPUT_RECORDS",
+                "totalCounterValue": 1447,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 1447
+              },
+              {
+                "name": "SPILLED_RECORDS",
+                "totalCounterValue": 4498,
+                "mapCounterValue": 2249,
+                "reduceCounterValue": 2249
+              },
+              {
+                "name": "SHUFFLED_MAPS",
+                "totalCounterValue": 426,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 426
+              },
+              {
+                "name": "FAILED_SHUFFLE",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MERGED_MAP_OUTPUTS",
+                "totalCounterValue": 426,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 426
+              },
+              {
+                "name": "GC_TIME_MILLIS",
+                "totalCounterValue": 5599,
+                "mapCounterValue": 5486,
+                "reduceCounterValue": 113
+              },
+              {
+                "name": "CPU_MILLISECONDS",
+                "totalCounterValue": 3369470,
+                "mapCounterValue": 3356510,
+                "reduceCounterValue": 12960
+              },
+              {
+                "name": "PHYSICAL_MEMORY_BYTES",
+                "totalCounterValue": 54051004416,
+                "mapCounterValue": 53154439168,
+                "reduceCounterValue": 896565248
+              },
+              {
+                "name": "VIRTUAL_MEMORY_BYTES",
+                "totalCounterValue": 351987187712,
+                "mapCounterValue": 343061483520,
+                "reduceCounterValue": 8925704192
+              },
+              {
+                "name": "COMMITTED_HEAP_BYTES",
+                "totalCounterValue": 78808875008,
+                "mapCounterValue": 76235669504,
+                "reduceCounterValue": 2573205504
+              },
+              {
+                "name": "MAP_PHYSICAL_MEMORY_BYTES_MAX",
+                "totalCounterValue": 415805440,
+                "mapCounterValue": 415805440,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "MAP_VIRTUAL_MEMORY_BYTES_MAX",
+                "totalCounterValue": 2446888960,
+                "mapCounterValue": 2446888960,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "REDUCE_PHYSICAL_MEMORY_BYTES_MAX",
+                "totalCounterValue": 331513856,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 331513856
+              },
+              {
+                "name": "REDUCE_VIRTUAL_MEMORY_BYTES_MAX",
+                "totalCounterValue": 2979737600,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 2979737600
+              }
+            ]
+          },
+          {
+            "counterGroupName": "Shuffle Errors",
+            "counter": [
+              {
+                "name": "BAD_ID",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "CONNECTION",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "IO_ERROR",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "WRONG_LENGTH",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "WRONG_MAP",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              },
+              {
+                "name": "WRONG_REDUCE",
+                "totalCounterValue": 0,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 0
+              }
+            ]
+          },
+          {
+            "counterGroupName": "org.apache.hadoop.mapreduce.lib.input.FileInputFormatCounter",
+            "counter": [
+              {
+                "name": "BYTES_READ",
+                "totalCounterValue": 13548361697,
+                "mapCounterValue": 13548361697,
+                "reduceCounterValue": 0
+              }
+            ]
+          },
+          {
+            "counterGroupName": "org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter",
+            "counter": [
+              {
+                "name": "BYTES_WRITTEN",
+                "totalCounterValue": 163275,
+                "mapCounterValue": 0,
+                "reduceCounterValue": 163275
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "job_history_error": null,
+  "resource_monitor": {
+    "status": "COMPLETED",
+    "sample_count": 1141,
+    "sampling_errors": [],
+    "cpu_mean_percent": 61.19377738825592,
+    "cpu_peak_sampled_percent": 99.9,
+    "physical_ram_peak_sampled_bytes": 34292408320,
+    "physical_ram_min_available_bytes": 20457984000,
+    "disk_used_delta_bytes": 22900736,
+    "yarn_allocated_memory_peak_mb": 9216,
+    "yarn_allocated_vcores_peak": 6,
+    "yarn_allocated_containers_peak": 6,
+    "daemon_rss_sum_peak_sampled_bytes": 6637682688,
+    "container_rss_sum_peak_sampled_bytes": 2528161792,
+    "observed_container_ids": [
+      "container_1796633147190_0003_01_000001",
+      "container_1796633147190_0003_01_000002",
+      "container_1796633147190_0003_01_000003",
+      "container_1796633147190_0003_01_000004",
+      "container_1796633147190_0003_01_000005",
+      "container_1796633147190_0003_01_000006",
+      "container_1796633147190_0003_01_000007",
+      "container_1796633147190_0003_01_000008",
+      "container_1796633147190_0003_01_000009",
+      "container_1796633147190_0003_01_000010",
+      "container_1796633147190_0003_01_000011",
+      "container_1796633147190_0003_01_000012",
+      "container_1796633147190_0003_01_000013",
+      "container_1796633147190_0003_01_000014",
+      "container_1796633147190_0003_01_000015",
+      "container_1796633147190_0003_01_000016",
+      "container_1796633147190_0003_01_000017",
+      "container_1796633147190_0003_01_000018",
+      "container_1796633147190_0003_01_000019",
+      "container_1796633147190_0003_01_000020",
+      "container_1796633147190_0003_01_000021",
+      "container_1796633147190_0003_01_000022",
+      "container_1796633147190_0003_01_000023",
+      "container_1796633147190_0003_01_000024",
+      "container_1796633147190_0003_01_000025",
+      "container_1796633147190_0003_01_000026",
+      "container_1796633147190_0003_01_000027",
+      "container_1796633147190_0003_01_000028",
+      "container_1796633147190_0003_01_000029",
+      "container_1796633147190_0003_01_000030",
+      "container_1796633147190_0003_01_000031",
+      "container_1796633147190_0003_01_000032",
+      "container_1796633147190_0003_01_000033",
+      "container_1796633147190_0003_01_000034",
+      "container_1796633147190_0003_01_000035",
+      "container_1796633147190_0003_01_000036",
+      "container_1796633147190_0003_01_000037",
+      "container_1796633147190_0003_01_000038",
+      "container_1796633147190_0003_01_000039",
+      "container_1796633147190_0003_01_000040",
+      "container_1796633147190_0003_01_000041",
+      "container_1796633147190_0003_01_000042",
+      "container_1796633147190_0003_01_000043",
+      "container_1796633147190_0003_01_000044",
+      "container_1796633147190_0003_01_000045",
+      "container_1796633147190_0003_01_000046",
+      "container_1796633147190_0003_01_000047",
+      "container_1796633147190_0003_01_000048",
+      "container_1796633147190_0003_01_000049",
+      "container_1796633147190_0003_01_000050",
+      "container_1796633147190_0003_01_000051",
+      "container_1796633147190_0003_01_000052",
+      "container_1796633147190_0003_01_000053",
+      "container_1796633147190_0003_01_000054",
+      "container_1796633147190_0003_01_000055",
+      "container_1796633147190_0003_01_000056",
+      "container_1796633147190_0003_01_000057",
+      "container_1796633147190_0003_01_000058",
+      "container_1796633147190_0003_01_000059",
+      "container_1796633147190_0003_01_000060",
+      "container_1796633147190_0003_01_000061",
+      "container_1796633147190_0003_01_000062",
+      "container_1796633147190_0003_01_000063",
+      "container_1796633147190_0003_01_000064",
+      "container_1796633147190_0003_01_000065",
+      "container_1796633147190_0003_01_000066",
+      "container_1796633147190_0003_01_000067",
+      "container_1796633147190_0003_01_000068",
+      "container_1796633147190_0003_01_000069",
+      "container_1796633147190_0003_01_000070",
+      "container_1796633147190_0003_01_000071",
+      "container_1796633147190_0003_01_000072",
+      "container_1796633147190_0003_01_000073",
+      "container_1796633147190_0003_01_000074",
+      "container_1796633147190_0003_01_000075",
+      "container_1796633147190_0003_01_000076",
+      "container_1796633147190_0003_01_000077",
+      "container_1796633147190_0003_01_000078",
+      "container_1796633147190_0003_01_000079",
+      "container_1796633147190_0003_01_000080",
+      "container_1796633147190_0003_01_000081",
+      "container_1796633147190_0003_01_000082",
+      "container_1796633147190_0003_01_000083",
+      "container_1796633147190_0003_01_000084",
+      "container_1796633147190_0003_01_000085",
+      "container_1796633147190_0003_01_000086",
+      "container_1796633147190_0003_01_000087",
+      "container_1796633147190_0003_01_000088",
+      "container_1796633147190_0003_01_000089",
+      "container_1796633147190_0003_01_000090",
+      "container_1796633147190_0003_01_000091",
+      "container_1796633147190_0003_01_000092",
+      "container_1796633147190_0003_01_000093",
+      "container_1796633147190_0003_01_000094",
+      "container_1796633147190_0003_01_000095",
+      "container_1796633147190_0003_01_000096",
+      "container_1796633147190_0003_01_000097",
+      "container_1796633147190_0003_01_000098",
+      "container_1796633147190_0003_01_000099",
+      "container_1796633147190_0003_01_000100",
+      "container_1796633147190_0003_01_000101",
+      "container_1796633147190_0003_01_000102",
+      "container_1796633147190_0003_01_000103",
+      "container_1796633147190_0003_01_000104",
+      "container_1796633147190_0003_01_000105",
+      "container_1796633147190_0003_01_000106",
+      "container_1796633147190_0003_01_000107",
+      "container_1796633147190_0003_01_000108",
+      "container_1796633147190_0003_01_000109",
+      "container_1796633147190_0003_01_000110",
+      "container_1796633147190_0003_01_000111",
+      "container_1796633147190_0003_01_000112",
+      "container_1796633147190_0003_01_000113",
+      "container_1796633147190_0003_01_000114",
+      "container_1796633147190_0003_01_000115",
+      "container_1796633147190_0003_01_000116",
+      "container_1796633147190_0003_01_000117",
+      "container_1796633147190_0003_01_000118",
+      "container_1796633147190_0003_01_000119",
+      "container_1796633147190_0003_01_000120",
+      "container_1796633147190_0003_01_000121",
+      "container_1796633147190_0003_01_000122",
+      "container_1796633147190_0003_01_000123",
+      "container_1796633147190_0003_01_000124",
+      "container_1796633147190_0003_01_000125",
+      "container_1796633147190_0003_01_000126",
+      "container_1796633147190_0003_01_000127",
+      "container_1796633147190_0003_01_000128",
+      "container_1796633147190_0003_01_000129",
+      "container_1796633147190_0003_01_000130",
+      "container_1796633147190_0003_01_000131",
+      "container_1796633147190_0003_01_000132",
+      "container_1796633147190_0003_01_000133",
+      "container_1796633147190_0003_01_000134",
+      "container_1796633147190_0003_01_000135",
+      "container_1796633147190_0003_01_000136",
+      "container_1796633147190_0003_01_000137",
+      "container_1796633147190_0003_01_000138",
+      "container_1796633147190_0003_01_000139",
+      "container_1796633147190_0003_01_000140",
+      "container_1796633147190_0003_01_000141",
+      "container_1796633147190_0003_01_000142",
+      "container_1796633147190_0003_01_000143",
+      "container_1796633147190_0003_01_000144",
+      "container_1796633147190_0003_01_000145",
+      "container_1796633147190_0003_01_000146"
+    ],
+    "observed_executor_container_ids": [],
+    "measurement_scope": {
+      "physical_resources": "SYSTEM_WIDE",
+      "yarn_resources": "SCHEDULER_ALLOCATION",
+      "container_memory": "PROCESS_RSS_SUM",
+      "daemon_memory": "PROCESS_RSS_SUM",
+      "hard_resource_isolation": false
+    }
+  },
+  "submit_wall_seconds": 1140.7286819080005,
+  "hdfs_output": "/taxi-bigdata/research/task4/t4_mapreduce_3c59ff5d4e57",
+  "reducer_tasks": 3,
+  "source_fingerprints": {
+    "mapper_sha256": "e8a2166603fe1fff44777377eb9b051dd67ebc556d2d7e8ce4b1e877db88fdf4",
+    "reducer_sha256": "5df4e654cd68898ed8cd5363659b1ace9903697506a7e3a9e2b87ce3c8b5cca1",
+    "schema_lookup_sha256": "f3e12a9b2dc355665f7aece5c762280974743ba1b9fd3ce626c04de4bc3fc00b",
+    "manifest_sha256": "27237e288c78d1d68175886b31f702c006c08870a6dcd92c15ff63140ec1ec1a",
+    "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f"
+  }
+}
