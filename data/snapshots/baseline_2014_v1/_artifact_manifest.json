@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "status": "COMMITTED",
+  "artifact_id": "baseline_2014_v1",
+  "category": "snapshot",
+  "created_at": "2026-12-09T11:45:54.722446+00:00",
+  "artifact_path": "data/snapshots/baseline_2014_v1",
+  "provenance": {
+    "task_id": "task7",
+    "source": {
+      "artifact_id": "task6",
+      "artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+      "manifest_sha256": "d90e18e95977b2e5b54fa83afe1a05a0b26a9e11559f6653cda0674cf42e936a"
+    },
+    "configuration_fingerprint": "3d2458467c78b0b3638660970805677acb8759f5238ff75c9fc8b8c6141fd502",
+    "dataset_fingerprint": "27237e288c78d1d68175886b31f702c006c08870a6dcd92c15ff63140ec1ec1a",
+    "recovery_metadata": {
+      "type": "LOGICAL_HIVE_SNAPSHOT",
+      "source_payload_request": {
+        "category": "processed",
+        "artifact_id": "task6",
+        "hdfs_destination": "/taxi-bigdata/processed/task6"
+      },
+      "ddl_file": "create_external_tables.sql",
+      "snapshot_manifest": "snapshot_manifest.json"
+    }
+  },
+  "file_count": 2,
+  "total_bytes": 38588,
+  "files": [
+    {
+      "relative_path": "create_external_tables.sql",
+      "size_bytes": 5604,
+      "sha256": "eeba93ccfa946c2613beb8583972c5b8d54eb79ef6a6a3be7d10b51db2d34566"
+    },
+    {
+      "relative_path": "snapshot_manifest.json",
+      "size_bytes": 32984,
+      "sha256": "1523e2c9be88d441f5eaa1f193c018a02e0f0cfb6d79177bb022fc1cfdbb4bb9"
+    }
+  ],
+  "artifact_fingerprint": "85789ea853ef44d40b539c08d25333d4815e8910d575befea5d338248304f904",
+  "manifest_sha256": "e08099aef3744d6536ed86fb8ade425d831a7ca574145eaa214f736ebaa42b4e"
+}

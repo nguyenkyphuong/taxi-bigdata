@@ -1,0 +1,1342 @@
+{
+  "snapshot_version": "1.0",
+  "snapshot_id": "baseline_2014_v1",
+  "snapshot_type": "LOGICAL_VERSIONED_REFERENCE",
+  "source": {
+    "task_id": 6,
+    "artifact_id": "task6",
+    "artifact_directory": "data/processed/task6",
+    "artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+    "manifest_sha256": "d90e18e95977b2e5b54fa83afe1a05a0b26a9e11559f6653cda0674cf42e936a",
+    "raw_manifest_sha256": "27237e288c78d1d68175886b31f702c006c08870a6dcd92c15ff63140ec1ec1a",
+    "etl_report_path": "logs/task6/task6_e4f0e9245ecd/full_etl_report.json",
+    "etl_report_sha256": "2afdf3d7ae061cbc98f3cfb970a6725e47ded2c8cb939f47f65c09352ceef9e8"
+  },
+  "specification": {
+    "snapshot_id": "baseline_2014_v1",
+    "source_artifact_id": "task6",
+    "source_artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+    "source_manifest_sha256": "d90e18e95977b2e5b54fa83afe1a05a0b26a9e11559f6653cda0674cf42e936a",
+    "snapshot_type": "LOGICAL_VERSIONED_REFERENCE",
+    "format": "PARQUET",
+    "database": "taxi_bigdata",
+    "timezone": "America/New_York",
+    "tables": {
+      "accepted": {
+        "name": "trips_accepted_v1",
+        "location": "/taxi-bigdata/processed/task6/accepted",
+        "schema": [
+          [
+            "pickup_datetime",
+            "timestamp"
+          ],
+          [
+            "pickup_latitude",
+            "double"
+          ],
+          [
+            "pickup_longitude",
+            "double"
+          ],
+          [
+            "duplicate_group_id",
+            "string"
+          ],
+          [
+            "record_id",
+            "string"
+          ],
+          [
+            "source_file",
+            "string"
+          ],
+          [
+            "source_record_ordinal",
+            "bigint"
+          ],
+          [
+            "token_count",
+            "int"
+          ],
+          [
+            "pickup_datetime_raw",
+            "string"
+          ],
+          [
+            "pickup_latitude_raw",
+            "string"
+          ],
+          [
+            "pickup_longitude_raw",
+            "string"
+          ],
+          [
+            "malformed",
+            "boolean"
+          ],
+          [
+            "label",
+            "int"
+          ],
+          [
+            "unknown_service",
+            "boolean"
+          ],
+          [
+            "missing_timestamp",
+            "boolean"
+          ],
+          [
+            "invalid_timestamp",
+            "boolean"
+          ],
+          [
+            "out_of_scope_time",
+            "boolean"
+          ],
+          [
+            "missing_latitude",
+            "boolean"
+          ],
+          [
+            "missing_longitude",
+            "boolean"
+          ],
+          [
+            "invalid_coordinate",
+            "boolean"
+          ],
+          [
+            "zero_coordinate",
+            "boolean"
+          ],
+          [
+            "outside_diagnostic_bbox",
+            "boolean"
+          ],
+          [
+            "primary_quality_reason",
+            "string"
+          ],
+          [
+            "exact_duplicate_count",
+            "bigint"
+          ],
+          [
+            "near_duplicate_count",
+            "bigint"
+          ],
+          [
+            "pickup_month",
+            "string"
+          ],
+          [
+            "service_type",
+            "string"
+          ]
+        ],
+        "partition_columns": [
+          "pickup_month",
+          "service_type"
+        ],
+        "expected_rows": 92982150,
+        "expected_files": 126
+      },
+      "rejected": {
+        "name": "trips_rejected_v1",
+        "location": "/taxi-bigdata/processed/task6/rejected",
+        "schema": [
+          [
+            "service_type",
+            "string"
+          ],
+          [
+            "pickup_datetime",
+            "timestamp"
+          ],
+          [
+            "pickup_latitude",
+            "double"
+          ],
+          [
+            "pickup_longitude",
+            "double"
+          ],
+          [
+            "duplicate_group_id",
+            "string"
+          ],
+          [
+            "record_id",
+            "string"
+          ],
+          [
+            "source_file",
+            "string"
+          ],
+          [
+            "source_record_ordinal",
+            "bigint"
+          ],
+          [
+            "token_count",
+            "int"
+          ],
+          [
+            "pickup_datetime_raw",
+            "string"
+          ],
+          [
+            "pickup_latitude_raw",
+            "string"
+          ],
+          [
+            "pickup_longitude_raw",
+            "string"
+          ],
+          [
+            "malformed",
+            "boolean"
+          ],
+          [
+            "pickup_month",
+            "string"
+          ],
+          [
+            "label",
+            "int"
+          ],
+          [
+            "unknown_service",
+            "boolean"
+          ],
+          [
+            "missing_timestamp",
+            "boolean"
+          ],
+          [
+            "invalid_timestamp",
+            "boolean"
+          ],
+          [
+            "out_of_scope_time",
+            "boolean"
+          ],
+          [
+            "missing_latitude",
+            "boolean"
+          ],
+          [
+            "missing_longitude",
+            "boolean"
+          ],
+          [
+            "invalid_coordinate",
+            "boolean"
+          ],
+          [
+            "zero_coordinate",
+            "boolean"
+          ],
+          [
+            "outside_diagnostic_bbox",
+            "boolean"
+          ],
+          [
+            "primary_quality_reason",
+            "string"
+          ],
+          [
+            "rejected_raw_csv",
+            "string"
+          ],
+          [
+            "exact_duplicate_count",
+            "bigint"
+          ],
+          [
+            "near_duplicate_count",
+            "bigint"
+          ]
+        ],
+        "partition_columns": [],
+        "expected_rows": 1976488,
+        "expected_files": 4
+      }
+    },
+    "partitions": [
+      {
+        "pickup_month": "2014-04",
+        "service_type": "green",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-04",
+        "service_type": "uber",
+        "file_count": 1
+      },
+      {
+        "pickup_month": "2014-04",
+        "service_type": "yellow",
+        "file_count": 19
+      },
+      {
+        "pickup_month": "2014-05",
+        "service_type": "green",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-05",
+        "service_type": "uber",
+        "file_count": 1
+      },
+      {
+        "pickup_month": "2014-05",
+        "service_type": "yellow",
+        "file_count": 19
+      },
+      {
+        "pickup_month": "2014-06",
+        "service_type": "green",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-06",
+        "service_type": "uber",
+        "file_count": 1
+      },
+      {
+        "pickup_month": "2014-06",
+        "service_type": "yellow",
+        "file_count": 17
+      },
+      {
+        "pickup_month": "2014-07",
+        "service_type": "green",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-07",
+        "service_type": "uber",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-07",
+        "service_type": "yellow",
+        "file_count": 17
+      },
+      {
+        "pickup_month": "2014-08",
+        "service_type": "green",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-08",
+        "service_type": "uber",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-08",
+        "service_type": "yellow",
+        "file_count": 16
+      },
+      {
+        "pickup_month": "2014-09",
+        "service_type": "green",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-09",
+        "service_type": "uber",
+        "file_count": 2
+      },
+      {
+        "pickup_month": "2014-09",
+        "service_type": "yellow",
+        "file_count": 17
+      }
+    ],
+    "expected_fingerprints": {
+      "accepted": {
+        "rows": 92982150,
+        "hash_sum_1": "1326166865435183461515",
+        "hash_sum_2": "5334307770771724255605",
+        "columns": [
+          "duplicate_group_id",
+          "exact_duplicate_count",
+          "invalid_coordinate",
+          "invalid_timestamp",
+          "label",
+          "malformed",
+          "missing_latitude",
+          "missing_longitude",
+          "missing_timestamp",
+          "near_duplicate_count",
+          "out_of_scope_time",
+          "outside_diagnostic_bbox",
+          "pickup_datetime",
+          "pickup_datetime_raw",
+          "pickup_latitude",
+          "pickup_latitude_raw",
+          "pickup_longitude",
+          "pickup_longitude_raw",
+          "pickup_month",
+          "primary_quality_reason",
+          "record_id",
+          "service_type",
+          "source_file",
+          "source_record_ordinal",
+          "token_count",
+          "unknown_service",
+          "zero_coordinate"
+        ]
+      },
+      "rejected": {
+        "rows": 1976488,
+        "hash_sum_1": "4948397394132400155585",
+        "hash_sum_2": "4765151793193206022359",
+        "columns": [
+          "duplicate_group_id",
+          "exact_duplicate_count",
+          "invalid_coordinate",
+          "invalid_timestamp",
+          "label",
+          "malformed",
+          "missing_latitude",
+          "missing_longitude",
+          "missing_timestamp",
+          "near_duplicate_count",
+          "out_of_scope_time",
+          "outside_diagnostic_bbox",
+          "pickup_datetime",
+          "pickup_datetime_raw",
+          "pickup_latitude",
+          "pickup_latitude_raw",
+          "pickup_longitude",
+          "pickup_longitude_raw",
+          "pickup_month",
+          "primary_quality_reason",
+          "record_id",
+          "rejected_raw_csv",
+          "service_type",
+          "source_file",
+          "source_record_ordinal",
+          "token_count",
+          "unknown_service",
+          "zero_coordinate"
+        ]
+      }
+    }
+  },
+  "specification_sha256": "3d2458467c78b0b3638660970805677acb8759f5238ff75c9fc8b8c6141fd502",
+  "hive_metadata": {
+    "accepted": {
+      "table": "taxi_bigdata.trips_accepted_v1",
+      "table_type": "EXTERNAL",
+      "location": "/taxi-bigdata/processed/task6/accepted",
+      "schema": [
+        [
+          "pickup_datetime",
+          "timestamp"
+        ],
+        [
+          "pickup_latitude",
+          "double"
+        ],
+        [
+          "pickup_longitude",
+          "double"
+        ],
+        [
+          "duplicate_group_id",
+          "string"
+        ],
+        [
+          "record_id",
+          "string"
+        ],
+        [
+          "source_file",
+          "string"
+        ],
+        [
+          "source_record_ordinal",
+          "bigint"
+        ],
+        [
+          "token_count",
+          "int"
+        ],
+        [
+          "pickup_datetime_raw",
+          "string"
+        ],
+        [
+          "pickup_latitude_raw",
+          "string"
+        ],
+        [
+          "pickup_longitude_raw",
+          "string"
+        ],
+        [
+          "malformed",
+          "boolean"
+        ],
+        [
+          "label",
+          "int"
+        ],
+        [
+          "unknown_service",
+          "boolean"
+        ],
+        [
+          "missing_timestamp",
+          "boolean"
+        ],
+        [
+          "invalid_timestamp",
+          "boolean"
+        ],
+        [
+          "out_of_scope_time",
+          "boolean"
+        ],
+        [
+          "missing_latitude",
+          "boolean"
+        ],
+        [
+          "missing_longitude",
+          "boolean"
+        ],
+        [
+          "invalid_coordinate",
+          "boolean"
+        ],
+        [
+          "zero_coordinate",
+          "boolean"
+        ],
+        [
+          "outside_diagnostic_bbox",
+          "boolean"
+        ],
+        [
+          "primary_quality_reason",
+          "string"
+        ],
+        [
+          "exact_duplicate_count",
+          "bigint"
+        ],
+        [
+          "near_duplicate_count",
+          "bigint"
+        ],
+        [
+          "pickup_month",
+          "string"
+        ],
+        [
+          "service_type",
+          "string"
+        ]
+      ],
+      "schema_json": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "pickup_datetime",
+            "type": "timestamp",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_latitude",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_longitude",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "duplicate_group_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "record_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "source_file",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "source_record_ordinal",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "token_count",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_datetime_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_latitude_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_longitude_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "malformed",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "label",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "unknown_service",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "missing_timestamp",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "invalid_timestamp",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "out_of_scope_time",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "missing_latitude",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "missing_longitude",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "invalid_coordinate",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "zero_coordinate",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "outside_diagnostic_bbox",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "primary_quality_reason",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "exact_duplicate_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "near_duplicate_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_month",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "service_type",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      },
+      "partition_columns": [
+        "pickup_month",
+        "service_type"
+      ],
+      "partitions": [
+        {
+          "pickup_month": "2014-04",
+          "service_type": "green",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-04/service_type=green"
+        },
+        {
+          "pickup_month": "2014-04",
+          "service_type": "uber",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-04/service_type=uber"
+        },
+        {
+          "pickup_month": "2014-04",
+          "service_type": "yellow",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-04/service_type=yellow"
+        },
+        {
+          "pickup_month": "2014-05",
+          "service_type": "green",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-05/service_type=green"
+        },
+        {
+          "pickup_month": "2014-05",
+          "service_type": "uber",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-05/service_type=uber"
+        },
+        {
+          "pickup_month": "2014-05",
+          "service_type": "yellow",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-05/service_type=yellow"
+        },
+        {
+          "pickup_month": "2014-06",
+          "service_type": "green",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-06/service_type=green"
+        },
+        {
+          "pickup_month": "2014-06",
+          "service_type": "uber",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-06/service_type=uber"
+        },
+        {
+          "pickup_month": "2014-06",
+          "service_type": "yellow",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-06/service_type=yellow"
+        },
+        {
+          "pickup_month": "2014-07",
+          "service_type": "green",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-07/service_type=green"
+        },
+        {
+          "pickup_month": "2014-07",
+          "service_type": "uber",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-07/service_type=uber"
+        },
+        {
+          "pickup_month": "2014-07",
+          "service_type": "yellow",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-07/service_type=yellow"
+        },
+        {
+          "pickup_month": "2014-08",
+          "service_type": "green",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-08/service_type=green"
+        },
+        {
+          "pickup_month": "2014-08",
+          "service_type": "uber",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-08/service_type=uber"
+        },
+        {
+          "pickup_month": "2014-08",
+          "service_type": "yellow",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-08/service_type=yellow"
+        },
+        {
+          "pickup_month": "2014-09",
+          "service_type": "green",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-09/service_type=green"
+        },
+        {
+          "pickup_month": "2014-09",
+          "service_type": "uber",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-09/service_type=uber"
+        },
+        {
+          "pickup_month": "2014-09",
+          "service_type": "yellow",
+          "location": "/taxi-bigdata/processed/task6/accepted/pickup_month=2014-09/service_type=yellow"
+        }
+      ],
+      "file_count": 126,
+      "table_properties": {
+        "external.table.purge": "false",
+        "option.serialization.format": "1",
+        "transient_lastDdlTime": "1796814351"
+      },
+      "input_format": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+      "output_format": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+      "serde": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"
+    },
+    "rejected": {
+      "table": "taxi_bigdata.trips_rejected_v1",
+      "table_type": "EXTERNAL",
+      "location": "/taxi-bigdata/processed/task6/rejected",
+      "schema": [
+        [
+          "service_type",
+          "string"
+        ],
+        [
+          "pickup_datetime",
+          "timestamp"
+        ],
+        [
+          "pickup_latitude",
+          "double"
+        ],
+        [
+          "pickup_longitude",
+          "double"
+        ],
+        [
+          "duplicate_group_id",
+          "string"
+        ],
+        [
+          "record_id",
+          "string"
+        ],
+        [
+          "source_file",
+          "string"
+        ],
+        [
+          "source_record_ordinal",
+          "bigint"
+        ],
+        [
+          "token_count",
+          "int"
+        ],
+        [
+          "pickup_datetime_raw",
+          "string"
+        ],
+        [
+          "pickup_latitude_raw",
+          "string"
+        ],
+        [
+          "pickup_longitude_raw",
+          "string"
+        ],
+        [
+          "malformed",
+          "boolean"
+        ],
+        [
+          "pickup_month",
+          "string"
+        ],
+        [
+          "label",
+          "int"
+        ],
+        [
+          "unknown_service",
+          "boolean"
+        ],
+        [
+          "missing_timestamp",
+          "boolean"
+        ],
+        [
+          "invalid_timestamp",
+          "boolean"
+        ],
+        [
+          "out_of_scope_time",
+          "boolean"
+        ],
+        [
+          "missing_latitude",
+          "boolean"
+        ],
+        [
+          "missing_longitude",
+          "boolean"
+        ],
+        [
+          "invalid_coordinate",
+          "boolean"
+        ],
+        [
+          "zero_coordinate",
+          "boolean"
+        ],
+        [
+          "outside_diagnostic_bbox",
+          "boolean"
+        ],
+        [
+          "primary_quality_reason",
+          "string"
+        ],
+        [
+          "rejected_raw_csv",
+          "string"
+        ],
+        [
+          "exact_duplicate_count",
+          "bigint"
+        ],
+        [
+          "near_duplicate_count",
+          "bigint"
+        ]
+      ],
+      "schema_json": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "service_type",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_datetime",
+            "type": "timestamp",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_latitude",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_longitude",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "duplicate_group_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "record_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "source_file",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "source_record_ordinal",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "token_count",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_datetime_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_latitude_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_longitude_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "malformed",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "pickup_month",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "label",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "unknown_service",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "missing_timestamp",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "invalid_timestamp",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "out_of_scope_time",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "missing_latitude",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "missing_longitude",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "invalid_coordinate",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "zero_coordinate",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "outside_diagnostic_bbox",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "primary_quality_reason",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "rejected_raw_csv",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "exact_duplicate_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "near_duplicate_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      },
+      "partition_columns": [],
+      "partitions": [],
+      "file_count": 4,
+      "table_properties": {
+        "external.table.purge": "false",
+        "option.serialization.format": "1",
+        "transient_lastDdlTime": "1796814356"
+      },
+      "input_format": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+      "output_format": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+      "serde": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"
+    }
+  },
+  "counts": {
+    "raw": 94958638,
+    "accepted": 92982150,
+    "rejected": 1976488
+  },
+  "service_counts": {
+    "yellow": {
+      "raw": 82375087,
+      "accepted": 80413107,
+      "rejected": 1961980
+    },
+    "green": {
+      "raw": 8049224,
+      "accepted": 8034716,
+      "rejected": 14508
+    },
+    "uber": {
+      "raw": 4534327,
+      "accepted": 4534327,
+      "rejected": 0
+    }
+  },
+  "month_service_counts": [
+    {
+      "pickup_month": "2014-04",
+      "service_type": "green",
+      "count": 1306835
+    },
+    {
+      "pickup_month": "2014-04",
+      "service_type": "uber",
+      "count": 564516
+    },
+    {
+      "pickup_month": "2014-04",
+      "service_type": "yellow",
+      "count": 14321682
+    },
+    {
+      "pickup_month": "2014-05",
+      "service_type": "green",
+      "count": 1418664
+    },
+    {
+      "pickup_month": "2014-05",
+      "service_type": "uber",
+      "count": 652435
+    },
+    {
+      "pickup_month": "2014-05",
+      "service_type": "yellow",
+      "count": 14421650
+    },
+    {
+      "pickup_month": "2014-06",
+      "service_type": "green",
+      "count": 1335020
+    },
+    {
+      "pickup_month": "2014-06",
+      "service_type": "uber",
+      "count": 663844
+    },
+    {
+      "pickup_month": "2014-06",
+      "service_type": "yellow",
+      "count": 13449467
+    },
+    {
+      "pickup_month": "2014-07",
+      "service_type": "green",
+      "count": 1271288
+    },
+    {
+      "pickup_month": "2014-07",
+      "service_type": "uber",
+      "count": 796121
+    },
+    {
+      "pickup_month": "2014-07",
+      "service_type": "yellow",
+      "count": 12755933
+    },
+    {
+      "pickup_month": "2014-08",
+      "service_type": "green",
+      "count": 1342883
+    },
+    {
+      "pickup_month": "2014-08",
+      "service_type": "uber",
+      "count": 829275
+    },
+    {
+      "pickup_month": "2014-08",
+      "service_type": "yellow",
+      "count": 12352684
+    },
+    {
+      "pickup_month": "2014-09",
+      "service_type": "green",
+      "count": 1360026
+    },
+    {
+      "pickup_month": "2014-09",
+      "service_type": "uber",
+      "count": 1028136
+    },
+    {
+      "pickup_month": "2014-09",
+      "service_type": "yellow",
+      "count": 13111691
+    }
+  ],
+  "content_fingerprints": {
+    "accepted": {
+      "rows": 92982150,
+      "hash_sum_1": "1326166865435183461515",
+      "hash_sum_2": "5334307770771724255605",
+      "columns": [
+        "duplicate_group_id",
+        "exact_duplicate_count",
+        "invalid_coordinate",
+        "invalid_timestamp",
+        "label",
+        "malformed",
+        "missing_latitude",
+        "missing_longitude",
+        "missing_timestamp",
+        "near_duplicate_count",
+        "out_of_scope_time",
+        "outside_diagnostic_bbox",
+        "pickup_datetime",
+        "pickup_datetime_raw",
+        "pickup_latitude",
+        "pickup_latitude_raw",
+        "pickup_longitude",
+        "pickup_longitude_raw",
+        "pickup_month",
+        "primary_quality_reason",
+        "record_id",
+        "service_type",
+        "source_file",
+        "source_record_ordinal",
+        "token_count",
+        "unknown_service",
+        "zero_coordinate"
+      ]
+    },
+    "rejected": {
+      "rows": 1976488,
+      "hash_sum_1": "4948397394132400155585",
+      "hash_sum_2": "4765151793193206022359",
+      "columns": [
+        "duplicate_group_id",
+        "exact_duplicate_count",
+        "invalid_coordinate",
+        "invalid_timestamp",
+        "label",
+        "malformed",
+        "missing_latitude",
+        "missing_longitude",
+        "missing_timestamp",
+        "near_duplicate_count",
+        "out_of_scope_time",
+        "outside_diagnostic_bbox",
+        "pickup_datetime",
+        "pickup_datetime_raw",
+        "pickup_latitude",
+        "pickup_latitude_raw",
+        "pickup_longitude",
+        "pickup_longitude_raw",
+        "pickup_month",
+        "primary_quality_reason",
+        "record_id",
+        "rejected_raw_csv",
+        "service_type",
+        "source_file",
+        "source_record_ordinal",
+        "token_count",
+        "unknown_service",
+        "zero_coordinate"
+      ]
+    }
+  },
+  "storage": {
+    "source_payload_files": 132,
+    "parquet_files": 130,
+    "logical_bytes": 16650912621,
+    "replication_factor": 2,
+    "logical_blocks": 191,
+    "physical_replicas": 382,
+    "additional_dataset_copy_bytes": 0
+  },
+  "recovery": {
+    "bootstrap_payload_request": {
+      "category": "processed",
+      "artifact_id": "task6",
+      "hdfs_destination": "/taxi-bigdata/processed/task6"
+    },
+    "snapshot_storage": "LOCAL_METADATA_ARTIFACT_ON_DRIVE",
+    "restore_snapshot_payload_to_hdfs": false,
+    "ddl_file": "create_external_tables.sql",
+    "ddl_uri_placeholder": "${HDFS_URI}",
+    "ddl_execution": "SPARK_SQL_ON_YARN_WITH_HIVE",
+    "automatic_hive_metadata_restore": false,
+    "require_source_fingerprint_verification": true,
+    "require_tables_absent_or_validated": true
+  },
+  "validation_method": "COUNT_SCHEMA_DUAL_HASH_MULTISET",
+  "limitations": [
+    "Logical snapshot, not an HDFS native snapshot.",
+    "Source immutability is enforced by workflow and verification.",
+    "Dual fingerprint is not exact EXCEPT ALL equality.",
+    "Metadata recovery tested using a synthetic partitioned table.",
+    "Full production metadata recovery after another runtime loss has not yet been tested.",
+    "Three logical workers share one physical host."
+  ]
+}
