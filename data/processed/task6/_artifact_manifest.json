@@ -1,0 +1,939 @@
+{
+  "schema_version": "1.0",
+  "status": "COMMITTED",
+  "artifact_id": "task6",
+  "category": "processed",
+  "created_at": "2026-12-09T08:17:29.633473+00:00",
+  "artifact_path": "data/processed/task6",
+  "provenance": {
+    "task_id": "TASK6",
+    "source": {
+      "type": "FULL_RESEARCH_DATASET",
+      "run_id": "task6_e4f0e9245ecd",
+      "application_id": "application_1796789144668_0007",
+      "input_manifest_sha256": "27237e288c78d1d68175886b31f702c006c08870a6dcd92c15ff63140ec1ec1a",
+      "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+      "task4_profile_sha256": "c0e40f637b3f9f57801422cc12bfbaeb2f72b60fe8acce7fb9e0178169283e20",
+      "core_source_sha256": "86dbaffc52486c31db98eea5e13b62d54820327dbce080196e42c1e440c9b916",
+      "production_source_sha256": "75c02ac65702f3935ee3915c3111a5ecaf4bc153d49019070fa9df58ac4ee144",
+      "input_files": 129,
+      "spark_master": "yarn",
+      "spark_shuffle_partitions": 101
+    },
+    "configuration_fingerprint": "5808e77e0858e7502cbc1303367b5f0c1471fa89d7668a19bba8cb4fe27bb7cc",
+    "dataset_fingerprint": "27237e288c78d1d68175886b31f702c006c08870a6dcd92c15ff63140ec1ec1a",
+    "recovery_metadata": {
+      "payload_format": "PARQUET",
+      "compression": "snappy",
+      "timezone": "America/New_York",
+      "hdfs_destination": "/taxi-bigdata/processed/task6",
+      "accepted_relative_path": "accepted",
+      "rejected_relative_path": "rejected",
+      "accepted_partition_columns": [
+        "pickup_month",
+        "service_type"
+      ],
+      "replication": 2,
+      "block_size_bytes": 134217728,
+      "counts": {
+        "raw": 94958638,
+        "accepted": 92982150,
+        "rejected": 1976488
+      },
+      "accepted_schema": [
+        [
+          "pickup_datetime",
+          "timestamp"
+        ],
+        [
+          "pickup_latitude",
+          "double"
+        ],
+        [
+          "pickup_longitude",
+          "double"
+        ],
+        [
+          "duplicate_group_id",
+          "string"
+        ],
+        [
+          "record_id",
+          "string"
+        ],
+        [
+          "source_file",
+          "string"
+        ],
+        [
+          "source_record_ordinal",
+          "bigint"
+        ],
+        [
+          "token_count",
+          "int"
+        ],
+        [
+          "pickup_datetime_raw",
+          "string"
+        ],
+        [
+          "pickup_latitude_raw",
+          "string"
+        ],
+        [
+          "pickup_longitude_raw",
+          "string"
+        ],
+        [
+          "malformed",
+          "boolean"
+        ],
+        [
+          "label",
+          "int"
+        ],
+        [
+          "unknown_service",
+          "boolean"
+        ],
+        [
+          "missing_timestamp",
+          "boolean"
+        ],
+        [
+          "invalid_timestamp",
+          "boolean"
+        ],
+        [
+          "out_of_scope_time",
+          "boolean"
+        ],
+        [
+          "missing_latitude",
+          "boolean"
+        ],
+        [
+          "missing_longitude",
+          "boolean"
+        ],
+        [
+          "invalid_coordinate",
+          "boolean"
+        ],
+        [
+          "zero_coordinate",
+          "boolean"
+        ],
+        [
+          "outside_diagnostic_bbox",
+          "boolean"
+        ],
+        [
+          "primary_quality_reason",
+          "string"
+        ],
+        [
+          "exact_duplicate_count",
+          "bigint"
+        ],
+        [
+          "near_duplicate_count",
+          "bigint"
+        ],
+        [
+          "pickup_month",
+          "string"
+        ],
+        [
+          "service_type",
+          "string"
+        ]
+      ],
+      "rejected_schema": [
+        [
+          "service_type",
+          "string"
+        ],
+        [
+          "pickup_datetime",
+          "timestamp"
+        ],
+        [
+          "pickup_latitude",
+          "double"
+        ],
+        [
+          "pickup_longitude",
+          "double"
+        ],
+        [
+          "duplicate_group_id",
+          "string"
+        ],
+        [
+          "record_id",
+          "string"
+        ],
+        [
+          "source_file",
+          "string"
+        ],
+        [
+          "source_record_ordinal",
+          "bigint"
+        ],
+        [
+          "token_count",
+          "int"
+        ],
+        [
+          "pickup_datetime_raw",
+          "string"
+        ],
+        [
+          "pickup_latitude_raw",
+          "string"
+        ],
+        [
+          "pickup_longitude_raw",
+          "string"
+        ],
+        [
+          "malformed",
+          "boolean"
+        ],
+        [
+          "pickup_month",
+          "string"
+        ],
+        [
+          "label",
+          "int"
+        ],
+        [
+          "unknown_service",
+          "boolean"
+        ],
+        [
+          "missing_timestamp",
+          "boolean"
+        ],
+        [
+          "invalid_timestamp",
+          "boolean"
+        ],
+        [
+          "out_of_scope_time",
+          "boolean"
+        ],
+        [
+          "missing_latitude",
+          "boolean"
+        ],
+        [
+          "missing_longitude",
+          "boolean"
+        ],
+        [
+          "invalid_coordinate",
+          "boolean"
+        ],
+        [
+          "zero_coordinate",
+          "boolean"
+        ],
+        [
+          "outside_diagnostic_bbox",
+          "boolean"
+        ],
+        [
+          "primary_quality_reason",
+          "string"
+        ],
+        [
+          "rejected_raw_csv",
+          "string"
+        ],
+        [
+          "exact_duplicate_count",
+          "bigint"
+        ],
+        [
+          "near_duplicate_count",
+          "bigint"
+        ]
+      ],
+      "service_month_pairs": 18,
+      "duplicate_scope": "ALL_129_RAW_FILES",
+      "content_validation_method": "COUNT_SCHEMA_DUAL_HASH_MULTISET",
+      "production_artifact": true
+    }
+  },
+  "file_count": 132,
+  "total_bytes": 16650912621,
+  "files": [
+    {
+      "relative_path": "accepted/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=green/part-00012-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 110129389,
+      "sha256": "9c6512fd6a8477dda4a635ad4f267f037a8906d7691ed4df10efe2e3e736b58e"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=green/part-00049-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 110033185,
+      "sha256": "e722b3cc2bbcdbca9c6b7b5b0a795b71c08ec675aac3b97d5e58c140264c8e26"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=uber/part-00001-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 82391057,
+      "sha256": "61b3347b16b0765587764e349d0ae4598a17e1f465f0e455eadc6e0f02b790a9"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00015-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 141069179,
+      "sha256": "e775eaa9f2b8eafc6c0cd0bc035071ea5113d3c48d88e56881090f617f5d6949"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00015-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 126142056,
+      "sha256": "ee2c85a5705463af4fea0743f81f4b869c22b7fdda85785a69d6e79e561d4088"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00016-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134194837,
+      "sha256": "a9be3d641c6c9c31205f810b3b02b88f1aa5e41be9ea01925f724c9fa332e169"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00023-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134401981,
+      "sha256": "3fce34dcedfa9c308ef82f7b039a36ed50218d65eec8b5264c8b2dfcb77b6046"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00028-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134292824,
+      "sha256": "d1addfd6672fb46977629f7fe021d2d33356262ecc0aafc7a26c7f4b8d49c748"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00029-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134032658,
+      "sha256": "d6c42dea437470ac63b10f255cb12542bfc2fb0b2f4ba0160c73780d4c08a3de"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00031-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134392198,
+      "sha256": "c303d8e045cfb587048234fc8c66c82588192d2fde8ea31d5b38cc74d574750f"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00034-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134309787,
+      "sha256": "fa22a447c73567e49dfe7bbbef4f8f9a99bf3fc2fc0e55cf3846350dfc569dc3"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00036-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133929468,
+      "sha256": "e44ba708aaf770955c3280a91845736139481e78ec6d8b98204ed9e61b872d6d"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00053-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134128690,
+      "sha256": "ea4c31f116a11032171b24e8608d94901fdb5882b302f9809dd87d7e9a585047"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00056-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134238025,
+      "sha256": "ebb68e1faa6a8af370f9c058af4eae16c8fe5c53b1bd5269aad6e7155493a27c"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00057-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134065304,
+      "sha256": "1a21d4d07ae6ec6cc2caa3ab38738bbd01bede3ab82c3be3e7e74878b4216a0f"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00073-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134069775,
+      "sha256": "8b4ef56877976c2d6d4c91be10ddaf4a2f4a28745be3b9bf352ecbf877d57b9b"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00095-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134311932,
+      "sha256": "66eee14af19808c054d416fe2913849c8da030242cabc306637eacd90c3d8d2b"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00101-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140824372,
+      "sha256": "db945302b8efa4ccbaa33a8f642d96e5a65a4c69e4f3fa75a0b109447e8efed3"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00101-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 127105934,
+      "sha256": "962170b4cb1e64502c7c96b3cd35a03bfdaa82fca19ad602facec75f80fb2f10"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00108-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133961942,
+      "sha256": "4c824a8a1ac1d162b697eec26ac2bc2ec482f71f008bf2173d4d35a48fd3b7fe"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00109-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134343120,
+      "sha256": "0a1bf8c9afa40caf301fb1359ee55e03d558824c20968f36a80cccdc471daea8"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-04/service_type=yellow/part-00123-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134366158,
+      "sha256": "286750f29d53b0d15e6093da3f3538d01a9e7f3f846ee3859511e9f9d52c3638"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=green/part-00020-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 120607570,
+      "sha256": "a3b1bc8f27aee04effd9316a9eb7e5630995cf74d71c94f6fb09b000a5e71312"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=green/part-00040-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 120914834,
+      "sha256": "044f4eee67bfd5f88dd3d35ce260c0974bd1d26b21ec5f1f1b3befdb119100cb"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=uber/part-00027-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 94952256,
+      "sha256": "eaeb50261688dc17f8fbd8bb7b010fe658d4c8ca980f34eb5a41f2e2647e54de"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00004-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133978496,
+      "sha256": "012c25f068bfa269cc7dc00bc1fa99160a78203fdfd3f7e17404ff67199d6563"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00010-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133682995,
+      "sha256": "7b6c75a06d3a7f58c4acc64099af420089f33b2e07b898bce9fbbd29dc785882"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00013-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133779756,
+      "sha256": "dc6bb6c2cfa36110911b9d883e026aefed5d159fd45d8a82fed7763c4aa76355"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00018-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133759637,
+      "sha256": "2d43f498f72497d255063046a5a22414ecba557dbc11e9a212f94582a7e37f9e"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00023-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134438394,
+      "sha256": "56efc631d6117ff0c0758afa1501999d0b7cf31c69d3bca087fadd2d02e3ba1a"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00043-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133677354,
+      "sha256": "ef56d48a31cf8046f1a221516d0f94d6933c5af081a56ee5d3089de25fdae198"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00057-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 134221714,
+      "sha256": "024563dd561ad68e5200b637f1f1d6d7729464b9f26c35d0c8bf02c980037b5e"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00063-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133939657,
+      "sha256": "e33c329917e6c7123306b2974d28fcfad342f8a185d206fdfafb8aa50c1834cd"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00070-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133676994,
+      "sha256": "3f6c1205b9ddd15e843ee015fb17852125d1c0ecb10277635f17869ac94f8560"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00073-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133876929,
+      "sha256": "21861a18fca4ecf339c2225899cda6f95ed8b93d2f972eca00c189fbe889c785"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00078-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133997906,
+      "sha256": "8f039fce9651689c6a2bffa7afe9ee600ac59cb8e2c13f75c02a089fffe08aed"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00090-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133653560,
+      "sha256": "c480b51123007b16ec7375722fcea54445f8718a9e0cafc87de1138b3e08cbf2"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00095-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133661614,
+      "sha256": "84a94bc957ff06b718670b3bbac122b5d5c9a8324697d26bc2857c12f9c4d28a"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00097-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133603296,
+      "sha256": "942e644e71a27612198490e71d27d1bc9c13688c2fc44c8fa09d9486112111d3"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00103-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133852491,
+      "sha256": "91855bae10fd137ceed3e3821b7924ad375a148de00c8c26997633a1196a8c7b"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00116-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133521120,
+      "sha256": "2a364a72335baa4e52ddad7bbca8318170cead919d67e539605f478f35ec7a04"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00119-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133879488,
+      "sha256": "a7e9fa6e792ba2a964b80baf3a6d3c918b0c61a6a254b9b468a482651db05544"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00122-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133889274,
+      "sha256": "c39de2879e6b7b154560eb618cb0b01415e5c325b6042100f412465bb3a4b778"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-05/service_type=yellow/part-00125-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133745409,
+      "sha256": "d3437518bc15dd675eb54365a567b6cb8d0dd0e05fbf432aa76c2411f446d701"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=green/part-00040-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 112575300,
+      "sha256": "e8ca10be1801119d8be9ab56a905851dbf6dd2d992e05677ea865230236945c9"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=green/part-00096-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 112838528,
+      "sha256": "49b37684c40c73307780e354bac6f739b0004b98590f7cd119ff400e32b0463c"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=uber/part-00124-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 96638310,
+      "sha256": "9e0d1a9d3f0c9f78dc305a700db84b4cdb82c6a8721c1c8f9512195e19f4e8ff"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00000-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139617707,
+      "sha256": "60fe9cd2e6baec0c63cc2e87a39964320f1dbfc58371af6be8cdd7f7713d95b5"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00001-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139765574,
+      "sha256": "887f5a4d60c6388a2e9536c2bf7cc04af5d84df892e40b14bd9a4b350e3efc04"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00023-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140022757,
+      "sha256": "614f09c7398d92ad71cf18077e20f8482856a8389a526e36f6a4c61a2aa32fba"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00041-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139925805,
+      "sha256": "8f9d3701364fe5cfca95c0609aad8b9f4551124f42f6c6442fd34a70cd328372"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00042-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139990272,
+      "sha256": "1a1a62b04335b56f3996120df5d0f1dc357e30476fb9b9ebb14c495a328afdaf"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00048-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139989798,
+      "sha256": "970ba40762b436b823a29e2fa00f74fa3bfaedcb402e862a8ded7dfa20290344"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00059-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139607872,
+      "sha256": "8912d084b4a640d68783a0b87f2b7d54d10737b1f861de7417f0b7b70395e946"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00066-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139891099,
+      "sha256": "d883da899292332b468939c63ae4a4314c87405932a4670a7263fd349add99af"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00066-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 139133137,
+      "sha256": "be5c33c28f61f68bce794ff60d999759348ad018183ebd1ed05e622b45f02105"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00075-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140322674,
+      "sha256": "b1914bb4b497be3fb9895a4700c5009c064b1f3d5fa77a2ec35d78b8f3ebf25d"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00075-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 138738705,
+      "sha256": "774aafeed869b34d9c05db40eddc9ba730e7cb833eb01d2d4779ad744147ed89"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00083-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140058011,
+      "sha256": "896fd4eadba262703732b8fa2bee0d976be9f4099081695c6a238f0d4d917888"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00084-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139676914,
+      "sha256": "c43e46055eb319d502c9e9c2893f1a64b21f0ee53d10b2196d7036e2454548db"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00103-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140074330,
+      "sha256": "f266c0803307237244e0f49b29e8157e4d4d91662ab26df02057d42867fdbe69"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00120-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140986397,
+      "sha256": "5b72a9ce77ec22b0ec9fd791d3b1742c1fabe4a62d9057078b5d0b5cf65a4088"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00121-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140118371,
+      "sha256": "c4e91509443f80e3840881729ae990946d6d967c63cdb44485d639700646a23a"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-06/service_type=yellow/part-00122-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139710701,
+      "sha256": "fd66cf02248e762bb202aaba1daa5f0664be392343d1ec36b285d89147a27807"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=green/part-00072-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 107207463,
+      "sha256": "87de9c6bcba5f89249b0e5f943f989dbb3732988dd13e4afeb25c049230991d3"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=green/part-00118-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 107499258,
+      "sha256": "68d6371e563431b2d370d8cb7e901a4d7f392c88551e4b98b27af5da142879ad"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=uber/part-00034-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 58324980,
+      "sha256": "6303fb2ae3b3308a04917643d16cfbe0311971abfc88725ecd63d506041d1512"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=uber/part-00100-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 58587703,
+      "sha256": "75ce3404de6c80325ea7e8708027dbbd715b3a2382a366d1c32b3d55c4a0a982"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00000-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133454715,
+      "sha256": "a8e83c619d000e16fffb098451c440fc3b3caae718b5c7426e7373f9598efc10"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00004-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133633548,
+      "sha256": "7a16aef203c3d086cb2faff1eb5074c1200da031345faab726f92b898f9ec6d3"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00013-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133335621,
+      "sha256": "cd61f22a2c35023ea97402808504ea63584b61761efeaaf6515ba39e16be2791"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00016-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 132608628,
+      "sha256": "5f1e6d447d1d50c6bd4a3a25e39e291524077a8a01fce3b19b26ee78472dbbd6"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00022-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133594160,
+      "sha256": "299ec60428c1490473f38a6e13b82dd7c816cd9a0965ffffadfc2ff605961887"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00034-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133193310,
+      "sha256": "7e6717c8d81c8131c372660913871a7e91f8abf596bed8cfc09fae90bbe65080"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00054-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 132445126,
+      "sha256": "65f5f3d1d82e0b9aef149d2a42eeae210348bb3b2c41174dda7e6f27dd9bfa35"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00055-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 132223796,
+      "sha256": "e539ffaa078ccff58ed6472157afdd66e565ad88cfdfcb401b6d98d2691a27a8"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00057-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133491849,
+      "sha256": "dcd7bd9920f577e0a29caa0261e6e68a9849e23fea9b43ffdc3ef2033398be45"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00065-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133340013,
+      "sha256": "091751d92295b70b3055e5f870fba8c1b23abbd3fcab8ab7a03d1be9773f8958"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00077-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133311100,
+      "sha256": "35fb4ae41f7a872497729fd70ab19174220f30cfdbf9ad4f7840d977aa96e545"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00082-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 141203465,
+      "sha256": "43340d6df45d62b832d7a69792ebd57d823831443bf817f116b845b50f22f467"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00082-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 124177245,
+      "sha256": "a9747fbc9f307c5fc2ea903ba79e381014ef16b4bd4a2494542b7cf369de3e20"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00095-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 133459447,
+      "sha256": "b6e555d2bd5a3915ca480d959c301450ff7aa7d995123b2e1ac827011c950c6f"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00096-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 132430933,
+      "sha256": "f5f9dc18fc778e9cc37f560a462ede0dbbf6c1cee228ec8b8059025822ef18cb"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00107-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 141217765,
+      "sha256": "337bffa10cd2c4afdb6030ee43a53c7ba9afa82a9c08b87cd2b6cfbdd265c609"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-07/service_type=yellow/part-00107-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 124265579,
+      "sha256": "29fb719275a37d7db16b8f3e250ccc5fdb789726edec407697954c1e7e76aa65"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=green/part-00079-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 113939132,
+      "sha256": "74630f80a64e9cf19f53afae7c1eaaaa243dcff65df766197e3811dd450da70a"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=green/part-00090-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 113963709,
+      "sha256": "e9db6fc4810cdc832bdad1f1ad2774b83af5d6cf1735cab1bf705aaab6e75b38"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=uber/part-00055-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 60929692,
+      "sha256": "bfdbe1c00999477efd5538a6192d6e46cca55fd9e70b9b10aef523fbc783aba9"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=uber/part-00119-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 60930152,
+      "sha256": "e86b4bd93726cf1c7ee9104b9d2e3c0855d2bbf96cd004f36482af200a60fc77"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00001-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137738161,
+      "sha256": "4aaf25633cc83da35d554f6ccfc02549988500142833fcfe7d4f61ef683f4607"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00008-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136893031,
+      "sha256": "24aa04c122c87eb7a1ccba61fceec6b214a71322797ec52f20b0f54d0db238b3"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00013-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137597202,
+      "sha256": "156bc41125e7371d8eff3c9a943ad554ef9a9e6c4a7137583e759900dd51c9f7"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00023-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 138066732,
+      "sha256": "95e52269dcd721f026dd04554a7f4ae46a93afa3a17fb25fdc5969ac952c95e2"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00032-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137448966,
+      "sha256": "0b96ae24a847c0a81ddcd4d848a20e3346105eae72dac31e545cede7c61ff7df"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00035-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136656833,
+      "sha256": "e3b90b5a6b980841445073c94d4d24df3daa20deda8f8b6e0a32b579b4c6ce44"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00043-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136815141,
+      "sha256": "d102e0bfeb47593408f5b91b08174db0265e2a320285027e189095d1d13bf95b"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00053-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137407789,
+      "sha256": "125a46d0767903c9b4bd8cd99b6454eedcc9617c1279f5ceb13ffb5d9683e546"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00057-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137869369,
+      "sha256": "0a6320c6ff9a1192883af43d8c0701e67b40f974fbe2fb0cf0ba08087a64760d"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00063-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137388294,
+      "sha256": "519099aba293d22ba0c1b1d16929ba794fc64b66c5cf0efe8da52bfe3edd4404"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00081-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136347450,
+      "sha256": "17cf17c536830ad71e14808c0db9707efaf4b452ddd8d385234d63c17175f6d4"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00098-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137343135,
+      "sha256": "e587188840177f5bcc6e4ab9a5ca09ff0fdceb31939d93ea9478e79ff642e366"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00107-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137862888,
+      "sha256": "610718d6cc2b69b62b6929edbc6617bdda35d2c3ce6bdddcb4d702fa1fb854c6"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00115-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137446655,
+      "sha256": "87bc4de6177b9bf7e758007a4b68ebc5a43b95927016796f023836fe68e8980d"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00118-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137255627,
+      "sha256": "fed9079ee4abe0d63d2c0d6399fb9717d3c23bb011cf722e2a69cac8f3303a74"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-08/service_type=yellow/part-00120-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 138433396,
+      "sha256": "6a46894888c750f1f7c4b116fb01b8323d18f4d9fba86d4c52d89c94441387b9"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=green/part-00026-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 115770157,
+      "sha256": "43e3aea65441438e6600079c4fd2166615871622b6a0cf22a4629a220bd89035"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=green/part-00081-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 116051832,
+      "sha256": "b6ad38156ead5c73423625a70f053511f10be0db133180a04e92b8e13d331a3b"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=uber/part-00110-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 75540180,
+      "sha256": "0ca3b50cc4d9e16b9a02deb86ae65f7dca6b31685013e1fe0d2770b387d62ee6"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=uber/part-00120-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 75326216,
+      "sha256": "0b6bbce32b456ee20b5f1bff4f58ed32ff6a0d69c639ec5570746fa75d28591d"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00001-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 137331403,
+      "sha256": "e8b9eadb3bc932d1059210cc5f434278105e94beb664a3771b896bb6edacce43"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00010-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136416519,
+      "sha256": "1c90e8d89c235a562d5057eab223e8849df636da85a9404e8df76667c3d8d5b7"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00018-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136498388,
+      "sha256": "c707ce68baa228872c4baf06b654e16b862468e3ff0f6b625cd4f5b069050a96"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00028-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136384148,
+      "sha256": "06fc7742c7f55b0c029a395d01da9169526efeada7706b5cc30b85efec4b3278"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00040-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136481441,
+      "sha256": "334ef62008be3617293ec5de580c4fa0d9399c3112649cf4ba927b359c30b597"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00050-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136290171,
+      "sha256": "bffa493b79ce1ef40f5f4c653639c44b09dca1261acaf5b2b9947daa57572433"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00056-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140307783,
+      "sha256": "f8c5dfb27269a112e9f7ddb726c954329e0493e49de5a70002c1f0a38000d080"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00056-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 131749204,
+      "sha256": "1474f312ada885c71af1dab568f3a30fa6158967e0bf17a339a1d53d0260ecd5"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00081-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136106477,
+      "sha256": "2d4c0fef986c0cd9a764c3e4de495c665be5044b97bab70f49bbacfd6703cfc5"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00093-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136574027,
+      "sha256": "822713abcf1153f78335d868f69cfb219f732a95c64de462fcb8b57ec4026380"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00099-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 139631826,
+      "sha256": "0189eb8fe2f66f9a112f5e9372c67f900b80b54b8e0ef61db0181ee1b23f4476"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00099-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 132221211,
+      "sha256": "db27da9b5513fa80fd826f2eb55ccec9b2ab2ec39307bfc3799e8f7fccffc64c"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00108-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136291327,
+      "sha256": "6bf6a53de677f9840b7ea03493db280cf346a4883d687826c34be3892f975abb"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00120-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 140437601,
+      "sha256": "f30f15e7ac445450d98a3e7e348e00b8730d6e8afc1713652655520fa7d5024c"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00120-be568934-c8c0-4e28-b2f2-a7a3994baeec.c001.snappy.parquet",
+      "size_bytes": 141642341,
+      "sha256": "5f44ee0c1a3a0b491d0bb372925708d84c0465cdf912be6bda9199c2e3bdf2d8"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00120-be568934-c8c0-4e28-b2f2-a7a3994baeec.c002.snappy.parquet",
+      "size_bytes": 128006129,
+      "sha256": "c29950605d81722bb0c65d6b9b20272b27e5f1efa45ee50f8bdb161c0cb3dcbf"
+    },
+    {
+      "relative_path": "accepted/pickup_month=2014-09/service_type=yellow/part-00123-be568934-c8c0-4e28-b2f2-a7a3994baeec.c000.snappy.parquet",
+      "size_bytes": 136457436,
+      "sha256": "afee9d18615aba47d005ad34195cf9bc7e1b11d87968ee1b31392627399da990"
+    },
+    {
+      "relative_path": "rejected/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "rejected/part-00000-9ff3ceab-eb2a-4a7a-9652-39062547e3cb-c000.snappy.parquet",
+      "size_bytes": 94529796,
+      "sha256": "071fac77ed83bb5f89ed3ff341fcfc21a9bb46744fb36a54f8c8eac3fc270637"
+    },
+    {
+      "relative_path": "rejected/part-00001-9ff3ceab-eb2a-4a7a-9652-39062547e3cb-c000.snappy.parquet",
+      "size_bytes": 94585275,
+      "sha256": "a609bf3759b30e36dd9d13c37a95da37665edab295e9dbafe7e387c655972ba8"
+    },
+    {
+      "relative_path": "rejected/part-00002-9ff3ceab-eb2a-4a7a-9652-39062547e3cb-c000.snappy.parquet",
+      "size_bytes": 94647859,
+      "sha256": "e1135ce013b9a5f9536e5e17eea8787fa5b0476b06a45f58d18daa061e42763f"
+    },
+    {
+      "relative_path": "rejected/part-00003-9ff3ceab-eb2a-4a7a-9652-39062547e3cb-c000.snappy.parquet",
+      "size_bytes": 94567939,
+      "sha256": "db988d7d1e6391d5efb06540ac42327442cfb8437d50a60bfad773082400adf7"
+    }
+  ],
+  "artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+  "manifest_sha256": "624c2cccbab5f5371259b1ea7f0bfc934b4dc277012d09f81c870d75e2d62bed"
+}

@@ -1,0 +1,653 @@
+{
+  "task_id": "TASK6",
+  "status": "PASS",
+  "completed_at_utc": "2026-12-09T08:27:07.955593+00:00",
+  "run_id": "task6_e4f0e9245ecd",
+  "checks": {
+    "full_etl_acceptance": true,
+    "all_full_etl_correctness_checks": true,
+    "yarn_application_succeeded": true,
+    "disk_guard_not_triggered": true,
+    "yarn_idle": true,
+    "production_source_integrity": true,
+    "core_source_integrity": true,
+    "protected_research_inputs": true,
+    "official_raw_count": true,
+    "official_accepted_count": true,
+    "official_rejected_count": true,
+    "official_count_reconciliation": true,
+    "etl_accounting_129_files": true,
+    "per_file_accounting": true,
+    "etl_accounting_totals": true,
+    "unambiguous_hdfs_payload": true,
+    "payload_size_matches_full_etl": true,
+    "payload_file_inventory_unchanged": true,
+    "payload_success_markers": true,
+    "parquet_file_count": true,
+    "initial_replication_health": true,
+    "export_capacity": true,
+    "artifact_persisted": true,
+    "persistent_artifact_directory": true,
+    "persistent_artifact_committed": true,
+    "artifact_identity": true,
+    "artifact_provenance": true,
+    "persistent_payload_bytes": true,
+    "persistent_payload_file_count": true,
+    "hdfs_drive_sha256_match": true,
+    "production_destination_unused": true,
+    "production_hdfs_exists": true,
+    "staging_path_retired": true,
+    "production_sha256_verification": true,
+    "production_replication": true,
+    "official_source_sha256": true,
+    "official_source_syntax": true,
+    "etl_counts_csv_readback": true,
+    "execution_evidence_preserved": true,
+    "protected_research_inputs_unchanged": true,
+    "bootstrap_environment_unchanged": true,
+    "cluster_health": true,
+    "yarn_idle_after_publication": true,
+    "physical_disk_reserve": true
+  },
+  "counts": {
+    "raw": 94958638,
+    "accepted": 92982150,
+    "rejected": 1976488
+  },
+  "service_counts": [
+    {
+      "service_type": "green",
+      "raw": 8049224,
+      "accepted": 8034716,
+      "rejected": 14508
+    },
+    {
+      "service_type": "uber",
+      "raw": 4534327,
+      "accepted": 4534327,
+      "rejected": 0
+    },
+    {
+      "service_type": "yellow",
+      "raw": 82375087,
+      "accepted": 80413107,
+      "rejected": 1961980
+    }
+  ],
+  "quality_counts": [
+    {
+      "service_type": "green",
+      "primary_quality_reason": "CORE_VALID",
+      "count": 8034716
+    },
+    {
+      "service_type": "green",
+      "primary_quality_reason": "ZERO_COORDINATE",
+      "count": 14508
+    },
+    {
+      "service_type": "uber",
+      "primary_quality_reason": "CORE_VALID",
+      "count": 4534327
+    },
+    {
+      "service_type": "yellow",
+      "primary_quality_reason": "CORE_VALID",
+      "count": 80413107
+    },
+    {
+      "service_type": "yellow",
+      "primary_quality_reason": "INVALID_COORDINATE",
+      "count": 42
+    },
+    {
+      "service_type": "yellow",
+      "primary_quality_reason": "ZERO_COORDINATE",
+      "count": 1961938
+    }
+  ],
+  "month_service_counts": [
+    {
+      "pickup_month": "2014-04",
+      "service_type": "green",
+      "count": 1306835
+    },
+    {
+      "pickup_month": "2014-04",
+      "service_type": "uber",
+      "count": 564516
+    },
+    {
+      "pickup_month": "2014-04",
+      "service_type": "yellow",
+      "count": 14321682
+    },
+    {
+      "pickup_month": "2014-05",
+      "service_type": "green",
+      "count": 1418664
+    },
+    {
+      "pickup_month": "2014-05",
+      "service_type": "uber",
+      "count": 652435
+    },
+    {
+      "pickup_month": "2014-05",
+      "service_type": "yellow",
+      "count": 14421650
+    },
+    {
+      "pickup_month": "2014-06",
+      "service_type": "green",
+      "count": 1335020
+    },
+    {
+      "pickup_month": "2014-06",
+      "service_type": "uber",
+      "count": 663844
+    },
+    {
+      "pickup_month": "2014-06",
+      "service_type": "yellow",
+      "count": 13449467
+    },
+    {
+      "pickup_month": "2014-07",
+      "service_type": "green",
+      "count": 1271288
+    },
+    {
+      "pickup_month": "2014-07",
+      "service_type": "uber",
+      "count": 796121
+    },
+    {
+      "pickup_month": "2014-07",
+      "service_type": "yellow",
+      "count": 12755933
+    },
+    {
+      "pickup_month": "2014-08",
+      "service_type": "green",
+      "count": 1342883
+    },
+    {
+      "pickup_month": "2014-08",
+      "service_type": "uber",
+      "count": 829275
+    },
+    {
+      "pickup_month": "2014-08",
+      "service_type": "yellow",
+      "count": 12352684
+    },
+    {
+      "pickup_month": "2014-09",
+      "service_type": "green",
+      "count": 1360026
+    },
+    {
+      "pickup_month": "2014-09",
+      "service_type": "uber",
+      "count": 1028136
+    },
+    {
+      "pickup_month": "2014-09",
+      "service_type": "yellow",
+      "count": 13111691
+    }
+  ],
+  "exact_duplicate_profile": [
+    {
+      "service_type": "green",
+      "groups": 2,
+      "rows_in_groups": 150,
+      "excess_candidates": 148,
+      "max_multiplicity": 146
+    },
+    {
+      "service_type": "uber",
+      "groups": 82403,
+      "rows_in_groups": 164984,
+      "excess_candidates": 82581,
+      "max_multiplicity": 3
+    },
+    {
+      "service_type": "yellow",
+      "groups": 220,
+      "rows_in_groups": 489,
+      "excess_candidates": 269,
+      "max_multiplicity": 36
+    }
+  ],
+  "near_duplicate_profile": [
+    {
+      "service_type": "green",
+      "groups": 8299,
+      "rows_in_groups": 16794,
+      "excess_candidates": 8495,
+      "max_multiplicity": 146
+    },
+    {
+      "service_type": "uber",
+      "groups": 84069,
+      "rows_in_groups": 168377,
+      "excess_candidates": 84308,
+      "max_multiplicity": 4
+    },
+    {
+      "service_type": "yellow",
+      "groups": 6549,
+      "rows_in_groups": 13672,
+      "excess_candidates": 7123,
+      "max_multiplicity": 36
+    }
+  ],
+  "accepted_schema": [
+    [
+      "pickup_datetime",
+      "timestamp"
+    ],
+    [
+      "pickup_latitude",
+      "double"
+    ],
+    [
+      "pickup_longitude",
+      "double"
+    ],
+    [
+      "duplicate_group_id",
+      "string"
+    ],
+    [
+      "record_id",
+      "string"
+    ],
+    [
+      "source_file",
+      "string"
+    ],
+    [
+      "source_record_ordinal",
+      "bigint"
+    ],
+    [
+      "token_count",
+      "int"
+    ],
+    [
+      "pickup_datetime_raw",
+      "string"
+    ],
+    [
+      "pickup_latitude_raw",
+      "string"
+    ],
+    [
+      "pickup_longitude_raw",
+      "string"
+    ],
+    [
+      "malformed",
+      "boolean"
+    ],
+    [
+      "label",
+      "int"
+    ],
+    [
+      "unknown_service",
+      "boolean"
+    ],
+    [
+      "missing_timestamp",
+      "boolean"
+    ],
+    [
+      "invalid_timestamp",
+      "boolean"
+    ],
+    [
+      "out_of_scope_time",
+      "boolean"
+    ],
+    [
+      "missing_latitude",
+      "boolean"
+    ],
+    [
+      "missing_longitude",
+      "boolean"
+    ],
+    [
+      "invalid_coordinate",
+      "boolean"
+    ],
+    [
+      "zero_coordinate",
+      "boolean"
+    ],
+    [
+      "outside_diagnostic_bbox",
+      "boolean"
+    ],
+    [
+      "primary_quality_reason",
+      "string"
+    ],
+    [
+      "exact_duplicate_count",
+      "bigint"
+    ],
+    [
+      "near_duplicate_count",
+      "bigint"
+    ],
+    [
+      "pickup_month",
+      "string"
+    ],
+    [
+      "service_type",
+      "string"
+    ]
+  ],
+  "rejected_schema": [
+    [
+      "service_type",
+      "string"
+    ],
+    [
+      "pickup_datetime",
+      "timestamp"
+    ],
+    [
+      "pickup_latitude",
+      "double"
+    ],
+    [
+      "pickup_longitude",
+      "double"
+    ],
+    [
+      "duplicate_group_id",
+      "string"
+    ],
+    [
+      "record_id",
+      "string"
+    ],
+    [
+      "source_file",
+      "string"
+    ],
+    [
+      "source_record_ordinal",
+      "bigint"
+    ],
+    [
+      "token_count",
+      "int"
+    ],
+    [
+      "pickup_datetime_raw",
+      "string"
+    ],
+    [
+      "pickup_latitude_raw",
+      "string"
+    ],
+    [
+      "pickup_longitude_raw",
+      "string"
+    ],
+    [
+      "malformed",
+      "boolean"
+    ],
+    [
+      "pickup_month",
+      "string"
+    ],
+    [
+      "label",
+      "int"
+    ],
+    [
+      "unknown_service",
+      "boolean"
+    ],
+    [
+      "missing_timestamp",
+      "boolean"
+    ],
+    [
+      "invalid_timestamp",
+      "boolean"
+    ],
+    [
+      "out_of_scope_time",
+      "boolean"
+    ],
+    [
+      "missing_latitude",
+      "boolean"
+    ],
+    [
+      "missing_longitude",
+      "boolean"
+    ],
+    [
+      "invalid_coordinate",
+      "boolean"
+    ],
+    [
+      "zero_coordinate",
+      "boolean"
+    ],
+    [
+      "outside_diagnostic_bbox",
+      "boolean"
+    ],
+    [
+      "primary_quality_reason",
+      "string"
+    ],
+    [
+      "rejected_raw_csv",
+      "string"
+    ],
+    [
+      "exact_duplicate_count",
+      "bigint"
+    ],
+    [
+      "near_duplicate_count",
+      "bigint"
+    ]
+  ],
+  "application": {
+    "application_id": "application_1796789144668_0007",
+    "application_name": "taxi_task6_e4f0e9245ecd",
+    "application_type": "SPARK",
+    "yarn_state": "FINISHED",
+    "yarn_final_status": "SUCCEEDED",
+    "yarn_elapsed_ms": 2630020,
+    "yarn_memory_seconds": 36304895,
+    "yarn_vcore_seconds": 13131,
+    "registration_404_count": 2,
+    "log_path": "/content/taxi_distributed_runtime/spark/logs/f332632d4a874df28615a6edfe0f8a23.log"
+  },
+  "full_etl_wall_seconds": 2639.19,
+  "full_etl_stage_seconds": {
+    "read_and_normalize": 1203.1,
+    "file_reconciliation": 23.782,
+    "identity_validation": 160.096,
+    "quality_reconciliation": 12.736,
+    "global_duplicate_processing": 460.46,
+    "accepted_rejected": 60.843,
+    "prewrite_fingerprints": 140.995,
+    "parquet_write": 400.519,
+    "parquet_readback": 155.326
+  },
+  "resources": {
+    "status": "COMPLETED",
+    "sample_count": 2634,
+    "sampling_errors": [
+      {
+        "timestamp": 1796794993.1951704,
+        "component": "yarn",
+        "error": "TimeoutError('timed out')"
+      }
+    ],
+    "cpu_mean_percent": 66.10546697038724,
+    "cpu_peak_sampled_percent": 99.6,
+    "physical_ram_peak_sampled_bytes": 34470076416,
+    "physical_ram_min_available_bytes": 20280315904,
+    "disk_used_delta_bytes": 33594642432,
+    "yarn_allocated_memory_peak_mb": 13824,
+    "yarn_allocated_vcores_peak": 5,
+    "yarn_allocated_containers_peak": 3,
+    "daemon_rss_sum_peak_sampled_bytes": 6596669440,
+    "container_rss_sum_peak_sampled_bytes": 11346317312,
+    "observed_container_ids": [
+      "container_1796789144668_0007_01_000001",
+      "container_1796789144668_0007_01_000002",
+      "container_1796789144668_0007_01_000004"
+    ],
+    "observed_executor_container_ids": [
+      "container_1796789144668_0007_01_000002",
+      "container_1796789144668_0007_01_000004"
+    ],
+    "measurement_scope": {
+      "physical_resources": "SYSTEM_WIDE",
+      "yarn_resources": "SCHEDULER_ALLOCATION",
+      "container_memory": "PROCESS_RSS_SUM",
+      "daemon_memory": "PROCESS_RSS_SUM",
+      "hard_resource_isolation": false
+    }
+  },
+  "disk_guard": {
+    "application_name": "taxi_task6_e4f0e9245ecd",
+    "simulation_enabled": false,
+    "initial_free_bytes": 191476387840,
+    "minimum_free_bytes": 112981155840,
+    "samples": 10530,
+    "warning_triggered": false,
+    "abort_triggered": false,
+    "application_id": "application_1796789144668_0007",
+    "monitor_minimum_free_bytes": 112981155840,
+    "peak_sampled_disk_delta_bytes": 78495232000,
+    "final_free_bytes": 157881397248,
+    "supervisor_restored": true
+  },
+  "publication_timing_seconds": {
+    "initial_replication_verification_seconds": 8.528,
+    "persist_seconds": 1088.364,
+    "drive_artifact_verification_seconds": 38.474,
+    "prepublication_sha256_seconds": 103.036,
+    "final_hdfs_sha256_seconds": 120.723,
+    "final_replication_seconds": 6.566
+  },
+  "artifact": {
+    "artifact_id": "task6",
+    "directory": "data/processed/task6",
+    "fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+    "manifest_sha256": "d90e18e95977b2e5b54fa83afe1a05a0b26a9e11559f6653cda0674cf42e936a",
+    "verified_files": 132,
+    "logical_bytes": 16650912621,
+    "hdfs_destination": "/taxi-bigdata/processed/task6",
+    "replication": {
+      "status": "HEALTHY",
+      "logical_blocks": 191,
+      "actual_replicas": 382
+    },
+    "storage": {
+      "accepted": {
+        "files": 126,
+        "logical_bytes": 16272581752,
+        "logical_gib": 15.155,
+        "min_file_mib": 55.623,
+        "mean_file_mib": 123.165,
+        "max_file_mib": 135.081,
+        "files_below_16_mib": 0
+      },
+      "rejected": {
+        "files": 4,
+        "logical_bytes": 378330869,
+        "logical_gib": 0.352,
+        "min_file_mib": 90.151,
+        "mean_file_mib": 90.201,
+        "max_file_mib": 90.263,
+        "files_below_16_mib": 0
+      }
+    }
+  },
+  "official_source": {
+    "path": "src/data/preprocess.py",
+    "sha256": "75c02ac65702f3935ee3915c3111a5ecaf4bc153d49019070fa9df58ac4ee144"
+  },
+  "etl_counts": {
+    "path": "reports/etl_counts.csv",
+    "sha256": "444852bd29b023aba5c4f41316a82e7c932bfb4009755f4e0cce3edc277a431d",
+    "source_files": 129
+  },
+  "protected_input_sha256": {
+    "data_manifest.csv": "27237e288c78d1d68175886b31f702c006c08870a6dcd92c15ff63140ec1ec1a",
+    "docs/baseline_replication_protocol.md": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+    "reports/baseline_data_profile.csv": "c0e40f637b3f9f57801422cc12bfbaeb2f72b60fe8acce7fb9e0178169283e20"
+  },
+  "environment_source_sha256": {
+    "configs/spark/resource_policy.json": "e0b0470dcab8d8583978d5a06904ebf89288a41dd48f4058de4bd89dbdfab4a2",
+    "notebooks/00_bootstrap_environment.ipynb": "1072b9bb904c21d7a966eea2e156c686db9c34cffb32619aacfd73119af65f30",
+    "src/bootstrap.py": "2ed346d363b11f3b9bb47b36783fb4fa3f89f5dc53561f08199d256d859514f2",
+    "src/resource_monitor.py": "cf40950ad4449282e94c6c9f58d472dcd490d50a7e3c83392d935f89c5284f58",
+    "src/artifact_manager.py": "fee1fa130ce2517069dbaada22a7d25e858eb1c11c92ba4cee758d9ebd7d081f",
+    "src/hdfs_artifact_adapter.py": "232b66d5e38ca721706eb3e183a7385644f124cfa62409fa54872a4cf03480d1"
+  },
+  "evidence_directory": "logs/task6/task6_e4f0e9245ecd",
+  "evidence_sha256": {
+    "core_correctness.json": "45cfb840e16ed52b2b170d7575fd8eedee627ff7e062627d5139a709dfe1437a",
+    "disk_guard_acceptance.json": "091910e0147a08755e45b40b79b0a24444cb59647da5cd4d54855c503799bbd9",
+    "full_etl_acceptance.json": "607ce6eed4d3986da0b18af095b8fef0c58b309c36c462faa205c9ad603f13df",
+    "full_etl_report.json": "2afdf3d7ae061cbc98f3cfb970a6725e47ded2c8cb939f47f65c09352ceef9e8",
+    "full_spec.json": "d83722dbc322c81eab12418ba2c4a8c449f057673234a200e65a8f9f31486d54",
+    "pilot_acceptance.json": "fbd4ea18ae2858b93f5b8172828fd41aaa19ba17e53805591cf7cde8276eb768",
+    "recovery_request.json": "b6cbd83b574d1a726465c8fc047640f8c9b435fdffe38d074f31f9b9dd9d67e6",
+    "recovery_test.json": "998f228cd63dc1e13bb3680d90a9288ce10bf2ae36bdf70a233e63bff1baec2d",
+    "spark_application.log": "08e392dccb69402660c390d306064a6b40e74b9b06ae2c6529071c9c31314cba",
+    "storage_safety_review.json": "6aa27544b7237d55ce5722ce99d8cdecea763ab18f84a1fba0c1ab37511f32ff"
+  },
+  "recovery_requests": [
+    {
+      "category": "processed",
+      "artifact_id": "task6",
+      "hdfs_destination": "/taxi-bigdata/processed/task6"
+    }
+  ],
+  "cluster_health": {
+    "daemons": 10,
+    "datanodes": 3,
+    "nodemanagers": 3,
+    "yarn_memory_mb": 24576,
+    "yarn_vcores": 6
+  },
+  "free_disk_gib": 132.012,
+  "available_ram_gib": 43.08,
+  "limitations": [
+    "Single physical host with three logical workers.",
+    "No hard physical resource isolation.",
+    "Disk usage peak is sampled, not continuous.",
+    "One YARN monitoring timeout was observed.",
+    "Full-scale read-back uses dual-hash multiset fingerprints rather than exact exceptAll.",
+    "Recovery was tested on a synthetic artifact; production payload integrity was verified without a full production restore.",
+    "Raw HDFS files were not rehashed in this publication cell."
+  ],
+  "spark_applications_submitted": 0,
+  "raw_data_scans": 0,
+  "production_artifact_published": true,
+  "official_source_published": true,
+  "etl_counts_published": true
+}
