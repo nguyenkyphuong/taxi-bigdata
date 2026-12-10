@@ -1,107 +1,31 @@
-# Raw and processed datasets
+
+
+# Dataset payloads
 data/raw/
-data/interim/
 data/processed/
-data/clean/
-data/baseline/
+data/features/
+**/payload/
 
-# Large data files
-*.parquet
-*.orc
-*.avro
-*.pkl
-*.zip
-*.tar
-*.tar.gz
-
-# Hadoop runtime
-hadoop_runtime/
-namenode/
-datanode/
+# Runtime and logs
 logs/
-*.log
-
-# Spark and Hive runtime
+runtime/
 spark-warehouse/
 metastore_db/
 derby.log
-checkpoint/
-checkpoints/
 
 # Python
 __pycache__/
 *.pyc
 .venv/
-venv/
-.env
-.pytest_cache/
-
-# Jupyter
 .ipynb_checkpoints/
-
-# IDE
-.idea/
-.vscode/
-
-# Operating system
-.DS_Store
-Thumbs.db
 
 # Temporary files
-tmp/
-temp/
 *.tmp
-
-# Keep important CSV reports
-!data_manifest.csv
-!reports/data_profile.csv
-
-# Taxi Big Data — generated and persistent data
-/data/
-/cache/
-/smoke_tests/
-/models/
-/benchmarks/
-
-# Large data and binary artifacts
-*.csv
-!data_manifest.csv
-*.parquet
-*.orc
-*.avro
-*.tar.gz
-*.zip
-*.pkl
-*.joblib
-*.jar
-*.pdf
-*.xlsx
-*.xlsm
-
-# Python
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-.pytest_cache/
-.venv/
-venv/
-
-# IDE and operating systems
-.idea/
-.vscode/
-.DS_Store
-
-# Runtime outputs
 *.log
-metastore_db/
-derby.log
-spark-warehouse/
-spark-events/
+.DS_Store
 
 # Credentials
 .env
 .env.*
-*.pem
-*.key
 credentials.json
-secrets.json
+*token.json

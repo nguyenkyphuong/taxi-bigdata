@@ -1,0 +1,434 @@
+{
+  "run_id": "task9a_cb811c1e19f7",
+  "snapshot_id": "baseline_2014_v1",
+  "accepted_records": 92982150,
+  "overall_service_counts": {
+    "yellow": 80413107,
+    "green": 8034716,
+    "uber": 4534327
+  },
+  "overall_service_share_pct": {
+    "yellow": 86.48230547476048,
+    "green": 8.641138110916987,
+    "uber": 4.8765564143225335
+  },
+  "monthly_counts": [
+    {
+      "pickup_month": "2014-04",
+      "yellow": 14321682,
+      "green": 1306835,
+      "uber": 564516
+    },
+    {
+      "pickup_month": "2014-05",
+      "yellow": 14421650,
+      "green": 1418664,
+      "uber": 652435
+    },
+    {
+      "pickup_month": "2014-06",
+      "yellow": 13449467,
+      "green": 1335020,
+      "uber": 663844
+    },
+    {
+      "pickup_month": "2014-07",
+      "yellow": 12755933,
+      "green": 1271288,
+      "uber": 796121
+    },
+    {
+      "pickup_month": "2014-08",
+      "yellow": 12352684,
+      "green": 1342883,
+      "uber": 829275
+    },
+    {
+      "pickup_month": "2014-09",
+      "yellow": 13111691,
+      "green": 1360026,
+      "uber": 1028136
+    }
+  ],
+  "monthly_share_pct": [
+    {
+      "pickup_month": "2014-04",
+      "yellow": 88.4434806006,
+      "green": 8.0703534662,
+      "uber": 3.4861659332
+    },
+    {
+      "pickup_month": "2014-05",
+      "yellow": 87.4423663393,
+      "green": 8.6017437117,
+      "uber": 3.955889949
+    },
+    {
+      "pickup_month": "2014-06",
+      "yellow": 87.0609711819,
+      "green": 8.6418396913,
+      "uber": 4.2971891268
+    },
+    {
+      "pickup_month": "2014-07",
+      "yellow": 86.0530169243,
+      "green": 8.5762576347,
+      "uber": 5.370725441
+    },
+    {
+      "pickup_month": "2014-08",
+      "yellow": 85.045221146,
+      "green": 9.2454224287,
+      "uber": 5.7093564254
+    },
+    {
+      "pickup_month": "2014-09",
+      "yellow": 84.5923571017,
+      "green": 8.774444506,
+      "uber": 6.6331983923
+    }
+  ],
+  "april_to_september_change_pct": {
+    "yellow": -8.448665457032211,
+    "green": 4.0702154441838445,
+    "uber": 82.12699020045491
+  },
+  "borough_counts": [
+    {
+      "area_id": "Staten Island",
+      "yellow": 976,
+      "green": 1105,
+      "uber": 1034
+    },
+    {
+      "area_id": "UNMAPPED",
+      "yellow": 97717,
+      "green": 7417,
+      "uber": 122433
+    },
+    {
+      "area_id": "Bronx",
+      "yellow": 56017,
+      "green": 648259,
+      "uber": 31584
+    },
+    {
+      "area_id": "Brooklyn",
+      "yellow": 1946188,
+      "green": 2681753,
+      "uber": 593595
+    },
+    {
+      "area_id": "Queens",
+      "yellow": 4480639,
+      "green": 2284264,
+      "uber": 342224
+    },
+    {
+      "area_id": "Manhattan",
+      "yellow": 73831570,
+      "green": 2411918,
+      "uber": 3443457
+    }
+  ],
+  "borough_share_pct": [
+    {
+      "area_id": "Staten Island",
+      "yellow": 31.3322632424,
+      "green": 35.4735152488,
+      "uber": 33.1942215088
+    },
+    {
+      "area_id": "UNMAPPED",
+      "yellow": 42.9398814415,
+      "green": 3.2592599103,
+      "uber": 53.8008586482
+    },
+    {
+      "area_id": "Bronx",
+      "yellow": 7.6124534558,
+      "green": 88.0954257603,
+      "uber": 4.2921207838
+    },
+    {
+      "area_id": "Brooklyn",
+      "yellow": 37.2723275297,
+      "green": 51.3594658736,
+      "uber": 11.3682065967
+    },
+    {
+      "area_id": "Queens",
+      "yellow": 63.0443074958,
+      "green": 32.1404697003,
+      "uber": 4.8152228038
+    },
+    {
+      "area_id": "Manhattan",
+      "yellow": 92.6520272549,
+      "green": 3.0267417078,
+      "uber": 4.3212310373
+    }
+  ],
+  "borough_unmapped_rate_pct": {
+    "yellow": 0.12151874693761057,
+    "green": 0.09231191245589764,
+    "uber": 2.7001360951691398
+  },
+  "regional_dominance_counts": [
+    {
+      "pickup_month": "2014-04",
+      "yellow": 18276,
+      "green": 16352,
+      "uber": 7209,
+      "TIE": 2599
+    },
+    {
+      "pickup_month": "2014-05",
+      "yellow": 18745,
+      "green": 17975,
+      "uber": 8344,
+      "TIE": 3273
+    },
+    {
+      "pickup_month": "2014-06",
+      "yellow": 17410,
+      "green": 17988,
+      "uber": 9594,
+      "TIE": 3204
+    },
+    {
+      "pickup_month": "2014-07",
+      "yellow": 16865,
+      "green": 16402,
+      "uber": 13517,
+      "TIE": 3518
+    },
+    {
+      "pickup_month": "2014-08",
+      "yellow": 15489,
+      "green": 16036,
+      "uber": 16817,
+      "TIE": 3640
+    },
+    {
+      "pickup_month": "2014-09",
+      "yellow": 14851,
+      "green": 15460,
+      "uber": 17790,
+      "TIE": 3457
+    }
+  ],
+  "regional_dominance_share_pct": [
+    {
+      "pickup_month": "2014-04",
+      "yellow": 41.1288144748,
+      "green": 36.7989918084,
+      "uber": 16.2233324332,
+      "TIE": 5.8488612836
+    },
+    {
+      "pickup_month": "2014-05",
+      "yellow": 38.7798167036,
+      "green": 37.1868341022,
+      "uber": 17.2621387343,
+      "TIE": 6.7712104599
+    },
+    {
+      "pickup_month": "2014-06",
+      "yellow": 36.1233297369,
+      "green": 37.3225993858,
+      "uber": 19.9062162835,
+      "TIE": 6.6478545937
+    },
+    {
+      "pickup_month": "2014-07",
+      "yellow": 33.5274939366,
+      "green": 32.6070533975,
+      "uber": 26.8716949624,
+      "TIE": 6.9937577035
+    },
+    {
+      "pickup_month": "2014-08",
+      "yellow": 29.7968527567,
+      "green": 30.849140087,
+      "uber": 32.3515832404,
+      "TIE": 7.002423916
+    },
+    {
+      "pickup_month": "2014-09",
+      "yellow": 28.8044532371,
+      "green": 29.9856472322,
+      "uber": 34.5048295124,
+      "TIE": 6.7050700182
+    }
+  ],
+  "top_taxi_zones": {
+    "yellow": [
+      {
+        "area_id": "237",
+        "pickup_count": 2886560,
+        "zone": "Upper East Side South",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "161",
+        "pickup_count": 2785807,
+        "zone": "Midtown Center",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "162",
+        "pickup_count": 2733783,
+        "zone": "Midtown East",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "79",
+        "pickup_count": 2700635,
+        "zone": "East Village",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "170",
+        "pickup_count": 2681602,
+        "zone": "Murray Hill",
+        "borough": "Manhattan"
+      }
+    ],
+    "green": [
+      {
+        "area_id": "255",
+        "pickup_count": 423250,
+        "zone": "Williamsburg (North Side)",
+        "borough": "Brooklyn"
+      },
+      {
+        "area_id": "7",
+        "pickup_count": 399781,
+        "zone": "Astoria",
+        "borough": "Queens"
+      },
+      {
+        "area_id": "74",
+        "pickup_count": 389553,
+        "zone": "East Harlem North",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "41",
+        "pickup_count": 379685,
+        "zone": "Central Harlem",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "75",
+        "pickup_count": 342695,
+        "zone": "East Harlem South",
+        "borough": "Manhattan"
+      }
+    ],
+    "uber": [
+      {
+        "area_id": "161",
+        "pickup_count": 176800,
+        "zone": "Midtown Center",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "234",
+        "pickup_count": 146838,
+        "zone": "Union Sq",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "231",
+        "pickup_count": 140461,
+        "zone": "TriBeCa/Civic Center",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "79",
+        "pickup_count": 125652,
+        "zone": "East Village",
+        "borough": "Manhattan"
+      },
+      {
+        "area_id": "249",
+        "pickup_count": 110892,
+        "zone": "West Village",
+        "borough": "Manhattan"
+      }
+    ]
+  },
+  "geographic_mapping": {
+    "taxi_zone": {
+      "geographic_level": "taxi_zone",
+      "records": 92982150,
+      "unmapped": 190929,
+      "ambiguous": 1,
+      "mapped": 92791220,
+      "mapping_pct": 99.79465951260538
+    },
+    "borough": {
+      "geographic_level": "borough",
+      "records": 92982150,
+      "unmapped": 227567,
+      "ambiguous": 0,
+      "mapped": 92754583,
+      "mapping_pct": 99.75525732627176
+    }
+  },
+  "heatmap_summary": [
+    {
+      "pickup_date": "2014-04-15",
+      "service_type": "uber",
+      "selected_pickups": 20641,
+      "manhattan_pickups": 17334,
+      "outside_manhattan": 3307,
+      "occupied_bins": 6256
+    },
+    {
+      "pickup_date": "2014-04-15",
+      "service_type": "yellow",
+      "selected_pickups": 471544,
+      "manhattan_pickups": 439441,
+      "outside_manhattan": 32103,
+      "occupied_bins": 12960
+    },
+    {
+      "pickup_date": "2014-09-16",
+      "service_type": "uber",
+      "selected_pickups": 36092,
+      "manhattan_pickups": 28853,
+      "outside_manhattan": 7239,
+      "occupied_bins": 7954
+    },
+    {
+      "pickup_date": "2014-09-16",
+      "service_type": "yellow",
+      "selected_pickups": 440365,
+      "manhattan_pickups": 409846,
+      "outside_manhattan": 30519,
+      "occupied_bins": 12396
+    }
+  ],
+  "heatmap_grid": {
+    "crs": "EPSG:32618",
+    "origin_x": 580450,
+    "origin_y": 4504000,
+    "nx": 234,
+    "ny": 439,
+    "bin_size_m": 50,
+    "gaussian_sigma_m": 100
+  },
+  "cross_engine_equivalence": {
+    "union_keys": 508403,
+    "missing_in_mapreduce": 0,
+    "extra_in_mapreduce": 0,
+    "count_mismatches": 0,
+    "matched_keys": 508403,
+    "absolute_count_difference": 0
+  },
+  "analytics_specification_sha256": "728e9f3961e837b00bb5f5516d5f92991b92ab185db347c6ab40f889e8e1a184",
+  "geography_fingerprint": "c919a5d6840f57001392deccda90110bb24e4f365b826866af8960c9b5c45e02"
+}

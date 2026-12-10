@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "status": "COMMITTED",
+  "artifact_id": "task9",
+  "category": "features",
+  "created_at": "2026-12-09T15:48:50.565598+00:00",
+  "artifact_path": "data/features/task9",
+  "provenance": {
+    "task_id": 9,
+    "source": {
+      "snapshot_id": "baseline_2014_v1",
+      "source_artifact_id": "task6",
+      "source_artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+      "snapshot_artifact_fingerprint": "85789ea853ef44d40b539c08d25333d4815e8910d575befea5d338248304f904",
+      "grid_source_sha256": "da9ca2741ec79530fdd86d783c2ddc33d41fd3f9f00c2948ac3395b1d1747435",
+      "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f"
+    },
+    "configuration_fingerprint": "338eefdf5f12e93fede1db07389cb06d99afdf2fad18c06feb5542f3a28d6d51",
+    "dataset_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+    "recovery_metadata": {
+      "bootstrap_request": {
+        "category": "features",
+        "artifact_id": "task9",
+        "hdfs_destination": "/taxi-bigdata/features/task9"
+      },
+      "datasets": [
+        "region_statistics",
+        "region_support"
+      ],
+      "usage": "DESCRIPTIVE_ONLY",
+      "accepted_records": 92982150,
+      "month_region_pairs": 294811,
+      "month_region_service_groups": 508403,
+      "full_spatial_dataset_persisted": false,
+      "source_regeneration_required_for_ml": true
+    }
+  },
+  "file_count": 14,
+  "total_bytes": 10372437,
+  "files": [
+    {
+      "relative_path": "region_statistics/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "region_statistics/pickup_month=2014-04/part-00003-4741505b-25d6-4386-a3f3-8817b55f2532.c000.snappy.parquet",
+      "size_bytes": 731753,
+      "sha256": "6c50aa0d9954af18d478ecd978ff9448c812e564ddf391c20dd314d9112d6f33"
+    },
+    {
+      "relative_path": "region_statistics/pickup_month=2014-05/part-00005-4741505b-25d6-4386-a3f3-8817b55f2532.c000.snappy.parquet",
+      "size_bytes": 805684,
+      "sha256": "9dd5794de64a55ca590119433d080ab090045fb005a15999b02b1b6d83298a5b"
+    },
+    {
+      "relative_path": "region_statistics/pickup_month=2014-06/part-00000-4741505b-25d6-4386-a3f3-8817b55f2532.c000.snappy.parquet",
+      "size_bytes": 800996,
+      "sha256": "90de937cd7ba9d6a977431c345268f7133660d2ee11e7f1503c8d4eb05341de1"
+    },
+    {
+      "relative_path": "region_statistics/pickup_month=2014-07/part-00003-4741505b-25d6-4386-a3f3-8817b55f2532.c000.snappy.parquet",
+      "size_bytes": 837382,
+      "sha256": "920607749216411fc67894d35fcd78483b981062a329a4b36d619ebfe53b7c16"
+    },
+    {
+      "relative_path": "region_statistics/pickup_month=2014-08/part-00003-4741505b-25d6-4386-a3f3-8817b55f2532.c000.snappy.parquet",
+      "size_bytes": 866160,
+      "sha256": "3113a3df49be78c63a038258ad83b24747b5eb24cbd38f48eaba4eab3d34c477"
+    },
+    {
+      "relative_path": "region_statistics/pickup_month=2014-09/part-00002-4741505b-25d6-4386-a3f3-8817b55f2532.c000.snappy.parquet",
+      "size_bytes": 893820,
+      "sha256": "c9d1f48f43c78fa6978ad1d10abf7668cae3fc04805db1bae52a7d590d525bdd"
+    },
+    {
+      "relative_path": "region_support/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "region_support/pickup_month=2014-04/part-00003-8687efe9-8706-415d-a45d-3bfb81bbcb36.c000.snappy.parquet",
+      "size_bytes": 830065,
+      "sha256": "acc15e58fa00b39b91aa8d850d79a7e9aad0c17c579656d99dd549a4e29fdc56"
+    },
+    {
+      "relative_path": "region_support/pickup_month=2014-05/part-00005-8687efe9-8706-415d-a45d-3bfb81bbcb36.c000.snappy.parquet",
+      "size_bytes": 896005,
+      "sha256": "64f09ac95dd229bb1b8283090d2355cb9ad179eb37112874d3f0bf9afb3df693"
+    },
+    {
+      "relative_path": "region_support/pickup_month=2014-06/part-00000-8687efe9-8706-415d-a45d-3bfb81bbcb36.c000.snappy.parquet",
+      "size_bytes": 890517,
+      "sha256": "bd23254649c245e0252cea8a5babce39b128a6cfd84fe91905061733cd6b49ea"
+    },
+    {
+      "relative_path": "region_support/pickup_month=2014-07/part-00003-8687efe9-8706-415d-a45d-3bfb81bbcb36.c000.snappy.parquet",
+      "size_bytes": 923053,
+      "sha256": "fb67ae48730e8b1958742190259ee37949df85a1a23fcaf0fc8b503ad2f1a316"
+    },
+    {
+      "relative_path": "region_support/pickup_month=2014-08/part-00003-8687efe9-8706-415d-a45d-3bfb81bbcb36.c000.snappy.parquet",
+      "size_bytes": 950122,
+      "sha256": "0124255f7a94984b56fe49594a2133f12b1d1e88ea6267610ca765ac09c2ed0a"
+    },
+    {
+      "relative_path": "region_support/pickup_month=2014-09/part-00002-8687efe9-8706-415d-a45d-3bfb81bbcb36.c000.snappy.parquet",
+      "size_bytes": 946880,
+      "sha256": "80473c72d443b1b25c70128b236a3252f83196f66446a7f94dc6318fcb829036"
+    }
+  ],
+  "artifact_fingerprint": "c8685df4eed92b3e0b4f7611506a6a568fd15e7c318a77a778732291efe1da31",
+  "manifest_sha256": "81ee38c0be443c46005a2f9f7fe203bdfe3b2661dcf9b1693eebd327dcfc621a"
+}

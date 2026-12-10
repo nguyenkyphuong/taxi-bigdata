@@ -1,0 +1,281 @@
+{
+  "task_id": "9a",
+  "run_id": "task9a_cb811c1e19f7",
+  "status": "PASS",
+  "technical_status": "PASS",
+  "research_review_status": "PASS",
+  "snapshot_id": "baseline_2014_v1",
+  "accepted_records": 92982150,
+  "checkpoints": {
+    "cell1": "PASS",
+    "cell2": "PASS",
+    "cell3": "PASS",
+    "cell4": "PASS",
+    "cell5a": "PASS",
+    "cell5b": "PASS",
+    "cell6": "PASS",
+    "cell7": "PASS",
+    "cell8": "PASS",
+    "cell9": "PASS",
+    "cell10a": "PASS",
+    "cell10b": "PASS",
+    "cell11a": "PASS",
+    "cell11b": "PASS",
+    "cell11c": "PASS",
+    "cell12a": "PASS",
+    "cell12ba": "PASS",
+    "cell12bb": "PASS"
+  },
+  "cross_engine_equivalence": {
+    "union_keys": 508403,
+    "missing_in_mapreduce": 0,
+    "extra_in_mapreduce": 0,
+    "count_mismatches": 0,
+    "matched_keys": 508403,
+    "absolute_count_difference": 0
+  },
+  "geographic_mapping": {
+    "taxi_zone": {
+      "geographic_level": "taxi_zone",
+      "records": 92982150,
+      "unmapped": 190929,
+      "ambiguous": 1,
+      "mapped": 92791220,
+      "mapping_pct": 99.79465951260538
+    },
+    "borough": {
+      "geographic_level": "borough",
+      "records": 92982150,
+      "unmapped": 227567,
+      "ambiguous": 0,
+      "mapped": 92754583,
+      "mapping_pct": 99.75525732627176
+    }
+  },
+  "heatmap_summary": [
+    {
+      "pickup_date": "2014-04-15",
+      "service_type": "uber",
+      "selected_pickups": 20641,
+      "manhattan_pickups": 17334,
+      "outside_manhattan": 3307,
+      "occupied_bins": 6256
+    },
+    {
+      "pickup_date": "2014-04-15",
+      "service_type": "yellow",
+      "selected_pickups": 471544,
+      "manhattan_pickups": 439441,
+      "outside_manhattan": 32103,
+      "occupied_bins": 12960
+    },
+    {
+      "pickup_date": "2014-09-16",
+      "service_type": "uber",
+      "selected_pickups": 36092,
+      "manhattan_pickups": 28853,
+      "outside_manhattan": 7239,
+      "occupied_bins": 7954
+    },
+    {
+      "pickup_date": "2014-09-16",
+      "service_type": "yellow",
+      "selected_pickups": 440365,
+      "manhattan_pickups": 409846,
+      "outside_manhattan": 30519,
+      "occupied_bins": 12396
+    }
+  ],
+  "artifact": {
+    "status": "PASS",
+    "run_id": "task9a_cb811c1e19f7",
+    "artifact_id": "task9a",
+    "category": "features",
+    "artifact_path": "data/features/task9a",
+    "artifact_status": "COMMITTED",
+    "artifact_fingerprint": "360103973d3e49b1f76a8cadcc5a30f1a65ffb1a4a2b1f44250e3860805809d7",
+    "canonical_manifest_sha256": "1b29aff8b34ac2eee055811284790ad9ec62e091eeedeebc6b10cce4f84c6c6a",
+    "manifest_file_sha256": "7479519249cf2684c917d4ca49e303ea278f2ec969219e8cd3601fedfc75a7c5",
+    "verified_files": 17,
+    "verified_bytes": 18130595,
+    "hdfs_destination": "/taxi-bigdata/features/task9a",
+    "hdfs_recovery_action": "RESTORED",
+    "replication": {
+      "status": "HEALTHY",
+      "logical_blocks": 11,
+      "actual_replicas": 22
+    },
+    "datasets": [
+      "daily_pickups",
+      "geographic_pickups",
+      "heatmap_bins",
+      "mapreduce_region_statistics",
+      "monthly_pickups",
+      "region_statistics"
+    ]
+  },
+  "hive_tables": {
+    "daily_pickups": {
+      "table": "taxi_bigdata.daily_pickups_v1",
+      "location": "hdfs://127.0.0.1:21000/taxi-bigdata/features/task9a/daily_pickups",
+      "action": "UPDATED",
+      "content_equivalence": "PASS",
+      "keys": 549,
+      "records": 92982150
+    },
+    "monthly_pickups": {
+      "table": "taxi_bigdata.monthly_pickups_v1",
+      "location": "hdfs://127.0.0.1:21000/taxi-bigdata/features/task9a/monthly_pickups",
+      "action": "UPDATED",
+      "content_equivalence": "PASS",
+      "keys": 18,
+      "records": 92982150
+    },
+    "region_statistics": {
+      "table": "taxi_bigdata.region_statistics_v1",
+      "location": "hdfs://127.0.0.1:21000/taxi-bigdata/features/task9a/region_statistics",
+      "action": "UPDATED",
+      "content_equivalence": "PASS",
+      "keys": 508403,
+      "records": 92982150
+    }
+  },
+  "published_files": {
+    "reports/research_findings.json": {
+      "sha256": "6c731ccbe684ab63816b02c290ee996ed5809c415f289d2b0d6a09ee19accdde",
+      "bytes": 9566
+    },
+    "reports/output_equivalence.md": {
+      "sha256": "d17c005133c965fa3a476799112fbbfa8d316c8a6232d8fdd410f7190c535261",
+      "bytes": 1596
+    },
+    "reports/paper_analytics.md": {
+      "sha256": "e79b2bff0f8f098419d22fc029f16fef65ca4b59ae7d40e5dd8100c996bd6704",
+      "bytes": 10483
+    },
+    "reports/task9a_data/daily_pickups.csv": {
+      "sha256": "0ea4926edeb1ff0163d03ee1479e2e8321a295518731f72d79bf435dada74a20",
+      "bytes": 17253
+    },
+    "reports/task9a_data/monthly_pickups.csv": {
+      "sha256": "47eaa4cd0947e36879dda4a1177017487626a1228589cae3b529363dff1cea06",
+      "bytes": 955
+    },
+    "reports/task9a_data/geographic_pickups.csv": {
+      "sha256": "f05946fc2d343785cb63f709b1a9e1dd1a7dd72a7fbd233d9d1ac922a9016dfe",
+      "bytes": 149727
+    },
+    "reports/task9a_data/heatmap_bins.csv": {
+      "sha256": "bd86ef3d5ef3b1060c38b6bfb7f55fc245e005f2bfa8edbda05b4fd6a7e2e341",
+      "bytes": 1073759
+    },
+    "reports/task9a_data/regional_dominance.csv": {
+      "sha256": "6022d586358ada94e900f5d40a6003083072ba5a98c7981d9868bc82e2edfaf2",
+      "bytes": 502
+    },
+    "reports/pickup_analysis.csv": {
+      "sha256": "47eaa4cd0947e36879dda4a1177017487626a1228589cae3b529363dff1cea06",
+      "bytes": 955
+    },
+    "reports/figures/task9a/01_daily_pickup_trends.png": {
+      "sha256": "578515431d50179a870b876bbff08bcb579548e3e20aff0ba5e97b18252a34d4",
+      "bytes": 650746
+    },
+    "reports/figures/task9a/01_daily_pickup_trends.pdf": {
+      "sha256": "f797bceb8927ba0a4fa147a9113dc60e320c5ef7078d3b4600508f0559c8b9b5",
+      "bytes": 25791
+    },
+    "reports/figures/task9a/02_monthly_pickup_counts.png": {
+      "sha256": "077393e84ceaaf858e9070cdb27c276bf6c94e483976ce58028950a52c994b54",
+      "bytes": 106997
+    },
+    "reports/figures/task9a/02_monthly_pickup_counts.pdf": {
+      "sha256": "0f24261dd5bc61a759e7cde3fe84435648f190509bf6ef673bbe8b1fc039a682",
+      "bytes": 14879
+    },
+    "reports/figures/task9a/03_monthly_service_share.png": {
+      "sha256": "6f8c1415355e1a553f38f4c712e93b6bbfafc809e0c8c3038d88b810c7ab9ed2",
+      "bytes": 107713
+    },
+    "reports/figures/task9a/03_monthly_service_share.pdf": {
+      "sha256": "9b76023bbc3923362e506446549c8d5e5e7c3fd02c964faf54b156cbc3b1e936",
+      "bytes": 15615
+    },
+    "reports/figures/task9a/04_regional_dominance.png": {
+      "sha256": "3b9a6948f5aebf4d3cb420b78b5d966704ae62f439a2e2c9a3e8042b310d0d1f",
+      "bytes": 184326
+    },
+    "reports/figures/task9a/04_regional_dominance.pdf": {
+      "sha256": "ca8c4ba2fb8e329d9856568bdda03c10d902d304922bc2546096dbdcbf8e8782",
+      "bytes": 17109
+    },
+    "reports/figures/task9a/05_borough_distribution.png": {
+      "sha256": "f4436c83c7004b8a987aeccbcc9623d40dd12dc18f0747cc82af87d93b9e07df",
+      "bytes": 99012
+    },
+    "reports/figures/task9a/05_borough_distribution.pdf": {
+      "sha256": "5936f0eb401a4a1180978b3630b2ab504fc5bf1f5397c0593c01dbf066784426",
+      "bytes": 16055
+    },
+    "reports/figures/task9a/06_taxi_zone_distribution.png": {
+      "sha256": "a9f95ffb20610ebc28c4181596506ff46f2b89c01a6280400b742fd2813e46ef",
+      "bytes": 1050539
+    },
+    "reports/figures/task9a/06_taxi_zone_distribution.pdf": {
+      "sha256": "1568d34017320817a83099a60dba541db4ac7018e0a2415cf0eaaec56c25700c",
+      "bytes": 5220085
+    },
+    "reports/figures/task9a/07_manhattan_heatmaps.png": {
+      "sha256": "c0f3f32b593357d0890b63bad7c01c82a7ffbb82343a6fa9ecdac20b82e8e876",
+      "bytes": 788157
+    },
+    "reports/figures/task9a/07_manhattan_heatmaps.pdf": {
+      "sha256": "7538d16804883158f3d29fedcb8bb4c760b2b1fed9e042d153b2e7b533cef03a",
+      "bytes": 180586
+    },
+    "reports/figures/task9a/08_manhattan_heatmaps_log.png": {
+      "sha256": "4cfe7c197c585a83e7f111cbd4aff437e3f9387d1906551ffbd73bfbd6931369",
+      "bytes": 923836
+    },
+    "reports/figures/task9a/08_manhattan_heatmaps_log.pdf": {
+      "sha256": "d1e3c5fa8545ff6a65613d0bb9c3c709d7fced0320838f0f3c65343cf502d4b4",
+      "bytes": 266971
+    },
+    "reports/task9a_sql/create_external_tables.sql": {
+      "sha256": "e8ac2f7a9e95fa418a67843899f65241edd20bf34f06b3166ebd0cc918484670",
+      "bytes": 575
+    },
+    "reports/task9a_sql/analysis_queries.sql": {
+      "sha256": "a1d70a61b2acf3f1c4bd02eb3fb58e7b44fa6d9010cb71309c5f30b4dd89f2b9",
+      "bytes": 2552
+    }
+  },
+  "figure_count": 8,
+  "published_file_count": 27,
+  "review": {
+    "heatmaps_visual_review": "PASS",
+    "other_six_figures_visual_review": "PASS",
+    "final_paper_comparison": "PASS_QUALITATIVE",
+    "drive_browser_visibility": "PASS_USER_CONFIRMED",
+    "drive_mounted_payload_verification": "PASS"
+  },
+  "limitations": {
+    "paper_replication_type": "APPROXIMATE",
+    "formal_performance_benchmark": false,
+    "causal_inference": false,
+    "ml_evaluation": false,
+    "supplemental_2015_analysis": "SKIPPED",
+    "physical_multi_node_fault_tolerance": false
+  },
+  "analytics_specification_sha256": "728e9f3961e837b00bb5f5516d5f92991b92ab185db347c6ab40f889e8e1a184",
+  "geography_fingerprint": "c919a5d6840f57001392deccda90110bb24e4f365b826866af8960c9b5c45e02",
+  "task_status": "DONE",
+  "review_notes": [
+    "All eight figures visually reviewed.",
+    "Minor figure layout issues are non-blocking.",
+    "Qualitative findings agree with Section 4.2 of the paper.",
+    "Exact quantitative replication is not claimed.",
+    "All six artifact datasets visible in Google Drive, user confirmed.",
+    "Uploaded research report reviewed; published version not independently inspected."
+  ]
+}

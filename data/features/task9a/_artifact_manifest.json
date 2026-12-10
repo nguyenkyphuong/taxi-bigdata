@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "status": "COMMITTED",
+  "artifact_id": "task9a",
+  "category": "features",
+  "created_at": "2026-12-10T08:31:18.429448+00:00",
+  "artifact_path": "data/features/task9a",
+  "provenance": {
+    "task_id": "9a",
+    "source": {
+      "run_id": "task9a_cb811c1e19f7",
+      "snapshot_id": "baseline_2014_v1",
+      "task6_artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+      "task9_artifact_fingerprint": "c8685df4eed92b3e0b4f7611506a6a568fd15e7c318a77a778732291efe1da31",
+      "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+      "geography_fingerprint": "c919a5d6840f57001392deccda90110bb24e4f365b826866af8960c9b5c45e02"
+    },
+    "configuration_fingerprint": "728e9f3961e837b00bb5f5516d5f92991b92ab185db347c6ab40f889e8e1a184",
+    "dataset_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+    "recovery_metadata": {
+      "bootstrap_request": {
+        "category": "features",
+        "artifact_id": "task9a",
+        "hdfs_destination": "/taxi-bigdata/features/task9a"
+      },
+      "datasets": [
+        "daily_pickups",
+        "geographic_pickups",
+        "heatmap_bins",
+        "mapreduce_region_statistics",
+        "monthly_pickups",
+        "region_statistics"
+      ],
+      "accepted_records": 92982150,
+      "regional_keys": 508403,
+      "cross_engine_equivalence_pct": 100.0,
+      "usage": "DESCRIPTIVE_ONLY",
+      "formal_benchmark": false,
+      "ml_training_dataset": false
+    }
+  },
+  "file_count": 17,
+  "total_bytes": 18130595,
+  "files": [
+    {
+      "relative_path": "daily_pickups/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "daily_pickups/part-00000-d6433cea-24ad-4cc3-b45a-011ef420f62f-c000.snappy.parquet",
+      "size_bytes": 5395,
+      "sha256": "7466b4a034fb718f42f3cd52ea8f0e063bc8f7c469242a6e83d09a6a6a1d248a"
+    },
+    {
+      "relative_path": "geographic_pickups/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "geographic_pickups/part-00000-58c205cd-f110-4ac3-b297-a315888dee7f-c000.snappy.parquet",
+      "size_bytes": 26513,
+      "sha256": "f9ea24ff00d7e4aebfa7f3ec152dd3035501fbe004ab168e62a0ca8d837ffaca"
+    },
+    {
+      "relative_path": "heatmap_bins/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "heatmap_bins/part-00000-a78de240-5223-434b-b976-0bd64408fba4-c000.snappy.parquet",
+      "size_bytes": 42998,
+      "sha256": "f121a0532cf790166cc27df5d7507eeff95b912434656535e8aa994a5c6b23bf"
+    },
+    {
+      "relative_path": "heatmap_bins/part-00001-a78de240-5223-434b-b976-0bd64408fba4-c000.snappy.parquet",
+      "size_bytes": 43262,
+      "sha256": "b4d007f9d1e2a3254328832ba4497f3cce949a370f50c6b872a49f86a2241b35"
+    },
+    {
+      "relative_path": "heatmap_bins/part-00002-a78de240-5223-434b-b976-0bd64408fba4-c000.snappy.parquet",
+      "size_bytes": 57729,
+      "sha256": "aa4503c3360e9021453f124c9e1eca892a9bcb1378ab24b9d29e5febd6f6b8cf"
+    },
+    {
+      "relative_path": "mapreduce_region_statistics/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "mapreduce_region_statistics/part-r-00000",
+      "size_bytes": 14982766,
+      "sha256": "5e8377b4e800b13e61b365dc670891d78293bc7f744c62c8c44e17df4c5921e8"
+    },
+    {
+      "relative_path": "monthly_pickups/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "monthly_pickups/part-00000-51bbfff9-cce0-4273-90c9-a7e693d85413-c000.snappy.parquet",
+      "size_bytes": 2142,
+      "sha256": "5e145f75edff939f9131be10a9c33b6784e2a172823041daa4a657c430cc2f96"
+    },
+    {
+      "relative_path": "region_statistics/_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "region_statistics/part-00000-3e940bc6-b270-47a7-96e3-7a4afadfa65d-c000.snappy.parquet",
+      "size_bytes": 738933,
+      "sha256": "5d0a0705fe988fa2aba5d5125b5ca29529539189df60051459d29198db788a48"
+    },
+    {
+      "relative_path": "region_statistics/part-00001-3e940bc6-b270-47a7-96e3-7a4afadfa65d-c000.snappy.parquet",
+      "size_bytes": 732335,
+      "sha256": "12ce08e712e55d855c5eef2f7eb7928492c2fddb8d6e49c5965552d1fb2b870f"
+    },
+    {
+      "relative_path": "region_statistics/part-00002-3e940bc6-b270-47a7-96e3-7a4afadfa65d-c000.snappy.parquet",
+      "size_bytes": 739748,
+      "sha256": "5077764ef709a3134013e7f76c04a727cf8b584f0fb089333f9c5f708b13cf93"
+    },
+    {
+      "relative_path": "region_statistics/part-00003-3e940bc6-b270-47a7-96e3-7a4afadfa65d-c000.snappy.parquet",
+      "size_bytes": 758774,
+      "sha256": "594a3019b7c6da662ac6c0d305e8438104c2b3b5a4e9e33c23f270c90feb6093"
+    }
+  ],
+  "artifact_fingerprint": "360103973d3e49b1f76a8cadcc5a30f1a65ffb1a4a2b1f44250e3860805809d7",
+  "manifest_sha256": "1b29aff8b34ac2eee055811284790ad9ec62e091eeedeebc6b10cce4f84c6c6a"
+}
