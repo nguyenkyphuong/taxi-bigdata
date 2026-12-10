@@ -1,0 +1,94 @@
+{
+  "config_version": "1.0.0",
+  "status": "LOCKED_FOR_BASELINE",
+  "source_task": "12d",
+  "source_run_id": "task12d_2e27c68887b1",
+  "created_at_utc": "2026-12-10T16:33:20.479978+00:00",
+  "research_method": "ADAPTED_REGIONAL_LR",
+  "implementation": {
+    "name": "regional_lr_core",
+    "version": "0.1.1",
+    "sha256": "5f558d7e44b59ec34602b4fbb1fd562058c7576342d5bd9b253fcb10aaca97e6",
+    "reference": "Spark MLlib LogisticRegression",
+    "execution": "SPARK_YARN_GROUPED_PANDAS",
+    "optimizer": "SCIPY_L_BFGS_B_UNBOUNDED"
+  },
+  "input": {
+    "artifact_category": "features",
+    "artifact_id": "task10",
+    "artifact_fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+    "source_run_id": "task10_71fc57cccbcd"
+  },
+  "features": [
+    "pickup_latitude",
+    "pickup_longitude"
+  ],
+  "routing_columns": [
+    "pickup_month",
+    "region_id"
+  ],
+  "label_mapping": {
+    "yellow": 0,
+    "green": 1,
+    "uber": 2
+  },
+  "prediction_states": {
+    "UNKNOWN": -1,
+    "TIE": -2
+  },
+  "training": {
+    "population": "FULL_TRAIN",
+    "split": "train",
+    "subsets": [
+      "fit",
+      "validation"
+    ],
+    "expected_records": 74385047,
+    "expected_regions": 272414,
+    "expected_eligible_models": 68901
+  },
+  "eligibility": {
+    "minimum_support": 10,
+    "minimum_classes": 2,
+    "minimum_records_per_observed_class": 2
+  },
+  "hyperparameters": {
+    "family": "multinomial",
+    "fitIntercept": true,
+    "standardization": true,
+    "standardization_ddof": 1,
+    "center_features": true,
+    "regParam": 0.01,
+    "elasticNetParam": 0.0,
+    "maxIter": 100,
+    "ftol": 1e-12,
+    "gtol": 1e-06,
+    "maxcor": 10,
+    "maxls": 50,
+    "class_weighting": false,
+    "resampling": false
+  },
+  "fallback": {
+    "no_training_data": "UNKNOWN",
+    "single_class": "SINGLE_CLASS",
+    "below_support": "TRAIN_MAJORITY",
+    "insufficient_class_support": "TRAIN_MAJORITY",
+    "fit_failure": "TRAIN_MAJORITY",
+    "majority_tie": "TIE",
+    "exact_probability_tie": "TIE"
+  },
+  "resource_policy": {
+    "runtime_budget_seconds": 14400,
+    "expected_executors": 2,
+    "expected_executor_cores": 2,
+    "expected_concurrent_workers": 4,
+    "blas_threads_per_worker": 1,
+    "disk_reserve_gib": 30
+  },
+  "evaluation": {
+    "test_split": "test",
+    "test_access_during_pilot": false,
+    "primary_metric": "MEAN_MONTHLY_REGION_ACCURACY",
+    "unknown_and_tie_count_as_incorrect": true
+  }
+}

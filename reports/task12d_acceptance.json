@@ -1,0 +1,214 @@
+{
+  "task": "12d",
+  "run_id": "task12d_2e27c68887b1",
+  "created_at_utc": "2026-12-10T16:33:20.479978+00:00",
+  "status": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "task_status": "PENDING_FINAL_REVIEW",
+  "test_access": false,
+  "selected_configuration": {
+    "threshold": 10,
+    "regParam": 0.01,
+    "implementation": "ADAPTED_REGIONAL_LR"
+  },
+  "gates": {
+    "task10_recovery": "PASS",
+    "regional_support": "PASS",
+    "stratified_sampling": "PASS",
+    "mllib_reference": "COMPLETED",
+    "executor_dependencies": "PASS",
+    "unit_tests": "PASS",
+    "numerical_equivalence": "15_OF_16",
+    "regularized_reference_comparisons": "4_OF_4",
+    "complete_separation_diagnostic": "CONFIRMED",
+    "pilot_training": "PASS",
+    "pilot_evaluation": "COMPLETED",
+    "full_month_stress": "PASS",
+    "planning_budget": "PASS",
+    "full_training_population": "PASS",
+    "protocol_amendment": "PENDING_FINAL_REVIEW"
+  },
+  "pilot": {
+    "regions": 1502,
+    "configurations": 9,
+    "unique_fit_attempts": 1725,
+    "fit_failures": 0,
+    "execution_seconds": 54.30006056399998,
+    "selected_metrics": {
+      "estimated_mean_region_accuracy": 0.5898168130597673,
+      "sample_pickup_accuracy": 0.9276177790502984,
+      "sample_macro_f1": 0.6739102546081732
+    }
+  },
+  "stress_test": {
+    "status": "COMPLETED",
+    "month": "2014-09",
+    "threshold": 10,
+    "regParam": 0.01,
+    "expected_population": {
+      "train_regions": 47584,
+      "fit_records": 9922015,
+      "validation_records": 2475965,
+      "fit_regions": 43982,
+      "eligible_regions": 11337,
+      "unknown_regions": 3602,
+      "unknown_records": 3963,
+      "max_fit_support": 42474
+    },
+    "metrics": {
+      "output_regions": 43982,
+      "fit_records": 9922015,
+      "validation_records": 2472002,
+      "eligible_regions": 11337,
+      "successful_lr_regions": 11337,
+      "fit_failures": 0,
+      "correct_predictions": 2228499,
+      "ties": 1852,
+      "region_accuracy_sum": 15074.318577936614,
+      "evaluated_fit_regions": 22943,
+      "serial_fit_seconds": 197.2980893490203,
+      "max_model_fit_seconds": 0.7784165939992818,
+      "max_region_seconds": 0.938191116998496,
+      "unknown_regions": 3602,
+      "unknown_records": 3963,
+      "full_validation_pickup_accuracy": 0.9000527067224294,
+      "full_validation_mean_region_accuracy": 0.567877889543666
+    },
+    "duplicate_keys": 0,
+    "missing_serialized_models": 0,
+    "workers": [
+      {
+        "executor_container": "container_1796911089207_0016_01_000003",
+        "python_worker_pid": 64716,
+        "regions": 11072,
+        "fit_records": 2468946,
+        "fit_attempts": 2845
+      },
+      {
+        "executor_container": "container_1796911089207_0016_01_000003",
+        "python_worker_pid": 64717,
+        "regions": 10742,
+        "fit_records": 2505202,
+        "fit_attempts": 2770
+      },
+      {
+        "executor_container": "container_1796911089207_0016_01_000002",
+        "python_worker_pid": 64711,
+        "regions": 11254,
+        "fit_records": 2468886,
+        "fit_attempts": 2913
+      },
+      {
+        "executor_container": "container_1796911089207_0016_01_000002",
+        "python_worker_pid": 64710,
+        "regions": 10914,
+        "fit_records": 2478981,
+        "fit_attempts": 2809
+      }
+    ],
+    "failure_reasons": [],
+    "hdfs_output": {
+      "logical_bytes": 9493195,
+      "space_consumed_bytes": 18986390,
+      "files": 102
+    },
+    "execution_seconds": 291.5878960400005,
+    "total_elapsed_seconds": 312.6430332260006
+  },
+  "final_training_population": {
+    "status": "COMPLETED",
+    "training_population": "FULL_TRAIN",
+    "train_records": 74385047,
+    "train_regions": 272414,
+    "eligible_models": 68901,
+    "max_region_support": 56340,
+    "monthly": [
+      {
+        "pickup_month": "2014-04",
+        "train_regions": 41359,
+        "train_records": 12956743,
+        "eligible_models": 10679,
+        "max_region_support": 52853
+      },
+      {
+        "pickup_month": "2014-05",
+        "train_regions": 44783,
+        "train_records": 13194157,
+        "eligible_models": 11313,
+        "max_region_support": 50696
+      },
+      {
+        "pickup_month": "2014-06",
+        "train_regions": 44491,
+        "train_records": 12357694,
+        "eligible_models": 11236,
+        "max_region_support": 50001
+      },
+      {
+        "pickup_month": "2014-07",
+        "train_regions": 46281,
+        "train_records": 11860246,
+        "eligible_models": 11452,
+        "max_region_support": 54168
+      },
+      {
+        "pickup_month": "2014-08",
+        "train_regions": 47916,
+        "train_records": 11618227,
+        "eligible_models": 11960,
+        "max_region_support": 56340
+      },
+      {
+        "pickup_month": "2014-09",
+        "train_regions": 47584,
+        "train_records": 12397980,
+        "eligible_models": 12261,
+        "max_region_support": 53103
+      }
+    ],
+    "training_methods": [
+      {
+        "training_method": "INSUFFICIENT_CLASS_SUPPORT",
+        "regions": 16464,
+        "train_records": 9338351
+      },
+      {
+        "training_method": "SINGLE_CLASS",
+        "regions": 138040,
+        "train_records": 414973
+      },
+      {
+        "training_method": "LR",
+        "regions": 68901,
+        "train_records": 64411042
+      },
+      {
+        "training_method": "BELOW_SUPPORT",
+        "regions": 49009,
+        "train_records": 220681
+      }
+    ]
+  },
+  "feasibility": {
+    "training_population": "FULL_TRAIN",
+    "eligible_models": 68901,
+    "scale_factors": {
+      "records": 5.999771495033868,
+      "regions": 6.193761084079851,
+      "eligible_models": 6.077533739084414
+    },
+    "estimated_minutes": 34.792838215703945,
+    "planning_safety_factor": 3,
+    "planning_minutes": 104.37851464711184,
+    "runtime_budget_minutes": 240,
+    "planning_budget_check": "PASS"
+  },
+  "core_sha256": "5f558d7e44b59ec34602b4fbb1fd562058c7576342d5bd9b253fcb10aaca97e6",
+  "limitations": [
+    "Adapted implementation differs from Spark MLlib.",
+    "Numerical equivalence is not universal.",
+    "One unregularized configuration failed equivalence.",
+    "Runtime estimates are extrapolations.",
+    "Official full-training and test evaluation pending.",
+    "Final protocol amendment review pending."
+  ]
+}
