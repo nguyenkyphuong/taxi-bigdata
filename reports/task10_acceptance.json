@@ -1,0 +1,3720 @@
+{
+  "status": "PASS",
+  "task_id": 10,
+  "task_name": "Deterministic Monthly Grouped Train/Test Split",
+  "task_status": "DONE",
+  "run_id": "task10_71fc57cccbcd",
+  "snapshot_id": "baseline_2014_v1",
+  "completed_at_utc": "2026-12-10T13:21:04.000799+00:00",
+  "source_artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+  "snapshot_artifact_fingerprint": "85789ea853ef44d40b539c08d25333d4815e8910d575befea5d338248304f904",
+  "task9_artifact_fingerprint": "c8685df4eed92b3e0b4f7611506a6a568fd15e7c318a77a778732291efe1da31",
+  "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+  "grid_source_sha256": "da9ca2741ec79530fdd86d783c2ddc33d41fd3f9f00c2948ac3395b1d1747435",
+  "split_source_sha256": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+  "configuration_fingerprint": "0078aa6d656fa5382b8ae220c3e111749b571071e36343acebf9a252ecd2137d",
+  "production_configuration": {
+    "run_id": "task10_71fc57cccbcd",
+    "task_id": 10,
+    "snapshot_id": "baseline_2014_v1",
+    "input_table": "taxi_bigdata.trips_accepted_v1",
+    "input_hdfs_path": "hdfs://127.0.0.1:21000/taxi-bigdata/processed/task6/accepted",
+    "region_statistics_path": "hdfs://127.0.0.1:21000/taxi-bigdata/features/task9/region_statistics",
+    "staging_hdfs_path": "hdfs://127.0.0.1:21000/taxi-bigdata/features/task10_71fc57cccbcd",
+    "official_hdfs_path": "hdfs://127.0.0.1:21000/taxi-bigdata/features/task10",
+    "expected_records": 92982150,
+    "expected_month_region_pairs": 294811,
+    "expected_global_regions": 100234,
+    "expected_month_region_service_groups": 508403,
+    "months": [
+      "2014-04",
+      "2014-05",
+      "2014-06",
+      "2014-07",
+      "2014-08",
+      "2014-09"
+    ],
+    "service_labels": {
+      "yellow": 0,
+      "green": 1,
+      "uber": 2
+    },
+    "seed": 2026,
+    "hash_algorithm": "SHA256",
+    "hash_hex_length": 15,
+    "train_ratio": 0.8,
+    "fit_within_train_ratio": 0.8,
+    "group_key": "duplicate_group_id",
+    "split_source": "/content/taxi_distributed_runtime/task10/split_data.py",
+    "split_source_sha256": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+    "grid_source": "/content/drive/MyDrive/taxi-bigdata/src/features/grid_labeling.py",
+    "grid_source_sha256": "da9ca2741ec79530fdd86d783c2ddc33d41fd3f9f00c2948ac3395b1d1747435",
+    "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+    "source_artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+    "snapshot_artifact_fingerprint": "85789ea853ef44d40b539c08d25333d4815e8910d575befea5d338248304f904",
+    "task9_artifact_fingerprint": "c8685df4eed92b3e0b4f7611506a6a568fd15e7c318a77a778732291efe1da31",
+    "output_columns": [
+      "record_id",
+      "duplicate_group_id",
+      "pickup_month",
+      "pickup_latitude",
+      "pickup_longitude",
+      "label",
+      "region_id",
+      "split",
+      "train_subset"
+    ],
+    "partition_columns": [
+      "pickup_month",
+      "split"
+    ],
+    "compression": "snappy",
+    "spark_master": "yarn",
+    "shuffle_partitions": 101,
+    "timezone": "America/New_York",
+    "minimum_disk_reserve_bytes": 32212254720
+  },
+  "resource_policy_fingerprint": "5808e77e0858e7502cbc1303367b5f0c1471fa89d7668a19bba8cb4fe27bb7cc",
+  "counts": {
+    "records": 92982150,
+    "train": 74385047,
+    "test": 18597103,
+    "fit": 59514545,
+    "validation": 14870502
+  },
+  "split_protocol": {
+    "seed": 2026,
+    "algorithm": "SHA256",
+    "hash_hex_length": 15,
+    "split_salt": "split",
+    "validation_salt": "validation",
+    "group_key": "duplicate_group_id",
+    "monthly_assignment": true,
+    "train_test_ratio": "80/20",
+    "fit_validation_ratio": "80/20_WITHIN_TRAIN",
+    "exact_duplicates_preserved": true,
+    "region_stratification": false,
+    "fixed_test_set": true,
+    "resplit_allowed": false
+  },
+  "monthly_distribution": [
+    {
+      "pickup_month": "2014-04",
+      "records": 16193033,
+      "train": 12956743,
+      "test": 3236290,
+      "fit": 10365242,
+      "validation": 2591501,
+      "train_pct": 80.014306,
+      "test_pct": 19.985694,
+      "fit_within_train_pct": 79.998824
+    },
+    {
+      "pickup_month": "2014-05",
+      "records": 16492749,
+      "train": 13194157,
+      "test": 3298592,
+      "fit": 10556198,
+      "validation": 2637959,
+      "train_pct": 79.999744,
+      "test_pct": 20.000256,
+      "fit_within_train_pct": 80.006612
+    },
+    {
+      "pickup_month": "2014-06",
+      "records": 15448331,
+      "train": 12357694,
+      "test": 3090637,
+      "fit": 9885911,
+      "validation": 2471783,
+      "train_pct": 79.993716,
+      "test_pct": 20.006284,
+      "fit_within_train_pct": 79.998024
+    },
+    {
+      "pickup_month": "2014-07",
+      "records": 14823342,
+      "train": 11860246,
+      "test": 2963096,
+      "fit": 9487391,
+      "validation": 2372855,
+      "train_pct": 80.010608,
+      "test_pct": 19.989392,
+      "fit_within_train_pct": 79.993206
+    },
+    {
+      "pickup_month": "2014-08",
+      "records": 14524842,
+      "train": 11618227,
+      "test": 2906615,
+      "fit": 9297788,
+      "validation": 2320439,
+      "train_pct": 79.988664,
+      "test_pct": 20.011336,
+      "fit_within_train_pct": 80.027598
+    },
+    {
+      "pickup_month": "2014-09",
+      "records": 15499853,
+      "train": 12397980,
+      "test": 3101873,
+      "fit": 9922015,
+      "validation": 2475965,
+      "train_pct": 79.987726,
+      "test_pct": 20.012274,
+      "fit_within_train_pct": 80.029287
+    }
+  ],
+  "month_service_distribution": [
+    {
+      "pickup_month": "2014-04",
+      "label": 0,
+      "records": 14321682,
+      "train": 11459170,
+      "test": 2862512,
+      "fit": 9166754,
+      "validation": 2292416,
+      "service_type": "yellow",
+      "train_pct": 80.012739,
+      "test_pct": 19.987261,
+      "fit_within_train_pct": 79.994921
+    },
+    {
+      "pickup_month": "2014-04",
+      "label": 1,
+      "records": 1306835,
+      "train": 1045764,
+      "test": 261071,
+      "fit": 836725,
+      "validation": 209039,
+      "service_type": "green",
+      "train_pct": 80.02265,
+      "test_pct": 19.97735,
+      "fit_within_train_pct": 80.010882
+    },
+    {
+      "pickup_month": "2014-04",
+      "label": 2,
+      "records": 564516,
+      "train": 451809,
+      "test": 112707,
+      "fit": 361763,
+      "validation": 90046,
+      "service_type": "uber",
+      "train_pct": 80.034755,
+      "test_pct": 19.965245,
+      "fit_within_train_pct": 80.069897
+    },
+    {
+      "pickup_month": "2014-05",
+      "label": 0,
+      "records": 14421650,
+      "train": 11537779,
+      "test": 2883871,
+      "fit": 9231519,
+      "validation": 2306260,
+      "service_type": "yellow",
+      "train_pct": 80.003183,
+      "test_pct": 19.996817,
+      "fit_within_train_pct": 80.011231
+    },
+    {
+      "pickup_month": "2014-05",
+      "label": 1,
+      "records": 1418664,
+      "train": 1134226,
+      "test": 284438,
+      "fit": 906992,
+      "validation": 227234,
+      "service_type": "green",
+      "train_pct": 79.950291,
+      "test_pct": 20.049709,
+      "fit_within_train_pct": 79.965721
+    },
+    {
+      "pickup_month": "2014-05",
+      "label": 2,
+      "records": 652435,
+      "train": 522152,
+      "test": 130283,
+      "fit": 417687,
+      "validation": 104465,
+      "service_type": "uber",
+      "train_pct": 80.031267,
+      "test_pct": 19.968733,
+      "fit_within_train_pct": 79.993374
+    },
+    {
+      "pickup_month": "2014-06",
+      "label": 0,
+      "records": 13449467,
+      "train": 10759261,
+      "test": 2690206,
+      "fit": 8607187,
+      "validation": 2152074,
+      "service_type": "yellow",
+      "train_pct": 79.997676,
+      "test_pct": 20.002324,
+      "fit_within_train_pct": 79.997939
+    },
+    {
+      "pickup_month": "2014-06",
+      "label": 1,
+      "records": 1335020,
+      "train": 1067394,
+      "test": 267626,
+      "fit": 853914,
+      "validation": 213480,
+      "service_type": "green",
+      "train_pct": 79.953409,
+      "test_pct": 20.046591,
+      "fit_within_train_pct": 79.999888
+    },
+    {
+      "pickup_month": "2014-06",
+      "label": 2,
+      "records": 663844,
+      "train": 531039,
+      "test": 132805,
+      "fit": 424810,
+      "validation": 106229,
+      "service_type": "uber",
+      "train_pct": 79.994547,
+      "test_pct": 20.005453,
+      "fit_within_train_pct": 79.996008
+    },
+    {
+      "pickup_month": "2014-07",
+      "label": 0,
+      "records": 12755933,
+      "train": 10205331,
+      "test": 2550602,
+      "fit": 8163015,
+      "validation": 2042316,
+      "service_type": "yellow",
+      "train_pct": 80.004583,
+      "test_pct": 19.995417,
+      "fit_within_train_pct": 79.987753
+    },
+    {
+      "pickup_month": "2014-07",
+      "label": 1,
+      "records": 1271288,
+      "train": 1017995,
+      "test": 253293,
+      "fit": 814636,
+      "validation": 203359,
+      "service_type": "green",
+      "train_pct": 80.075876,
+      "test_pct": 19.924124,
+      "fit_within_train_pct": 80.023576
+    },
+    {
+      "pickup_month": "2014-07",
+      "label": 2,
+      "records": 796121,
+      "train": 636920,
+      "test": 159201,
+      "fit": 509740,
+      "validation": 127180,
+      "service_type": "uber",
+      "train_pct": 80.002914,
+      "test_pct": 19.997086,
+      "fit_within_train_pct": 80.032029
+    },
+    {
+      "pickup_month": "2014-08",
+      "label": 0,
+      "records": 12352684,
+      "train": 9880391,
+      "test": 2472293,
+      "fit": 7906399,
+      "validation": 1973992,
+      "service_type": "yellow",
+      "train_pct": 79.985783,
+      "test_pct": 20.014217,
+      "fit_within_train_pct": 80.021115
+    },
+    {
+      "pickup_month": "2014-08",
+      "label": 1,
+      "records": 1342883,
+      "train": 1073920,
+      "test": 268963,
+      "fit": 859705,
+      "validation": 214215,
+      "service_type": "green",
+      "train_pct": 79.971226,
+      "test_pct": 20.028774,
+      "fit_within_train_pct": 80.052983
+    },
+    {
+      "pickup_month": "2014-08",
+      "label": 2,
+      "records": 829275,
+      "train": 663916,
+      "test": 165359,
+      "fit": 531684,
+      "validation": 132232,
+      "service_type": "uber",
+      "train_pct": 80.059811,
+      "test_pct": 19.940189,
+      "fit_within_train_pct": 80.083023
+    },
+    {
+      "pickup_month": "2014-09",
+      "label": 0,
+      "records": 13111691,
+      "train": 10488368,
+      "test": 2623323,
+      "fit": 8393456,
+      "validation": 2094912,
+      "service_type": "yellow",
+      "train_pct": 79.992489,
+      "test_pct": 20.007511,
+      "fit_within_train_pct": 80.02633
+    },
+    {
+      "pickup_month": "2014-09",
+      "label": 1,
+      "records": 1360026,
+      "train": 1086886,
+      "test": 273140,
+      "fit": 870190,
+      "validation": 216696,
+      "service_type": "green",
+      "train_pct": 79.91656,
+      "test_pct": 20.08344,
+      "fit_within_train_pct": 80.062674
+    },
+    {
+      "pickup_month": "2014-09",
+      "label": 2,
+      "records": 1028136,
+      "train": 822726,
+      "test": 205410,
+      "fit": 658369,
+      "validation": 164357,
+      "service_type": "uber",
+      "train_pct": 80.021126,
+      "test_pct": 19.978874,
+      "fit_within_train_pct": 80.022875
+    }
+  ],
+  "record_id_audit": {
+    "distinct_record_ids": 92982150,
+    "records": 92982150,
+    "duplicate_record_ids": 0,
+    "excess_record_id_occurrences": 0
+  },
+  "duplicate_group_audit": {
+    "distinct_duplicate_groups": 92899389,
+    "records": 92982150,
+    "multi_record_groups": 82405,
+    "records_in_duplicate_groups": 165166,
+    "duplicate_excess_records": 82761,
+    "max_multiplicity": 146,
+    "train_test_leaking_groups": 0,
+    "fit_validation_leaking_groups": 0,
+    "cross_month_groups": 0
+  },
+  "content_validation": {
+    "status": "PASS",
+    "readback": {
+      "records": 92982150,
+      "train": 74385047,
+      "test": 18597103,
+      "fit": 59514545,
+      "validation": 14870502,
+      "invalid_assignment": 0,
+      "assignment_mismatches": 0,
+      "invalid_record_id": 0,
+      "invalid_group_id": 0,
+      "identity_hash_sum_1": "47810540077485073658349",
+      "identity_hash_sum_2": "-46093478615527951232808",
+      "output_hash_sum_1": "-19664537056559024630313",
+      "output_hash_sum_2": "14880337290088871672840"
+    },
+    "source_identity": {
+      "records": 92982150,
+      "identity_hash_sum_1": "47810540077485073658349",
+      "identity_hash_sum_2": "-46093478615527951232808"
+    },
+    "fingerprint_method": "DUAL_SALTED_XXHASH64_DECIMAL_SUM"
+  },
+  "regional_equivalence": {
+    "total_joined_keys": 508403,
+    "matched_keys": 508403,
+    "missing_in_task10": 0,
+    "extra_in_task10": 0,
+    "count_mismatches": 0,
+    "absolute_count_difference": 0
+  },
+  "global_unique_regions": 100234,
+  "month_region_pairs": 294811,
+  "month_region_service_keys": 508403,
+  "regional_coverage": {
+    "unit": "MONTH_REGION_PAIR",
+    "overall": {
+      "active_regions": 294811,
+      "train_regions": 272414,
+      "test_regions": 167532,
+      "both_regions": 145135,
+      "train_only_regions": 127279,
+      "test_only_regions": 22397,
+      "single_class_train_regions": 138040,
+      "multi_class_train_regions": 134374,
+      "single_class_fit_regions": 127213,
+      "multi_class_fit_regions": 124653,
+      "fit_regions": 251866,
+      "validation_regions": 154896,
+      "fit_validation_both_regions": 134348,
+      "fit_only_regions": 117518,
+      "validation_only_regions": 20548,
+      "test_regions_single_class_train": 33359,
+      "test_regions_multi_class_train": 111776,
+      "test_records": 18597103,
+      "test_records_with_regional_train": 18572720,
+      "test_records_without_regional_train": 24383,
+      "test_records_single_class_train": 91155,
+      "test_records_multi_class_train": 18481565,
+      "test_records_unseen_train_class": 43092,
+      "validation_records": 14870502,
+      "validation_records_without_regional_fit": 22358,
+      "validation_records_unseen_fit_class": 39629,
+      "test_region_coverage_pct": 86.631211,
+      "test_record_coverage_pct": 99.868888
+    },
+    "monthly": [
+      {
+        "pickup_month": "2014-04",
+        "active_regions": 44436,
+        "train_regions": 41359,
+        "test_regions": 26199,
+        "both_regions": 23122,
+        "train_only_regions": 18237,
+        "test_only_regions": 3077,
+        "single_class_train_regions": 20819,
+        "multi_class_train_regions": 20540,
+        "single_class_fit_regions": 19357,
+        "multi_class_fit_regions": 19125,
+        "fit_regions": 38482,
+        "validation_regions": 24352,
+        "fit_validation_both_regions": 21475,
+        "fit_only_regions": 17007,
+        "validation_only_regions": 2877,
+        "test_regions_single_class_train": 5721,
+        "test_regions_multi_class_train": 17401,
+        "test_records": 3236290,
+        "test_records_with_regional_train": 3232941,
+        "test_records_without_regional_train": 3349,
+        "test_records_single_class_train": 15988,
+        "test_records_multi_class_train": 3216953,
+        "test_records_unseen_train_class": 6098,
+        "validation_records": 2591501,
+        "validation_records_without_regional_fit": 3137,
+        "validation_records_unseen_fit_class": 5702,
+        "test_region_coverage_pct": 88.255277,
+        "test_record_coverage_pct": 99.896517
+      },
+      {
+        "pickup_month": "2014-05",
+        "active_regions": 48337,
+        "train_regions": 44783,
+        "test_regions": 27922,
+        "both_regions": 24368,
+        "train_only_regions": 20415,
+        "test_only_regions": 3554,
+        "single_class_train_regions": 22391,
+        "multi_class_train_regions": 22392,
+        "single_class_fit_regions": 20790,
+        "multi_class_fit_regions": 20739,
+        "fit_regions": 41529,
+        "validation_regions": 25825,
+        "fit_validation_both_regions": 22571,
+        "fit_only_regions": 18958,
+        "validation_only_regions": 3254,
+        "test_regions_single_class_train": 5650,
+        "test_regions_multi_class_train": 18718,
+        "test_records": 3298592,
+        "test_records_with_regional_train": 3294736,
+        "test_records_without_regional_train": 3856,
+        "test_records_single_class_train": 18342,
+        "test_records_multi_class_train": 3276394,
+        "test_records_unseen_train_class": 7019,
+        "validation_records": 2637959,
+        "validation_records_without_regional_fit": 3543,
+        "validation_records_unseen_fit_class": 6444,
+        "test_region_coverage_pct": 87.271685,
+        "test_record_coverage_pct": 99.883102
+      },
+      {
+        "pickup_month": "2014-06",
+        "active_regions": 48196,
+        "train_regions": 44491,
+        "test_regions": 27522,
+        "both_regions": 23817,
+        "train_only_regions": 20674,
+        "test_only_regions": 3705,
+        "single_class_train_regions": 22340,
+        "multi_class_train_regions": 22151,
+        "single_class_fit_regions": 20560,
+        "multi_class_fit_regions": 20521,
+        "fit_regions": 41081,
+        "validation_regions": 25635,
+        "fit_validation_both_regions": 22225,
+        "fit_only_regions": 18856,
+        "validation_only_regions": 3410,
+        "test_regions_single_class_train": 5396,
+        "test_regions_multi_class_train": 18421,
+        "test_records": 3090637,
+        "test_records_with_regional_train": 3086629,
+        "test_records_without_regional_train": 4008,
+        "test_records_single_class_train": 15309,
+        "test_records_multi_class_train": 3071320,
+        "test_records_unseen_train_class": 7056,
+        "validation_records": 2471783,
+        "validation_records_without_regional_fit": 3688,
+        "validation_records_unseen_fit_class": 6562,
+        "test_region_coverage_pct": 86.538042,
+        "test_record_coverage_pct": 99.870318
+      },
+      {
+        "pickup_month": "2014-07",
+        "active_regions": 50302,
+        "train_regions": 46281,
+        "test_regions": 27971,
+        "both_regions": 23950,
+        "train_only_regions": 22331,
+        "test_only_regions": 4021,
+        "single_class_train_regions": 23671,
+        "multi_class_train_regions": 22610,
+        "single_class_fit_regions": 21666,
+        "multi_class_fit_regions": 20960,
+        "fit_regions": 42626,
+        "validation_regions": 25774,
+        "fit_validation_both_regions": 22119,
+        "fit_only_regions": 20507,
+        "validation_only_regions": 3655,
+        "test_regions_single_class_train": 5287,
+        "test_regions_multi_class_train": 18663,
+        "test_records": 2963096,
+        "test_records_with_regional_train": 2958712,
+        "test_records_without_regional_train": 4384,
+        "test_records_single_class_train": 13688,
+        "test_records_multi_class_train": 2945024,
+        "test_records_unseen_train_class": 7629,
+        "validation_records": 2372855,
+        "validation_records_without_regional_fit": 3942,
+        "validation_records_unseen_fit_class": 6906,
+        "test_region_coverage_pct": 85.624397,
+        "test_record_coverage_pct": 99.852047
+      },
+      {
+        "pickup_month": "2014-08",
+        "active_regions": 51982,
+        "train_regions": 47916,
+        "test_regions": 29084,
+        "both_regions": 25018,
+        "train_only_regions": 22898,
+        "test_only_regions": 4066,
+        "single_class_train_regions": 24482,
+        "multi_class_train_regions": 23434,
+        "single_class_fit_regions": 22501,
+        "multi_class_fit_regions": 21665,
+        "fit_regions": 44166,
+        "validation_regions": 26765,
+        "fit_validation_both_regions": 23015,
+        "fit_only_regions": 21151,
+        "validation_only_regions": 3750,
+        "test_regions_single_class_train": 5655,
+        "test_regions_multi_class_train": 19363,
+        "test_records": 2906615,
+        "test_records_with_regional_train": 2902159,
+        "test_records_without_regional_train": 4456,
+        "test_records_single_class_train": 13276,
+        "test_records_multi_class_train": 2888883,
+        "test_records_unseen_train_class": 7823,
+        "validation_records": 2320439,
+        "validation_records_without_regional_fit": 4085,
+        "validation_records_unseen_fit_class": 7197,
+        "test_region_coverage_pct": 86.019805,
+        "test_record_coverage_pct": 99.846695
+      },
+      {
+        "pickup_month": "2014-09",
+        "active_regions": 51558,
+        "train_regions": 47584,
+        "test_regions": 28834,
+        "both_regions": 24860,
+        "train_only_regions": 22724,
+        "test_only_regions": 3974,
+        "single_class_train_regions": 24337,
+        "multi_class_train_regions": 23247,
+        "single_class_fit_regions": 22339,
+        "multi_class_fit_regions": 21643,
+        "fit_regions": 43982,
+        "validation_regions": 26545,
+        "fit_validation_both_regions": 22943,
+        "fit_only_regions": 21039,
+        "validation_only_regions": 3602,
+        "test_regions_single_class_train": 5650,
+        "test_regions_multi_class_train": 19210,
+        "test_records": 3101873,
+        "test_records_with_regional_train": 3097543,
+        "test_records_without_regional_train": 4330,
+        "test_records_single_class_train": 14552,
+        "test_records_multi_class_train": 3082991,
+        "test_records_unseen_train_class": 7467,
+        "validation_records": 2475965,
+        "validation_records_without_regional_fit": 3963,
+        "validation_records_unseen_fit_class": 6818,
+        "test_region_coverage_pct": 86.21766,
+        "test_record_coverage_pct": 99.860407
+      }
+    ],
+    "model_coverage": "NOT_EVALUATED"
+  },
+  "support_distribution": [
+    {
+      "support_bucket": "500-999",
+      "month_region_pairs": 5087,
+      "records": 3618185,
+      "subset": "records"
+    },
+    {
+      "support_bucket": "2-9",
+      "month_region_pairs": 94253,
+      "records": 368527,
+      "subset": "records"
+    },
+    {
+      "support_bucket": "100-499",
+      "month_region_pairs": 18161,
+      "records": 4210403,
+      "subset": "records"
+    },
+    {
+      "support_bucket": "50-99",
+      "month_region_pairs": 12800,
+      "records": 899626,
+      "subset": "records"
+    },
+    {
+      "support_bucket": "1000+",
+      "month_region_pairs": 16476,
+      "records": 82760922,
+      "subset": "records"
+    },
+    {
+      "support_bucket": "10-49",
+      "month_region_pairs": 45025,
+      "records": 1021478,
+      "subset": "records"
+    },
+    {
+      "support_bucket": "1",
+      "month_region_pairs": 103009,
+      "records": 103009,
+      "subset": "records"
+    },
+    {
+      "support_bucket": "500-999",
+      "month_region_pairs": 4899,
+      "records": 3509891,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "0",
+      "month_region_pairs": 22397,
+      "records": 0,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "2-9",
+      "month_region_pairs": 87294,
+      "records": 342481,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "100-499",
+      "month_region_pairs": 16555,
+      "records": 3848850,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "50-99",
+      "month_region_pairs": 11595,
+      "records": 816725,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "1000+",
+      "month_region_pairs": 14923,
+      "records": 64816256,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "10-49",
+      "month_region_pairs": 42108,
+      "records": 955804,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "1",
+      "month_region_pairs": 95040,
+      "records": 95040,
+      "subset": "train"
+    },
+    {
+      "support_bucket": "500-999",
+      "month_region_pairs": 4671,
+      "records": 3362437,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "0",
+      "month_region_pairs": 42945,
+      "records": 0,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "2-9",
+      "month_region_pairs": 80859,
+      "records": 317328,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "100-499",
+      "month_region_pairs": 15346,
+      "records": 3578711,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "50-99",
+      "month_region_pairs": 10437,
+      "records": 732103,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "1000+",
+      "month_region_pairs": 13459,
+      "records": 50547937,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "10-49",
+      "month_region_pairs": 39372,
+      "records": 888307,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "1",
+      "month_region_pairs": 87722,
+      "records": 87722,
+      "subset": "fit"
+    },
+    {
+      "support_bucket": "500-999",
+      "month_region_pairs": 4229,
+      "records": 3021402,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "0",
+      "month_region_pairs": 139915,
+      "records": 0,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "2-9",
+      "month_region_pairs": 51694,
+      "records": 205101,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "100-499",
+      "month_region_pairs": 11096,
+      "records": 2732675,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "50-99",
+      "month_region_pairs": 6338,
+      "records": 446186,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "1000+",
+      "month_region_pairs": 4506,
+      "records": 7910195,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "10-49",
+      "month_region_pairs": 22935,
+      "records": 500845,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "1",
+      "month_region_pairs": 54098,
+      "records": 54098,
+      "subset": "validation"
+    },
+    {
+      "support_bucket": "500-999",
+      "month_region_pairs": 4480,
+      "records": 3205779,
+      "subset": "test"
+    },
+    {
+      "support_bucket": "0",
+      "month_region_pairs": 127279,
+      "records": 0,
+      "subset": "test"
+    },
+    {
+      "support_bucket": "2-9",
+      "month_region_pairs": 55567,
+      "records": 220343,
+      "subset": "test"
+    },
+    {
+      "support_bucket": "100-499",
+      "month_region_pairs": 11419,
+      "records": 2775937,
+      "subset": "test"
+    },
+    {
+      "support_bucket": "50-99",
+      "month_region_pairs": 6807,
+      "records": 481256,
+      "subset": "test"
+    },
+    {
+      "support_bucket": "1000+",
+      "month_region_pairs": 5768,
+      "records": 11307860,
+      "subset": "test"
+    },
+    {
+      "support_bucket": "10-49",
+      "month_region_pairs": 25257,
+      "records": 547694,
+      "subset": "test"
+    },
+    {
+      "support_bucket": "1",
+      "month_region_pairs": 58234,
+      "records": 58234,
+      "subset": "test"
+    }
+  ],
+  "output_schema": {
+    "record_id": "string",
+    "duplicate_group_id": "string",
+    "pickup_month": "string",
+    "pickup_latitude": "double",
+    "pickup_longitude": "double",
+    "label": "int",
+    "region_id": "string",
+    "split": "string",
+    "train_subset": "string"
+  },
+  "baseline_feature_columns": [
+    "pickup_latitude",
+    "pickup_longitude"
+  ],
+  "label_mapping": {
+    "yellow": 0,
+    "green": 1,
+    "uber": 2
+  },
+  "artifact": {
+    "category": "features",
+    "artifact_id": "task10",
+    "status": "COMMITTED",
+    "fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+    "manifest_sha256": "aadf7ed1a2035dd9087b575f653078a607bed8f4bac3c27508603d1b66826d4f",
+    "provenance_sha256": "cdec4159093c30a77a951517d4419ec4575bbd8d81521175a26abdc31f289313",
+    "relative_path": "data/features/task10",
+    "hdfs_path": "/taxi-bigdata/features/task10",
+    "total_bytes": 13815662774,
+    "verified_files": 187,
+    "parquet_files": 186,
+    "partition_count": 12,
+    "replication": {
+      "status": "HEALTHY",
+      "logical_blocks": 188,
+      "actual_replicas": 376
+    },
+    "persistent_payload_verified": true,
+    "same_runtime_hdfs_verified": true,
+    "fresh_runtime_restore_test": "NOT_EXECUTED",
+    "recovery_request": {
+      "category": "features",
+      "artifact_id": "task10",
+      "hdfs_destination": "/taxi-bigdata/features/task10"
+    }
+  },
+  "checkpoints": {
+    "cell1": {
+      "status": "PASS",
+      "snapshot_id": "baseline_2014_v1",
+      "accepted_records": 92982150,
+      "source_artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+      "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+      "grid_source_sha256": "da9ca2741ec79530fdd86d783c2ddc33d41fd3f9f00c2948ac3395b1d1747435",
+      "hdfs_uri": "hdfs://127.0.0.1:21000",
+      "spark_master": "yarn",
+      "shuffle_partitions": "101",
+      "ram_total_gib": 50.99,
+      "disk_free_gib": 134.09,
+      "artifact_recovery": [
+        {
+          "artifact_id": "task6",
+          "action": "RESTORED"
+        },
+        {
+          "artifact_id": "task9",
+          "action": "RESTORED"
+        }
+      ],
+      "hive_metadata_validation": "PASS",
+      "physical_schema_validation": "PASS",
+      "checks_passed": 67,
+      "checks_total": 67,
+      "elapsed_seconds": 28.98
+    },
+    "cell1b": {
+      "status": "PASS",
+      "snapshot_id": "baseline_2014_v1",
+      "registration_action": "RESTORED",
+      "tables": {
+        "accepted": {
+          "table": "taxi_bigdata.trips_accepted_v1",
+          "location": "hdfs://127.0.0.1:21000/taxi-bigdata/processed/task6/accepted",
+          "schema": {
+            "pickup_datetime": "timestamp",
+            "pickup_latitude": "double",
+            "pickup_longitude": "double",
+            "duplicate_group_id": "string",
+            "record_id": "string",
+            "source_file": "string",
+            "source_record_ordinal": "bigint",
+            "token_count": "int",
+            "pickup_datetime_raw": "string",
+            "pickup_latitude_raw": "string",
+            "pickup_longitude_raw": "string",
+            "malformed": "boolean",
+            "label": "int",
+            "unknown_service": "boolean",
+            "missing_timestamp": "boolean",
+            "invalid_timestamp": "boolean",
+            "out_of_scope_time": "boolean",
+            "missing_latitude": "boolean",
+            "missing_longitude": "boolean",
+            "invalid_coordinate": "boolean",
+            "zero_coordinate": "boolean",
+            "outside_diagnostic_bbox": "boolean",
+            "primary_quality_reason": "string",
+            "exact_duplicate_count": "bigint",
+            "near_duplicate_count": "bigint",
+            "pickup_month": "string",
+            "service_type": "string"
+          },
+          "physical_schema": {
+            "pickup_datetime": "timestamp",
+            "pickup_latitude": "double",
+            "pickup_longitude": "double",
+            "duplicate_group_id": "string",
+            "record_id": "string",
+            "source_file": "string",
+            "source_record_ordinal": "bigint",
+            "token_count": "int",
+            "pickup_datetime_raw": "string",
+            "pickup_latitude_raw": "string",
+            "pickup_longitude_raw": "string",
+            "malformed": "boolean",
+            "label": "int",
+            "unknown_service": "boolean",
+            "missing_timestamp": "boolean",
+            "invalid_timestamp": "boolean",
+            "out_of_scope_time": "boolean",
+            "missing_latitude": "boolean",
+            "missing_longitude": "boolean",
+            "invalid_coordinate": "boolean",
+            "zero_coordinate": "boolean",
+            "outside_diagnostic_bbox": "boolean",
+            "primary_quality_reason": "string",
+            "exact_duplicate_count": "bigint",
+            "near_duplicate_count": "bigint",
+            "pickup_month": "string",
+            "service_type": "string"
+          },
+          "partitions": 18,
+          "parquet_files": 126
+        },
+        "rejected": {
+          "table": "taxi_bigdata.trips_rejected_v1",
+          "location": "hdfs://127.0.0.1:21000/taxi-bigdata/processed/task6/rejected",
+          "schema": {
+            "service_type": "string",
+            "pickup_datetime": "timestamp",
+            "pickup_latitude": "double",
+            "pickup_longitude": "double",
+            "duplicate_group_id": "string",
+            "record_id": "string",
+            "source_file": "string",
+            "source_record_ordinal": "bigint",
+            "token_count": "int",
+            "pickup_datetime_raw": "string",
+            "pickup_latitude_raw": "string",
+            "pickup_longitude_raw": "string",
+            "malformed": "boolean",
+            "pickup_month": "string",
+            "label": "int",
+            "unknown_service": "boolean",
+            "missing_timestamp": "boolean",
+            "invalid_timestamp": "boolean",
+            "out_of_scope_time": "boolean",
+            "missing_latitude": "boolean",
+            "missing_longitude": "boolean",
+            "invalid_coordinate": "boolean",
+            "zero_coordinate": "boolean",
+            "outside_diagnostic_bbox": "boolean",
+            "primary_quality_reason": "string",
+            "rejected_raw_csv": "string",
+            "exact_duplicate_count": "bigint",
+            "near_duplicate_count": "bigint"
+          },
+          "physical_schema": {
+            "service_type": "string",
+            "pickup_datetime": "timestamp",
+            "pickup_latitude": "double",
+            "pickup_longitude": "double",
+            "duplicate_group_id": "string",
+            "record_id": "string",
+            "source_file": "string",
+            "source_record_ordinal": "bigint",
+            "token_count": "int",
+            "pickup_datetime_raw": "string",
+            "pickup_latitude_raw": "string",
+            "pickup_longitude_raw": "string",
+            "malformed": "boolean",
+            "pickup_month": "string",
+            "label": "int",
+            "unknown_service": "boolean",
+            "missing_timestamp": "boolean",
+            "invalid_timestamp": "boolean",
+            "out_of_scope_time": "boolean",
+            "missing_latitude": "boolean",
+            "missing_longitude": "boolean",
+            "invalid_coordinate": "boolean",
+            "zero_coordinate": "boolean",
+            "outside_diagnostic_bbox": "boolean",
+            "primary_quality_reason": "string",
+            "rejected_raw_csv": "string",
+            "exact_duplicate_count": "bigint",
+            "near_duplicate_count": "bigint"
+          },
+          "partitions": 0,
+          "parquet_files": 4
+        }
+      },
+      "checks": {
+        "Spark on YARN": true,
+        "Hive catalog": true,
+        "Hive warehouse": true,
+        "Research shuffle partitions": true,
+        "Production database": true,
+        "accepted: external table": true,
+        "accepted: table location": true,
+        "accepted: Parquet format": true,
+        "accepted: purge disabled": true,
+        "accepted: Hive schema": true,
+        "accepted: physical Parquet schema": true,
+        "accepted: partition columns": true,
+        "Accepted partition inventory": true,
+        "Partition location: 2014-04/green": true,
+        "Partition location: 2014-04/uber": true,
+        "Partition location: 2014-04/yellow": true,
+        "Partition location: 2014-05/green": true,
+        "Partition location: 2014-05/uber": true,
+        "Partition location: 2014-05/yellow": true,
+        "Partition location: 2014-06/green": true,
+        "Partition location: 2014-06/uber": true,
+        "Partition location: 2014-06/yellow": true,
+        "Partition location: 2014-07/green": true,
+        "Partition location: 2014-07/uber": true,
+        "Partition location: 2014-07/yellow": true,
+        "Partition location: 2014-08/green": true,
+        "Partition location: 2014-08/uber": true,
+        "Partition location: 2014-08/yellow": true,
+        "Partition location: 2014-09/green": true,
+        "Partition location: 2014-09/uber": true,
+        "Partition location: 2014-09/yellow": true,
+        "accepted: Hive file inventory": true,
+        "accepted: physical file inventory": true,
+        "rejected: external table": true,
+        "rejected: table location": true,
+        "rejected: Parquet format": true,
+        "rejected: purge disabled": true,
+        "rejected: Hive schema": true,
+        "rejected: physical Parquet schema": true,
+        "rejected: partition columns": true,
+        "rejected: Hive file inventory": true,
+        "rejected: physical file inventory": true
+      },
+      "application": {
+        "application_id": "application_1796901099835_0002",
+        "application_name": "taxi_task10_hive_recovery_0abf632e",
+        "application_type": "SPARK",
+        "yarn_state": "FINISHED",
+        "yarn_final_status": "SUCCEEDED",
+        "yarn_elapsed_ms": 40960,
+        "yarn_memory_seconds": 470913,
+        "yarn_vcore_seconds": 173,
+        "registration_404_count": 2,
+        "log_path": "/content/taxi_distributed_runtime/spark/logs/cc9fa2ea22d94f3a861e1f625e50534f.log"
+      },
+      "monitor": {
+        "status": "COMPLETED",
+        "sample_count": 53,
+        "sampling_errors": [],
+        "cpu_mean_percent": 37.80943396226415,
+        "cpu_peak_sampled_percent": 81.9,
+        "physical_ram_peak_sampled_bytes": 9023909888,
+        "physical_ram_min_available_bytes": 45726482432,
+        "disk_used_delta_bytes": 20598784,
+        "yarn_allocated_memory_peak_mb": 13824,
+        "yarn_allocated_vcores_peak": 5,
+        "yarn_allocated_containers_peak": 3,
+        "daemon_rss_sum_peak_sampled_bytes": 5549461504,
+        "container_rss_sum_peak_sampled_bytes": 1027690496,
+        "observed_container_ids": [
+          "container_1796901099835_0002_01_000001",
+          "container_1796901099835_0002_01_000003",
+          "container_1796901099835_0002_01_000004"
+        ],
+        "observed_executor_container_ids": [
+          "container_1796901099835_0002_01_000003",
+          "container_1796901099835_0002_01_000004"
+        ],
+        "measurement_scope": {
+          "physical_resources": "SYSTEM_WIDE",
+          "yarn_resources": "SCHEDULER_ALLOCATION",
+          "container_memory": "PROCESS_RSS_SUM",
+          "daemon_memory": "PROCESS_RSS_SUM",
+          "hard_resource_isolation": false
+        }
+      },
+      "full_row_scan": false,
+      "elapsed_seconds": 68.2
+    },
+    "cell2a": {
+      "status": "PASS",
+      "split_version": "1.0",
+      "seed": 2026,
+      "hash_algorithm": "SHA256",
+      "hash_hex_length": 15,
+      "split_ratio": "80/20",
+      "training_subset_ratio": "80/20",
+      "group_key": "duplicate_group_id",
+      "monthly_assignment": true,
+      "candidate_source": "/content/taxi_distributed_runtime/task10/split_data.py",
+      "candidate_source_sha256": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+      "fixture_cases": 6000,
+      "fixture_distributions": [
+        {
+          "month": "2014-04",
+          "records": 1000,
+          "train": 804,
+          "test": 196,
+          "fit": 622,
+          "validation": 182,
+          "train_pct": 80.4,
+          "fit_within_train_pct": 77.36
+        },
+        {
+          "month": "2014-05",
+          "records": 1000,
+          "train": 798,
+          "test": 202,
+          "fit": 642,
+          "validation": 156,
+          "train_pct": 79.8,
+          "fit_within_train_pct": 80.45
+        },
+        {
+          "month": "2014-06",
+          "records": 1000,
+          "train": 792,
+          "test": 208,
+          "fit": 648,
+          "validation": 144,
+          "train_pct": 79.2,
+          "fit_within_train_pct": 81.82
+        },
+        {
+          "month": "2014-07",
+          "records": 1000,
+          "train": 817,
+          "test": 183,
+          "fit": 675,
+          "validation": 142,
+          "train_pct": 81.7,
+          "fit_within_train_pct": 82.62
+        },
+        {
+          "month": "2014-08",
+          "records": 1000,
+          "train": 798,
+          "test": 202,
+          "fit": 640,
+          "validation": 158,
+          "train_pct": 79.8,
+          "fit_within_train_pct": 80.2
+        },
+        {
+          "month": "2014-09",
+          "records": 1000,
+          "train": 827,
+          "test": 173,
+          "fit": 669,
+          "validation": 158,
+          "train_pct": 82.7,
+          "fit_within_train_pct": 80.89
+        }
+      ],
+      "checks_passed": 18,
+      "checks_total": 18,
+      "spark_validation": "PASS",
+      "production_split": "NOT_STARTED",
+      "elapsed_seconds": 1.84
+    },
+    "cell2b": {
+      "status": "PASS",
+      "checks": {
+        "Spark on YARN": true,
+        "Hive catalog": true,
+        "Smoke shuffle partitions": true,
+        "Input table exists": true,
+        "Synthetic record conservation": true,
+        "Spark / Python reference equivalence": true,
+        "Synthetic split completeness": true,
+        "Synthetic duplicate record conservation": true,
+        "Synthetic train/test group leakage": true,
+        "Synthetic fit/validation group leakage": true,
+        "Synthetic duplicate reference equivalence": true,
+        "Invalid Spark inputs flagged": true,
+        "Real sample record count": true,
+        "Real sample partition coverage": true,
+        "Real sample record ID uniqueness": true,
+        "Real sample record ID validity": true,
+        "Real sample duplicate group validity": true,
+        "Real sample record conservation": true,
+        "Real sample output schema": true,
+        "No null region IDs": true,
+        "Valid output labels": true,
+        "Valid original coordinates": true,
+        "Valid train/test assignment": true,
+        "Test excluded from training subsets": true,
+        "Training subset completeness": true,
+        "Original feature and identity preservation": true,
+        "Real sample train/test record leakage": true,
+        "Real sample train/test group leakage": true,
+        "Real sample fit/validation record leakage": true,
+        "Real sample fit/validation group leakage": true,
+        "Duplicate groups confined to one month": true,
+        "Repartition reproducibility": true,
+        "Bounded Python reference rows": true,
+        "Real Spark / Python split equivalence": true,
+        "Real Spark / Python grid equivalence": true,
+        "Monthly reconciliation: 2014-04": true,
+        "All subsets represented: 2014-04": true,
+        "Monthly reconciliation: 2014-05": true,
+        "All subsets represented: 2014-05": true,
+        "Monthly reconciliation: 2014-06": true,
+        "All subsets represented: 2014-06": true,
+        "Monthly reconciliation: 2014-07": true,
+        "All subsets represented: 2014-07": true,
+        "Monthly reconciliation: 2014-08": true,
+        "All subsets represented: 2014-08": true,
+        "Monthly reconciliation: 2014-09": true,
+        "All subsets represented: 2014-09": true
+      },
+      "synthetic_cases": 6000,
+      "synthetic_duplicate_cases": 6600,
+      "synthetic_reference_mismatches": 0,
+      "real_smoke_records": 18000,
+      "real_split_mismatches": 0,
+      "real_grid_mismatches": 0,
+      "monthly_counts": [
+        {
+          "pickup_month": "2014-04",
+          "records": 3000,
+          "train": 2391,
+          "test": 609,
+          "fit": 1880,
+          "validation": 511,
+          "train_pct": 79.7,
+          "fit_within_train_pct": 78.63
+        },
+        {
+          "pickup_month": "2014-05",
+          "records": 3000,
+          "train": 2392,
+          "test": 608,
+          "fit": 1891,
+          "validation": 501,
+          "train_pct": 79.73,
+          "fit_within_train_pct": 79.06
+        },
+        {
+          "pickup_month": "2014-06",
+          "records": 3000,
+          "train": 2377,
+          "test": 623,
+          "fit": 1878,
+          "validation": 499,
+          "train_pct": 79.23,
+          "fit_within_train_pct": 79.01
+        },
+        {
+          "pickup_month": "2014-07",
+          "records": 3000,
+          "train": 2400,
+          "test": 600,
+          "fit": 1946,
+          "validation": 454,
+          "train_pct": 80.0,
+          "fit_within_train_pct": 81.08
+        },
+        {
+          "pickup_month": "2014-08",
+          "records": 3000,
+          "train": 2393,
+          "test": 607,
+          "fit": 1918,
+          "validation": 475,
+          "train_pct": 79.77,
+          "fit_within_train_pct": 80.15
+        },
+        {
+          "pickup_month": "2014-09",
+          "records": 3000,
+          "train": 2418,
+          "test": 582,
+          "fit": 1945,
+          "validation": 473,
+          "train_pct": 80.6,
+          "fit_within_train_pct": 80.44
+        }
+      ],
+      "sample_method": "BOUNDED_LIMIT_PER_MONTH_SERVICE_PARTITION",
+      "sample_representative": false,
+      "production_split": "NOT_STARTED",
+      "production_data_written": false,
+      "application": {
+        "application_id": "application_1796901099835_0003",
+        "application_name": "taxi_task10_smoke_2ea00a02",
+        "application_type": "SPARK",
+        "yarn_state": "FINISHED",
+        "yarn_final_status": "SUCCEEDED",
+        "yarn_elapsed_ms": 86350,
+        "yarn_memory_seconds": 1137773,
+        "yarn_vcore_seconds": 413,
+        "registration_404_count": 2,
+        "log_path": "/content/taxi_distributed_runtime/spark/logs/ddd25625583d459a9c1845e67b5f7bc0.log"
+      },
+      "monitor": {
+        "status": "COMPLETED",
+        "sample_count": 94,
+        "sampling_errors": [],
+        "cpu_mean_percent": 49.36276595744681,
+        "cpu_peak_sampled_percent": 97.1,
+        "physical_ram_peak_sampled_bytes": 12852621312,
+        "physical_ram_min_available_bytes": 41897771008,
+        "disk_used_delta_bytes": 27152384,
+        "yarn_allocated_memory_peak_mb": 13824,
+        "yarn_allocated_vcores_peak": 5,
+        "yarn_allocated_containers_peak": 3,
+        "daemon_rss_sum_peak_sampled_bytes": 5603328000,
+        "container_rss_sum_peak_sampled_bytes": 4508737536,
+        "observed_container_ids": [
+          "container_1796901099835_0003_01_000001",
+          "container_1796901099835_0003_01_000002",
+          "container_1796901099835_0003_01_000004"
+        ],
+        "observed_executor_container_ids": [
+          "container_1796901099835_0003_01_000002",
+          "container_1796901099835_0003_01_000004"
+        ],
+        "measurement_scope": {
+          "physical_resources": "SYSTEM_WIDE",
+          "yarn_resources": "SCHEDULER_ALLOCATION",
+          "container_memory": "PROCESS_RSS_SUM",
+          "daemon_memory": "PROCESS_RSS_SUM",
+          "hard_resource_isolation": false
+        }
+      },
+      "candidate_source_sha256": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+      "grid_source_sha256": "da9ca2741ec79530fdd86d783c2ddc33d41fd3f9f00c2948ac3395b1d1747435",
+      "checks_passed": 47,
+      "checks_total": 47,
+      "elapsed_seconds": 104.29
+    },
+    "cell3a": {
+      "status": "PASS",
+      "run_id": "task10_71fc57cccbcd",
+      "created_at_utc": "2026-12-10T12:02:26.208673+00:00",
+      "configuration_fingerprint": "0078aa6d656fa5382b8ae220c3e111749b571071e36343acebf9a252ecd2137d",
+      "storage_plan": {
+        "accepted_input_gib": 15.16,
+        "estimated_output_gib": 15.16,
+        "estimated_replicated_output_gib": 30.31,
+        "estimated_overhead_gib": 3.03,
+        "export_staging_gib": 15.16,
+        "temporary_work_allowance_gib": 30.31,
+        "minimum_reserve_gib": 30.0,
+        "required_free_gib": 108.81,
+        "actual_free_gib": 134.06,
+        "planning_margin_gib": 25.25
+      },
+      "checks_passed": 33,
+      "checks_total": 33,
+      "production_split": "READY",
+      "production_data_written": false,
+      "elapsed_seconds": 19.21
+    },
+    "cell3b": {
+      "status": "PASS",
+      "run_id": "task10_71fc57cccbcd",
+      "snapshot_id": "baseline_2014_v1",
+      "configuration_fingerprint": "0078aa6d656fa5382b8ae220c3e111749b571071e36343acebf9a252ecd2137d",
+      "production_script_sha256": "51181c51ea17bc95e94ae5c9746311b0aed582a76d0e93dbfe3f85a53b125ce3",
+      "candidate_source_sha256": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+      "application": {
+        "application_id": "application_1796901099835_0004",
+        "application_name": "taxi_task10_71fc57cccbcd",
+        "application_type": "SPARK",
+        "yarn_state": "FINISHED",
+        "yarn_final_status": "SUCCEEDED",
+        "yarn_elapsed_ms": 1065255,
+        "yarn_memory_seconds": 14661742,
+        "yarn_vcore_seconds": 5304,
+        "registration_404_count": 2,
+        "log_path": "/content/taxi_distributed_runtime/spark/logs/acc3214c1ecf4e448f4a2cd86b1bef93.log"
+      },
+      "monitor": {
+        "status": "COMPLETED",
+        "sample_count": 1073,
+        "sampling_errors": [],
+        "cpu_mean_percent": 56.375489282385836,
+        "cpu_peak_sampled_percent": 99.1,
+        "physical_ram_peak_sampled_bytes": 22825398272,
+        "physical_ram_min_available_bytes": 31924994048,
+        "disk_used_delta_bytes": 23019732992,
+        "yarn_allocated_memory_peak_mb": 13824,
+        "yarn_allocated_vcores_peak": 5,
+        "yarn_allocated_containers_peak": 3,
+        "daemon_rss_sum_peak_sampled_bytes": 6395793408,
+        "container_rss_sum_peak_sampled_bytes": 7220006912,
+        "observed_container_ids": [
+          "container_1796901099835_0004_01_000001",
+          "container_1796901099835_0004_01_000003",
+          "container_1796901099835_0004_01_000004"
+        ],
+        "observed_executor_container_ids": [
+          "container_1796901099835_0004_01_000003",
+          "container_1796901099835_0004_01_000004"
+        ],
+        "measurement_scope": {
+          "physical_resources": "SYSTEM_WIDE",
+          "yarn_resources": "SCHEDULER_ALLOCATION",
+          "container_memory": "PROCESS_RSS_SUM",
+          "daemon_memory": "PROCESS_RSS_SUM",
+          "hard_resource_isolation": false
+        }
+      },
+      "production": {
+        "status": "PASS",
+        "run_id": "task10_71fc57cccbcd",
+        "snapshot_id": "baseline_2014_v1",
+        "application_id": "application_1796901099835_0004",
+        "staging_hdfs_path": "hdfs://127.0.0.1:21000/taxi-bigdata/features/task10_71fc57cccbcd",
+        "output_schema": {
+          "record_id": "string",
+          "duplicate_group_id": "string",
+          "pickup_month": "string",
+          "pickup_latitude": "double",
+          "pickup_longitude": "double",
+          "label": "int",
+          "region_id": "string",
+          "split": "string",
+          "train_subset": "string"
+        },
+        "partition_columns": [
+          "pickup_month",
+          "split"
+        ],
+        "metrics": {
+          "output_hash_sum_2": "14880337290088871672840",
+          "invalid_month": 0,
+          "invalid_region": 0,
+          "identity_hash_sum_2": "-46093478615527951232808",
+          "invalid_coordinate": 0,
+          "test": 18597103,
+          "test_subset_leakage": 0,
+          "fit": 59514545,
+          "invalid_split": 0,
+          "invalid_train_subset": 0,
+          "output_hash_sum_1": "-19664537056559024630313",
+          "invalid_label": 0,
+          "records": 92982150,
+          "train": 74385047,
+          "identity_hash_sum_1": "47810540077485073658349",
+          "invalid_record_id": 0,
+          "invalid_group_id": 0,
+          "validation": 14870502
+        },
+        "parquet_files": 186,
+        "identity_fingerprint_columns": [
+          "record_id",
+          "duplicate_group_id",
+          "pickup_month",
+          "pickup_latitude",
+          "pickup_longitude",
+          "label"
+        ],
+        "output_fingerprint_columns": [
+          "record_id",
+          "duplicate_group_id",
+          "pickup_month",
+          "pickup_latitude",
+          "pickup_longitude",
+          "label",
+          "region_id",
+          "split",
+          "train_subset"
+        ],
+        "fingerprint_method": "DUAL_SALTED_XXHASH64_DECIMAL_SUM",
+        "checks": {
+          "Spark YARN mode": true,
+          "Hive catalog": true,
+          "Research shuffle partitions": true,
+          "Input Hive table exists": true,
+          "Physical disk reserve before execution": true,
+          "Input schema contract": true,
+          "Official split source version": true,
+          "Official seed": true,
+          "Output schema contract": true,
+          "Output column order": true,
+          "Full record conservation": true,
+          "invalid_record_id": true,
+          "invalid_group_id": true,
+          "invalid_month": true,
+          "invalid_label": true,
+          "invalid_coordinate": true,
+          "invalid_region": true,
+          "invalid_split": true,
+          "invalid_train_subset": true,
+          "test_subset_leakage": true,
+          "Train/test reconciliation": true,
+          "Fit/validation reconciliation": true,
+          "All subsets nonempty": true,
+          "Staging Parquet schema": true,
+          "Staging Parquet files exist": true,
+          "Disk guard stopped": true,
+          "Disk guard not triggered": true,
+          "Final physical disk reserve": true
+        },
+        "disk_guard_triggered": false,
+        "minimum_sampled_free_bytes": 106476642304,
+        "final_free_bytes": 106476621824,
+        "stage_seconds": {
+          "source_plan": 0.48,
+          "assignment_plan": 1.54,
+          "full_assignment_and_write": 1044.02,
+          "inline_and_metadata_validation": 0.76
+        },
+        "elapsed_seconds": 1068.75,
+        "full_data_written": true,
+        "full_readback_validation": "PENDING_CELL_3C",
+        "duplicate_leakage_validation": "PENDING_CELL_3C",
+        "regional_coverage_validation": "PENDING_CELL_3C",
+        "official_artifact_published": false
+      },
+      "staging_inventory": {
+        "files": {
+          "_SUCCESS": {
+            "size_bytes": 0,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00001-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30122302,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00002-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30073691,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00017-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30185785,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00027-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30124267,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30086045,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30092792,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00040-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30254265,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00054-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30088393,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00055-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30081291,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30182478,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00059-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30091673,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00063-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30250869,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30193529,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00072-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30149219,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00075-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30156931,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=test/part-00081-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30180459,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00023-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120758215,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00026-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120797396,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00037-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120782051,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120387852,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00051-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120620717,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00054-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120604021,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00056-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120702419,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120704444,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120593110,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120773103,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00085-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 121066141,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00086-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120652694,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00088-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120443109,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120760850,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00096-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120723715,
+            "replication": 2
+          },
+          "pickup_month=2014-04/split=train/part-00098-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 120601689,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00004-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30752576,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30724164,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30781541,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00020-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30819845,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00028-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30731123,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30783828,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00042-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30679122,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00060-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30752620,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30622621,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00065-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30805439,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30666066,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00071-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30665949,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30594833,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00085-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30743197,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30633765,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=test/part-00097-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 30703830,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00000-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122765570,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00008-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122734158,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00021-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122819367,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00022-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122646964,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00024-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122761270,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00031-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122882047,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00044-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122738034,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00050-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122673129,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00052-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122794498,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00059-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 123145483,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00063-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 123017949,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00073-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122977047,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00075-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 123057547,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122929661,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 122696659,
+            "replication": 2
+          },
+          "pickup_month=2014-05/split=train/part-00089-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 123009353,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00006-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28786248,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00007-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28757306,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00009-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28680881,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28929162,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00016-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28808104,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28729065,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00031-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28853464,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28720278,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28822287,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 57470373,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00065-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28710150,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00069-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28664326,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28605477,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28820285,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=test/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28745646,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00000-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 114900873,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00013-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115108903,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 114996995,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115184860,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00035-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 114909192,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00037-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115011708,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115029618,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00061-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115116772,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115186732,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00072-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 114959125,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 114921165,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 223263822,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c001.snappy.parquet": {
+            "size_bytes": 121957873,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00083-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115136428,
+            "replication": 2
+          },
+          "pickup_month=2014-06/split=train/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115085621,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00007-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27593093,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00028-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27555064,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27488569,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00039-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27581352,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00044-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27598799,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00048-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27474449,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00051-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27702497,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00053-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27582075,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27603137,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27567726,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00071-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27497654,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00078-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27689644,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00083-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27599389,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00085-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27549636,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00087-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27621061,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=test/part-00090-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27412752,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00007-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110446905,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00014-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110272964,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110557201,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00020-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110071988,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00024-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110338197,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00027-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110629464,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00028-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110449918,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110576639,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00043-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110357243,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00056-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110418703,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110345883,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00069-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110467475,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00072-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110282807,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00078-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110264724,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00079-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110529657,
+            "replication": 2
+          },
+          "pickup_month=2014-07/split=train/part-00093-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 110143249,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00016-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27197152,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00026-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 26339126,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00029-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 26207007,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 26223725,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00038-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27109848,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00042-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27157425,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00055-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 26695652,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00056-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27175549,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 26764733,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 80682200,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00074-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27054473,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27025047,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00088-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 27101994,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=test/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 26696823,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00001-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 108180244,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00004-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 216540344,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00009-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 108311450,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 102477292,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00023-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 108174165,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 107916667,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 103729498,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00035-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 108113161,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00039-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 108326642,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00062-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 107943876,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00079-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 103477543,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 103733863,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 103385789,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00083-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 103500923,
+            "replication": 2
+          },
+          "pickup_month=2014-08/split=train/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 108208991,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00013-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28735989,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28796625,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28755878,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00020-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28820486,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28888236,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00036-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28837294,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28806759,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00063-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 57777233,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28854010,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00076-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28938611,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28779408,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28877469,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00086-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28750371,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28868974,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=test/part-00093-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 28817379,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00010-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115044630,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00026-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115088480,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115105745,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00033-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115086397,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00040-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115205317,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115374126,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00042-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115272414,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00043-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115443411,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00048-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115468946,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00059-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115363350,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00060-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115617228,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00061-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115141170,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115114219,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00068-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115274060,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115251550,
+            "replication": 2
+          },
+          "pickup_month=2014-09/split=train/part-00094-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet": {
+            "size_bytes": 115518384,
+            "replication": 2
+          }
+        },
+        "file_count": 187,
+        "total_bytes": 13815662774
+      },
+      "staging_logical_bytes": 13815662774,
+      "staging_partitions": [
+        "pickup_month=2014-04/split=test",
+        "pickup_month=2014-04/split=train",
+        "pickup_month=2014-05/split=test",
+        "pickup_month=2014-05/split=train",
+        "pickup_month=2014-06/split=test",
+        "pickup_month=2014-06/split=train",
+        "pickup_month=2014-07/split=test",
+        "pickup_month=2014-07/split=train",
+        "pickup_month=2014-08/split=test",
+        "pickup_month=2014-08/split=train",
+        "pickup_month=2014-09/split=test",
+        "pickup_month=2014-09/split=train"
+      ],
+      "production_data_written": true,
+      "full_readback_validation": "PASS",
+      "leakage_validation": "PASS",
+      "regional_coverage": "PASS",
+      "official_artifact_published": false,
+      "elapsed_seconds": 1099.65
+    },
+    "cell3c1": {
+      "status": "PASS",
+      "run_id": "task10_71fc57cccbcd",
+      "application_id": "application_1796901099835_0005",
+      "snapshot_id": "baseline_2014_v1",
+      "checks": {
+        "Spark YARN mode": true,
+        "Hive catalog": true,
+        "Research shuffle partitions": true,
+        "Physical output schema": true,
+        "Readback: records": true,
+        "Readback: train": true,
+        "Readback: test": true,
+        "Readback: fit": true,
+        "Readback: validation": true,
+        "Readback: identity_hash_sum_1": true,
+        "Readback: identity_hash_sum_2": true,
+        "Readback: output_hash_sum_1": true,
+        "Readback: output_hash_sum_2": true,
+        "invalid_assignment": true,
+        "assignment_mismatches": true,
+        "invalid_record_id": true,
+        "invalid_group_id": true,
+        "Independent source record count": true,
+        "Independent source identity fingerprint 1": true,
+        "Independent source identity fingerprint 2": true,
+        "Record ID reconciliation": true,
+        "Exact record ID uniqueness": true,
+        "Duplicate record IDs": true,
+        "Excess record ID occurrences": true,
+        "Record ID leakage absent": true,
+        "Duplicate group record reconciliation": true,
+        "Duplicate group count reconciliation": true,
+        "Global train/test exact-duplicate leakage": true,
+        "Global fit/validation exact-duplicate leakage": true,
+        "Duplicate groups confined to one month": true,
+        "Disk guard stopped": true,
+        "Disk guard not triggered": true,
+        "Final physical disk reserve": true
+      },
+      "readback": {
+        "records": 92982150,
+        "train": 74385047,
+        "test": 18597103,
+        "fit": 59514545,
+        "validation": 14870502,
+        "invalid_assignment": 0,
+        "assignment_mismatches": 0,
+        "invalid_record_id": 0,
+        "invalid_group_id": 0,
+        "identity_hash_sum_1": "47810540077485073658349",
+        "identity_hash_sum_2": "-46093478615527951232808",
+        "output_hash_sum_1": "-19664537056559024630313",
+        "output_hash_sum_2": "14880337290088871672840"
+      },
+      "source_identity": {
+        "records": 92982150,
+        "identity_hash_sum_1": "47810540077485073658349",
+        "identity_hash_sum_2": "-46093478615527951232808"
+      },
+      "record_id_audit": {
+        "distinct_record_ids": 92982150,
+        "records": 92982150,
+        "duplicate_record_ids": 0,
+        "excess_record_id_occurrences": 0
+      },
+      "duplicate_group_audit": {
+        "distinct_duplicate_groups": 92899389,
+        "records": 92982150,
+        "multi_record_groups": 82405,
+        "records_in_duplicate_groups": 165166,
+        "duplicate_excess_records": 82761,
+        "max_multiplicity": 146,
+        "train_test_leaking_groups": 0,
+        "fit_validation_leaking_groups": 0,
+        "cross_month_groups": 0
+      },
+      "stage_seconds": {
+        "full_content_readback": 193.55,
+        "source_identity": 60.75,
+        "record_id_uniqueness": 82.26,
+        "duplicate_group_validation": 107.76
+      },
+      "minimum_sampled_free_bytes": 108774199296,
+      "final_free_bytes": 108774039552,
+      "disk_guard_triggered": false,
+      "regional_coverage": "PENDING",
+      "new_hdfs_dataset_written": false,
+      "elapsed_seconds": 513.67,
+      "application": {
+        "application_id": "application_1796901099835_0005",
+        "application_name": "taxi_task10_71fc57cccbcd_content_validation",
+        "application_type": "SPARK",
+        "yarn_state": "FINISHED",
+        "yarn_final_status": "SUCCEEDED",
+        "yarn_elapsed_ms": 471023,
+        "yarn_memory_seconds": 6415096,
+        "yarn_vcore_seconds": 2323,
+        "registration_404_count": 4,
+        "log_path": "/content/taxi_distributed_runtime/spark/logs/3a4e7377339748868ca8436470121854.log"
+      },
+      "monitor": {
+        "status": "COMPLETED",
+        "sample_count": 484,
+        "sampling_errors": [],
+        "cpu_mean_percent": 53.44752066115702,
+        "cpu_peak_sampled_percent": 87.3,
+        "physical_ram_peak_sampled_bytes": 23578976256,
+        "physical_ram_min_available_bytes": 31171416064,
+        "disk_used_delta_bytes": 2983424000,
+        "yarn_allocated_memory_peak_mb": 13824,
+        "yarn_allocated_vcores_peak": 5,
+        "yarn_allocated_containers_peak": 3,
+        "daemon_rss_sum_peak_sampled_bytes": 6552027136,
+        "container_rss_sum_peak_sampled_bytes": 4072943616,
+        "observed_container_ids": [
+          "container_1796901099835_0005_01_000001",
+          "container_1796901099835_0005_01_000003",
+          "container_1796901099835_0005_01_000004"
+        ],
+        "observed_executor_container_ids": [
+          "container_1796901099835_0005_01_000003",
+          "container_1796901099835_0005_01_000004"
+        ],
+        "measurement_scope": {
+          "physical_resources": "SYSTEM_WIDE",
+          "yarn_resources": "SCHEDULER_ALLOCATION",
+          "container_memory": "PROCESS_RSS_SUM",
+          "daemon_memory": "PROCESS_RSS_SUM",
+          "hard_resource_isolation": false
+        }
+      },
+      "validation_script_sha256": "f9d0d25a407f486570cbabb946c2fd2737a8669d3774d832aab7651665fd9fec",
+      "configuration_fingerprint": "0078aa6d656fa5382b8ae220c3e111749b571071e36343acebf9a252ecd2137d",
+      "checks_passed": 33,
+      "checks_total": 33
+    },
+    "cell3c2": {
+      "status": "PASS",
+      "run_id": "task10_71fc57cccbcd",
+      "application_id": "application_1796901099835_0006",
+      "snapshot_id": "baseline_2014_v1",
+      "checks": {
+        "Spark YARN mode": true,
+        "Research shuffle partitions": true,
+        "Month-region-service key count": true,
+        "Per-key record reconciliation": true,
+        "Task 9 statistics schema": true,
+        "Task 9 reference key count": true,
+        "Task 9 reference key uniqueness": true,
+        "Task 9 service mapping validity": true,
+        "Regional equivalence matched keys": true,
+        "missing_in_task10": true,
+        "extra_in_task10": true,
+        "count_mismatches": true,
+        "absolute_count_difference": true,
+        "Global reconciliation: records": true,
+        "Global reconciliation: train": true,
+        "Global reconciliation: test": true,
+        "Global reconciliation: fit": true,
+        "Global reconciliation: validation": true,
+        "Month-service inventory": true,
+        "Month-service counts match Task 6": true,
+        "Six research months represented": true,
+        "Subset reconciliation: 2014-04": true,
+        "Subset reconciliation: 2014-05": true,
+        "Subset reconciliation: 2014-06": true,
+        "Subset reconciliation: 2014-07": true,
+        "Subset reconciliation: 2014-08": true,
+        "Subset reconciliation: 2014-09": true,
+        "Subset reconciliation: 2014-04/yellow": true,
+        "Subset reconciliation: 2014-04/green": true,
+        "Subset reconciliation: 2014-04/uber": true,
+        "Subset reconciliation: 2014-05/yellow": true,
+        "Subset reconciliation: 2014-05/green": true,
+        "Subset reconciliation: 2014-05/uber": true,
+        "Subset reconciliation: 2014-06/yellow": true,
+        "Subset reconciliation: 2014-06/green": true,
+        "Subset reconciliation: 2014-06/uber": true,
+        "Subset reconciliation: 2014-07/yellow": true,
+        "Subset reconciliation: 2014-07/green": true,
+        "Subset reconciliation: 2014-07/uber": true,
+        "Subset reconciliation: 2014-08/yellow": true,
+        "Subset reconciliation: 2014-08/green": true,
+        "Subset reconciliation: 2014-08/uber": true,
+        "Subset reconciliation: 2014-09/yellow": true,
+        "Subset reconciliation: 2014-09/green": true,
+        "Subset reconciliation: 2014-09/uber": true,
+        "Month-region pair count": true,
+        "Global region count": true,
+        "Coverage categories: ALL_MONTH_REGION_PAIRS": true,
+        "Train region reconciliation: ALL_MONTH_REGION_PAIRS": true,
+        "Test region reconciliation: ALL_MONTH_REGION_PAIRS": true,
+        "Training classes: ALL_MONTH_REGION_PAIRS": true,
+        "Fit classes: ALL_MONTH_REGION_PAIRS": true,
+        "Fit/validation coverage: ALL_MONTH_REGION_PAIRS": true,
+        "Test record coverage: ALL_MONTH_REGION_PAIRS": true,
+        "Test record class support: ALL_MONTH_REGION_PAIRS": true,
+        "Unseen train class bounds: ALL_MONTH_REGION_PAIRS": true,
+        "Coverage categories: 2014-04": true,
+        "Train region reconciliation: 2014-04": true,
+        "Test region reconciliation: 2014-04": true,
+        "Training classes: 2014-04": true,
+        "Fit classes: 2014-04": true,
+        "Fit/validation coverage: 2014-04": true,
+        "Test record coverage: 2014-04": true,
+        "Test record class support: 2014-04": true,
+        "Unseen train class bounds: 2014-04": true,
+        "Coverage categories: 2014-05": true,
+        "Train region reconciliation: 2014-05": true,
+        "Test region reconciliation: 2014-05": true,
+        "Training classes: 2014-05": true,
+        "Fit classes: 2014-05": true,
+        "Fit/validation coverage: 2014-05": true,
+        "Test record coverage: 2014-05": true,
+        "Test record class support: 2014-05": true,
+        "Unseen train class bounds: 2014-05": true,
+        "Coverage categories: 2014-06": true,
+        "Train region reconciliation: 2014-06": true,
+        "Test region reconciliation: 2014-06": true,
+        "Training classes: 2014-06": true,
+        "Fit classes: 2014-06": true,
+        "Fit/validation coverage: 2014-06": true,
+        "Test record coverage: 2014-06": true,
+        "Test record class support: 2014-06": true,
+        "Unseen train class bounds: 2014-06": true,
+        "Coverage categories: 2014-07": true,
+        "Train region reconciliation: 2014-07": true,
+        "Test region reconciliation: 2014-07": true,
+        "Training classes: 2014-07": true,
+        "Fit classes: 2014-07": true,
+        "Fit/validation coverage: 2014-07": true,
+        "Test record coverage: 2014-07": true,
+        "Test record class support: 2014-07": true,
+        "Unseen train class bounds: 2014-07": true,
+        "Coverage categories: 2014-08": true,
+        "Train region reconciliation: 2014-08": true,
+        "Test region reconciliation: 2014-08": true,
+        "Training classes: 2014-08": true,
+        "Fit classes: 2014-08": true,
+        "Fit/validation coverage: 2014-08": true,
+        "Test record coverage: 2014-08": true,
+        "Test record class support: 2014-08": true,
+        "Unseen train class bounds: 2014-08": true,
+        "Coverage categories: 2014-09": true,
+        "Train region reconciliation: 2014-09": true,
+        "Test region reconciliation: 2014-09": true,
+        "Training classes: 2014-09": true,
+        "Fit classes: 2014-09": true,
+        "Fit/validation coverage: 2014-09": true,
+        "Test record coverage: 2014-09": true,
+        "Test record class support: 2014-09": true,
+        "Unseen train class bounds: 2014-09": true,
+        "Overall test count reconciliation": true,
+        "Overall validation count reconciliation": true,
+        "Support inventory: records": true,
+        "Support records: records": true,
+        "Support inventory: train": true,
+        "Support records: train": true,
+        "Support inventory: fit": true,
+        "Support records: fit": true,
+        "Support inventory: validation": true,
+        "Support records: validation": true,
+        "Support inventory: test": true,
+        "Support records: test": true,
+        "Disk guard stopped": true,
+        "Disk guard not triggered": true,
+        "Final physical disk reserve": true
+      },
+      "global_counts": {
+        "records": 92982150,
+        "train": 74385047,
+        "test": 18597103,
+        "fit": 59514545,
+        "validation": 14870502
+      },
+      "regional_equivalence": {
+        "total_joined_keys": 508403,
+        "matched_keys": 508403,
+        "missing_in_task10": 0,
+        "extra_in_task10": 0,
+        "count_mismatches": 0,
+        "absolute_count_difference": 0
+      },
+      "global_unique_regions": 100234,
+      "month_region_pairs": 294811,
+      "month_region_service_keys": 508403,
+      "monthly_distribution": [
+        {
+          "pickup_month": "2014-04",
+          "records": 16193033,
+          "train": 12956743,
+          "test": 3236290,
+          "fit": 10365242,
+          "validation": 2591501,
+          "train_pct": 80.014306,
+          "test_pct": 19.985694,
+          "fit_within_train_pct": 79.998824
+        },
+        {
+          "pickup_month": "2014-05",
+          "records": 16492749,
+          "train": 13194157,
+          "test": 3298592,
+          "fit": 10556198,
+          "validation": 2637959,
+          "train_pct": 79.999744,
+          "test_pct": 20.000256,
+          "fit_within_train_pct": 80.006612
+        },
+        {
+          "pickup_month": "2014-06",
+          "records": 15448331,
+          "train": 12357694,
+          "test": 3090637,
+          "fit": 9885911,
+          "validation": 2471783,
+          "train_pct": 79.993716,
+          "test_pct": 20.006284,
+          "fit_within_train_pct": 79.998024
+        },
+        {
+          "pickup_month": "2014-07",
+          "records": 14823342,
+          "train": 11860246,
+          "test": 2963096,
+          "fit": 9487391,
+          "validation": 2372855,
+          "train_pct": 80.010608,
+          "test_pct": 19.989392,
+          "fit_within_train_pct": 79.993206
+        },
+        {
+          "pickup_month": "2014-08",
+          "records": 14524842,
+          "train": 11618227,
+          "test": 2906615,
+          "fit": 9297788,
+          "validation": 2320439,
+          "train_pct": 79.988664,
+          "test_pct": 20.011336,
+          "fit_within_train_pct": 80.027598
+        },
+        {
+          "pickup_month": "2014-09",
+          "records": 15499853,
+          "train": 12397980,
+          "test": 3101873,
+          "fit": 9922015,
+          "validation": 2475965,
+          "train_pct": 79.987726,
+          "test_pct": 20.012274,
+          "fit_within_train_pct": 80.029287
+        }
+      ],
+      "month_service_distribution": [
+        {
+          "pickup_month": "2014-04",
+          "label": 0,
+          "records": 14321682,
+          "train": 11459170,
+          "test": 2862512,
+          "fit": 9166754,
+          "validation": 2292416,
+          "service_type": "yellow",
+          "train_pct": 80.012739,
+          "test_pct": 19.987261,
+          "fit_within_train_pct": 79.994921
+        },
+        {
+          "pickup_month": "2014-04",
+          "label": 1,
+          "records": 1306835,
+          "train": 1045764,
+          "test": 261071,
+          "fit": 836725,
+          "validation": 209039,
+          "service_type": "green",
+          "train_pct": 80.02265,
+          "test_pct": 19.97735,
+          "fit_within_train_pct": 80.010882
+        },
+        {
+          "pickup_month": "2014-04",
+          "label": 2,
+          "records": 564516,
+          "train": 451809,
+          "test": 112707,
+          "fit": 361763,
+          "validation": 90046,
+          "service_type": "uber",
+          "train_pct": 80.034755,
+          "test_pct": 19.965245,
+          "fit_within_train_pct": 80.069897
+        },
+        {
+          "pickup_month": "2014-05",
+          "label": 0,
+          "records": 14421650,
+          "train": 11537779,
+          "test": 2883871,
+          "fit": 9231519,
+          "validation": 2306260,
+          "service_type": "yellow",
+          "train_pct": 80.003183,
+          "test_pct": 19.996817,
+          "fit_within_train_pct": 80.011231
+        },
+        {
+          "pickup_month": "2014-05",
+          "label": 1,
+          "records": 1418664,
+          "train": 1134226,
+          "test": 284438,
+          "fit": 906992,
+          "validation": 227234,
+          "service_type": "green",
+          "train_pct": 79.950291,
+          "test_pct": 20.049709,
+          "fit_within_train_pct": 79.965721
+        },
+        {
+          "pickup_month": "2014-05",
+          "label": 2,
+          "records": 652435,
+          "train": 522152,
+          "test": 130283,
+          "fit": 417687,
+          "validation": 104465,
+          "service_type": "uber",
+          "train_pct": 80.031267,
+          "test_pct": 19.968733,
+          "fit_within_train_pct": 79.993374
+        },
+        {
+          "pickup_month": "2014-06",
+          "label": 0,
+          "records": 13449467,
+          "train": 10759261,
+          "test": 2690206,
+          "fit": 8607187,
+          "validation": 2152074,
+          "service_type": "yellow",
+          "train_pct": 79.997676,
+          "test_pct": 20.002324,
+          "fit_within_train_pct": 79.997939
+        },
+        {
+          "pickup_month": "2014-06",
+          "label": 1,
+          "records": 1335020,
+          "train": 1067394,
+          "test": 267626,
+          "fit": 853914,
+          "validation": 213480,
+          "service_type": "green",
+          "train_pct": 79.953409,
+          "test_pct": 20.046591,
+          "fit_within_train_pct": 79.999888
+        },
+        {
+          "pickup_month": "2014-06",
+          "label": 2,
+          "records": 663844,
+          "train": 531039,
+          "test": 132805,
+          "fit": 424810,
+          "validation": 106229,
+          "service_type": "uber",
+          "train_pct": 79.994547,
+          "test_pct": 20.005453,
+          "fit_within_train_pct": 79.996008
+        },
+        {
+          "pickup_month": "2014-07",
+          "label": 0,
+          "records": 12755933,
+          "train": 10205331,
+          "test": 2550602,
+          "fit": 8163015,
+          "validation": 2042316,
+          "service_type": "yellow",
+          "train_pct": 80.004583,
+          "test_pct": 19.995417,
+          "fit_within_train_pct": 79.987753
+        },
+        {
+          "pickup_month": "2014-07",
+          "label": 1,
+          "records": 1271288,
+          "train": 1017995,
+          "test": 253293,
+          "fit": 814636,
+          "validation": 203359,
+          "service_type": "green",
+          "train_pct": 80.075876,
+          "test_pct": 19.924124,
+          "fit_within_train_pct": 80.023576
+        },
+        {
+          "pickup_month": "2014-07",
+          "label": 2,
+          "records": 796121,
+          "train": 636920,
+          "test": 159201,
+          "fit": 509740,
+          "validation": 127180,
+          "service_type": "uber",
+          "train_pct": 80.002914,
+          "test_pct": 19.997086,
+          "fit_within_train_pct": 80.032029
+        },
+        {
+          "pickup_month": "2014-08",
+          "label": 0,
+          "records": 12352684,
+          "train": 9880391,
+          "test": 2472293,
+          "fit": 7906399,
+          "validation": 1973992,
+          "service_type": "yellow",
+          "train_pct": 79.985783,
+          "test_pct": 20.014217,
+          "fit_within_train_pct": 80.021115
+        },
+        {
+          "pickup_month": "2014-08",
+          "label": 1,
+          "records": 1342883,
+          "train": 1073920,
+          "test": 268963,
+          "fit": 859705,
+          "validation": 214215,
+          "service_type": "green",
+          "train_pct": 79.971226,
+          "test_pct": 20.028774,
+          "fit_within_train_pct": 80.052983
+        },
+        {
+          "pickup_month": "2014-08",
+          "label": 2,
+          "records": 829275,
+          "train": 663916,
+          "test": 165359,
+          "fit": 531684,
+          "validation": 132232,
+          "service_type": "uber",
+          "train_pct": 80.059811,
+          "test_pct": 19.940189,
+          "fit_within_train_pct": 80.083023
+        },
+        {
+          "pickup_month": "2014-09",
+          "label": 0,
+          "records": 13111691,
+          "train": 10488368,
+          "test": 2623323,
+          "fit": 8393456,
+          "validation": 2094912,
+          "service_type": "yellow",
+          "train_pct": 79.992489,
+          "test_pct": 20.007511,
+          "fit_within_train_pct": 80.02633
+        },
+        {
+          "pickup_month": "2014-09",
+          "label": 1,
+          "records": 1360026,
+          "train": 1086886,
+          "test": 273140,
+          "fit": 870190,
+          "validation": 216696,
+          "service_type": "green",
+          "train_pct": 79.91656,
+          "test_pct": 20.08344,
+          "fit_within_train_pct": 80.062674
+        },
+        {
+          "pickup_month": "2014-09",
+          "label": 2,
+          "records": 1028136,
+          "train": 822726,
+          "test": 205410,
+          "fit": 658369,
+          "validation": 164357,
+          "service_type": "uber",
+          "train_pct": 80.021126,
+          "test_pct": 19.978874,
+          "fit_within_train_pct": 80.022875
+        }
+      ],
+      "overall_coverage": {
+        "active_regions": 294811,
+        "train_regions": 272414,
+        "test_regions": 167532,
+        "both_regions": 145135,
+        "train_only_regions": 127279,
+        "test_only_regions": 22397,
+        "single_class_train_regions": 138040,
+        "multi_class_train_regions": 134374,
+        "single_class_fit_regions": 127213,
+        "multi_class_fit_regions": 124653,
+        "fit_regions": 251866,
+        "validation_regions": 154896,
+        "fit_validation_both_regions": 134348,
+        "fit_only_regions": 117518,
+        "validation_only_regions": 20548,
+        "test_regions_single_class_train": 33359,
+        "test_regions_multi_class_train": 111776,
+        "test_records": 18597103,
+        "test_records_with_regional_train": 18572720,
+        "test_records_without_regional_train": 24383,
+        "test_records_single_class_train": 91155,
+        "test_records_multi_class_train": 18481565,
+        "test_records_unseen_train_class": 43092,
+        "validation_records": 14870502,
+        "validation_records_without_regional_fit": 22358,
+        "validation_records_unseen_fit_class": 39629,
+        "test_region_coverage_pct": 86.631211,
+        "test_record_coverage_pct": 99.868888
+      },
+      "monthly_coverage": [
+        {
+          "pickup_month": "2014-04",
+          "active_regions": 44436,
+          "train_regions": 41359,
+          "test_regions": 26199,
+          "both_regions": 23122,
+          "train_only_regions": 18237,
+          "test_only_regions": 3077,
+          "single_class_train_regions": 20819,
+          "multi_class_train_regions": 20540,
+          "single_class_fit_regions": 19357,
+          "multi_class_fit_regions": 19125,
+          "fit_regions": 38482,
+          "validation_regions": 24352,
+          "fit_validation_both_regions": 21475,
+          "fit_only_regions": 17007,
+          "validation_only_regions": 2877,
+          "test_regions_single_class_train": 5721,
+          "test_regions_multi_class_train": 17401,
+          "test_records": 3236290,
+          "test_records_with_regional_train": 3232941,
+          "test_records_without_regional_train": 3349,
+          "test_records_single_class_train": 15988,
+          "test_records_multi_class_train": 3216953,
+          "test_records_unseen_train_class": 6098,
+          "validation_records": 2591501,
+          "validation_records_without_regional_fit": 3137,
+          "validation_records_unseen_fit_class": 5702,
+          "test_region_coverage_pct": 88.255277,
+          "test_record_coverage_pct": 99.896517
+        },
+        {
+          "pickup_month": "2014-05",
+          "active_regions": 48337,
+          "train_regions": 44783,
+          "test_regions": 27922,
+          "both_regions": 24368,
+          "train_only_regions": 20415,
+          "test_only_regions": 3554,
+          "single_class_train_regions": 22391,
+          "multi_class_train_regions": 22392,
+          "single_class_fit_regions": 20790,
+          "multi_class_fit_regions": 20739,
+          "fit_regions": 41529,
+          "validation_regions": 25825,
+          "fit_validation_both_regions": 22571,
+          "fit_only_regions": 18958,
+          "validation_only_regions": 3254,
+          "test_regions_single_class_train": 5650,
+          "test_regions_multi_class_train": 18718,
+          "test_records": 3298592,
+          "test_records_with_regional_train": 3294736,
+          "test_records_without_regional_train": 3856,
+          "test_records_single_class_train": 18342,
+          "test_records_multi_class_train": 3276394,
+          "test_records_unseen_train_class": 7019,
+          "validation_records": 2637959,
+          "validation_records_without_regional_fit": 3543,
+          "validation_records_unseen_fit_class": 6444,
+          "test_region_coverage_pct": 87.271685,
+          "test_record_coverage_pct": 99.883102
+        },
+        {
+          "pickup_month": "2014-06",
+          "active_regions": 48196,
+          "train_regions": 44491,
+          "test_regions": 27522,
+          "both_regions": 23817,
+          "train_only_regions": 20674,
+          "test_only_regions": 3705,
+          "single_class_train_regions": 22340,
+          "multi_class_train_regions": 22151,
+          "single_class_fit_regions": 20560,
+          "multi_class_fit_regions": 20521,
+          "fit_regions": 41081,
+          "validation_regions": 25635,
+          "fit_validation_both_regions": 22225,
+          "fit_only_regions": 18856,
+          "validation_only_regions": 3410,
+          "test_regions_single_class_train": 5396,
+          "test_regions_multi_class_train": 18421,
+          "test_records": 3090637,
+          "test_records_with_regional_train": 3086629,
+          "test_records_without_regional_train": 4008,
+          "test_records_single_class_train": 15309,
+          "test_records_multi_class_train": 3071320,
+          "test_records_unseen_train_class": 7056,
+          "validation_records": 2471783,
+          "validation_records_without_regional_fit": 3688,
+          "validation_records_unseen_fit_class": 6562,
+          "test_region_coverage_pct": 86.538042,
+          "test_record_coverage_pct": 99.870318
+        },
+        {
+          "pickup_month": "2014-07",
+          "active_regions": 50302,
+          "train_regions": 46281,
+          "test_regions": 27971,
+          "both_regions": 23950,
+          "train_only_regions": 22331,
+          "test_only_regions": 4021,
+          "single_class_train_regions": 23671,
+          "multi_class_train_regions": 22610,
+          "single_class_fit_regions": 21666,
+          "multi_class_fit_regions": 20960,
+          "fit_regions": 42626,
+          "validation_regions": 25774,
+          "fit_validation_both_regions": 22119,
+          "fit_only_regions": 20507,
+          "validation_only_regions": 3655,
+          "test_regions_single_class_train": 5287,
+          "test_regions_multi_class_train": 18663,
+          "test_records": 2963096,
+          "test_records_with_regional_train": 2958712,
+          "test_records_without_regional_train": 4384,
+          "test_records_single_class_train": 13688,
+          "test_records_multi_class_train": 2945024,
+          "test_records_unseen_train_class": 7629,
+          "validation_records": 2372855,
+          "validation_records_without_regional_fit": 3942,
+          "validation_records_unseen_fit_class": 6906,
+          "test_region_coverage_pct": 85.624397,
+          "test_record_coverage_pct": 99.852047
+        },
+        {
+          "pickup_month": "2014-08",
+          "active_regions": 51982,
+          "train_regions": 47916,
+          "test_regions": 29084,
+          "both_regions": 25018,
+          "train_only_regions": 22898,
+          "test_only_regions": 4066,
+          "single_class_train_regions": 24482,
+          "multi_class_train_regions": 23434,
+          "single_class_fit_regions": 22501,
+          "multi_class_fit_regions": 21665,
+          "fit_regions": 44166,
+          "validation_regions": 26765,
+          "fit_validation_both_regions": 23015,
+          "fit_only_regions": 21151,
+          "validation_only_regions": 3750,
+          "test_regions_single_class_train": 5655,
+          "test_regions_multi_class_train": 19363,
+          "test_records": 2906615,
+          "test_records_with_regional_train": 2902159,
+          "test_records_without_regional_train": 4456,
+          "test_records_single_class_train": 13276,
+          "test_records_multi_class_train": 2888883,
+          "test_records_unseen_train_class": 7823,
+          "validation_records": 2320439,
+          "validation_records_without_regional_fit": 4085,
+          "validation_records_unseen_fit_class": 7197,
+          "test_region_coverage_pct": 86.019805,
+          "test_record_coverage_pct": 99.846695
+        },
+        {
+          "pickup_month": "2014-09",
+          "active_regions": 51558,
+          "train_regions": 47584,
+          "test_regions": 28834,
+          "both_regions": 24860,
+          "train_only_regions": 22724,
+          "test_only_regions": 3974,
+          "single_class_train_regions": 24337,
+          "multi_class_train_regions": 23247,
+          "single_class_fit_regions": 22339,
+          "multi_class_fit_regions": 21643,
+          "fit_regions": 43982,
+          "validation_regions": 26545,
+          "fit_validation_both_regions": 22943,
+          "fit_only_regions": 21039,
+          "validation_only_regions": 3602,
+          "test_regions_single_class_train": 5650,
+          "test_regions_multi_class_train": 19210,
+          "test_records": 3101873,
+          "test_records_with_regional_train": 3097543,
+          "test_records_without_regional_train": 4330,
+          "test_records_single_class_train": 14552,
+          "test_records_multi_class_train": 3082991,
+          "test_records_unseen_train_class": 7467,
+          "validation_records": 2475965,
+          "validation_records_without_regional_fit": 3963,
+          "validation_records_unseen_fit_class": 6818,
+          "test_region_coverage_pct": 86.21766,
+          "test_record_coverage_pct": 99.860407
+        }
+      ],
+      "support_distribution": [
+        {
+          "support_bucket": "500-999",
+          "month_region_pairs": 5087,
+          "records": 3618185,
+          "subset": "records"
+        },
+        {
+          "support_bucket": "2-9",
+          "month_region_pairs": 94253,
+          "records": 368527,
+          "subset": "records"
+        },
+        {
+          "support_bucket": "100-499",
+          "month_region_pairs": 18161,
+          "records": 4210403,
+          "subset": "records"
+        },
+        {
+          "support_bucket": "50-99",
+          "month_region_pairs": 12800,
+          "records": 899626,
+          "subset": "records"
+        },
+        {
+          "support_bucket": "1000+",
+          "month_region_pairs": 16476,
+          "records": 82760922,
+          "subset": "records"
+        },
+        {
+          "support_bucket": "10-49",
+          "month_region_pairs": 45025,
+          "records": 1021478,
+          "subset": "records"
+        },
+        {
+          "support_bucket": "1",
+          "month_region_pairs": 103009,
+          "records": 103009,
+          "subset": "records"
+        },
+        {
+          "support_bucket": "500-999",
+          "month_region_pairs": 4899,
+          "records": 3509891,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "0",
+          "month_region_pairs": 22397,
+          "records": 0,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "2-9",
+          "month_region_pairs": 87294,
+          "records": 342481,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "100-499",
+          "month_region_pairs": 16555,
+          "records": 3848850,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "50-99",
+          "month_region_pairs": 11595,
+          "records": 816725,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "1000+",
+          "month_region_pairs": 14923,
+          "records": 64816256,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "10-49",
+          "month_region_pairs": 42108,
+          "records": 955804,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "1",
+          "month_region_pairs": 95040,
+          "records": 95040,
+          "subset": "train"
+        },
+        {
+          "support_bucket": "500-999",
+          "month_region_pairs": 4671,
+          "records": 3362437,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "0",
+          "month_region_pairs": 42945,
+          "records": 0,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "2-9",
+          "month_region_pairs": 80859,
+          "records": 317328,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "100-499",
+          "month_region_pairs": 15346,
+          "records": 3578711,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "50-99",
+          "month_region_pairs": 10437,
+          "records": 732103,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "1000+",
+          "month_region_pairs": 13459,
+          "records": 50547937,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "10-49",
+          "month_region_pairs": 39372,
+          "records": 888307,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "1",
+          "month_region_pairs": 87722,
+          "records": 87722,
+          "subset": "fit"
+        },
+        {
+          "support_bucket": "500-999",
+          "month_region_pairs": 4229,
+          "records": 3021402,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "0",
+          "month_region_pairs": 139915,
+          "records": 0,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "2-9",
+          "month_region_pairs": 51694,
+          "records": 205101,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "100-499",
+          "month_region_pairs": 11096,
+          "records": 2732675,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "50-99",
+          "month_region_pairs": 6338,
+          "records": 446186,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "1000+",
+          "month_region_pairs": 4506,
+          "records": 7910195,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "10-49",
+          "month_region_pairs": 22935,
+          "records": 500845,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "1",
+          "month_region_pairs": 54098,
+          "records": 54098,
+          "subset": "validation"
+        },
+        {
+          "support_bucket": "500-999",
+          "month_region_pairs": 4480,
+          "records": 3205779,
+          "subset": "test"
+        },
+        {
+          "support_bucket": "0",
+          "month_region_pairs": 127279,
+          "records": 0,
+          "subset": "test"
+        },
+        {
+          "support_bucket": "2-9",
+          "month_region_pairs": 55567,
+          "records": 220343,
+          "subset": "test"
+        },
+        {
+          "support_bucket": "100-499",
+          "month_region_pairs": 11419,
+          "records": 2775937,
+          "subset": "test"
+        },
+        {
+          "support_bucket": "50-99",
+          "month_region_pairs": 6807,
+          "records": 481256,
+          "subset": "test"
+        },
+        {
+          "support_bucket": "1000+",
+          "month_region_pairs": 5768,
+          "records": 11307860,
+          "subset": "test"
+        },
+        {
+          "support_bucket": "10-49",
+          "month_region_pairs": 25257,
+          "records": 547694,
+          "subset": "test"
+        },
+        {
+          "support_bucket": "1",
+          "month_region_pairs": 58234,
+          "records": 58234,
+          "subset": "test"
+        }
+      ],
+      "coverage_unit": "MONTH_REGION_PAIR",
+      "model_coverage": "NOT_EVALUATED",
+      "minimum_lr_support": "NOT_DEFINED_IN_TASK10",
+      "near_duplicate_leakage": "NOT_EVALUATED",
+      "stage_seconds": {
+        "full_regional_aggregation": 34.08,
+        "task9_equivalence": 6.0,
+        "monthly_service_distribution": 3.83,
+        "regional_coverage": 9.31,
+        "support_distribution": 3.32
+      },
+      "minimum_sampled_free_bytes": 120775303168,
+      "disk_guard_triggered": false,
+      "new_hdfs_dataset_written": false,
+      "official_artifact_published": false,
+      "elapsed_seconds": 113.25,
+      "application": {
+        "application_id": "application_1796901099835_0006",
+        "application_name": "taxi_task10_71fc57cccbcd_regional_validation",
+        "application_type": "SPARK",
+        "yarn_state": "FINISHED",
+        "yarn_final_status": "SUCCEEDED",
+        "yarn_elapsed_ms": 75284,
+        "yarn_memory_seconds": 944283,
+        "yarn_vcore_seconds": 343,
+        "registration_404_count": 3,
+        "log_path": "/content/taxi_distributed_runtime/spark/logs/e7aebbb52ca94ff389f88553b2c33203.log"
+      },
+      "monitor": {
+        "status": "COMPLETED",
+        "sample_count": 86,
+        "sampling_errors": [],
+        "cpu_mean_percent": 57.56511627906977,
+        "cpu_peak_sampled_percent": 99.2,
+        "physical_ram_peak_sampled_bytes": 11941945344,
+        "physical_ram_min_available_bytes": 42808446976,
+        "disk_used_delta_bytes": 74637312,
+        "yarn_allocated_memory_peak_mb": 13824,
+        "yarn_allocated_vcores_peak": 5,
+        "yarn_allocated_containers_peak": 3,
+        "daemon_rss_sum_peak_sampled_bytes": 6565924864,
+        "container_rss_sum_peak_sampled_bytes": 2611138560,
+        "observed_container_ids": [
+          "container_1796901099835_0006_01_000001",
+          "container_1796901099835_0006_01_000003",
+          "container_1796901099835_0006_01_000004"
+        ],
+        "observed_executor_container_ids": [
+          "container_1796901099835_0006_01_000003",
+          "container_1796901099835_0006_01_000004"
+        ],
+        "measurement_scope": {
+          "physical_resources": "SYSTEM_WIDE",
+          "yarn_resources": "SCHEDULER_ALLOCATION",
+          "container_memory": "PROCESS_RSS_SUM",
+          "daemon_memory": "PROCESS_RSS_SUM",
+          "hard_resource_isolation": false
+        }
+      },
+      "validation_script_sha256": "2d90de85d202315610b94d9a00a5c4d86f6a47fabcdc059739b1bb653b0b6528",
+      "configuration_fingerprint": "0078aa6d656fa5382b8ae220c3e111749b571071e36343acebf9a252ecd2137d",
+      "checks_passed": 125,
+      "checks_total": 125
+    },
+    "cell4a": {
+      "status": "PASS",
+      "run_id": "task10_71fc57cccbcd",
+      "snapshot_id": "baseline_2014_v1",
+      "artifact_status": "COMMITTED",
+      "publication_action": "COMMITTED",
+      "hdfs_commit_action": "RENAMED",
+      "artifact_path": "/content/drive/MyDrive/taxi-bigdata/data/features/task10",
+      "artifact_fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+      "manifest_sha256": "aadf7ed1a2035dd9087b575f653078a607bed8f4bac3c27508603d1b66826d4f",
+      "provenance_sha256": "cdec4159093c30a77a951517d4419ec4575bbd8d81521175a26abdc31f289313",
+      "configuration_fingerprint": "0078aa6d656fa5382b8ae220c3e111749b571071e36343acebf9a252ecd2137d",
+      "verified_files": 187,
+      "parquet_files": 186,
+      "partition_count": 12,
+      "total_bytes": 13815662774,
+      "logical_size_gib": 12.8668,
+      "hdfs_path": "/taxi-bigdata/features/task10",
+      "hdfs_uri": "hdfs://127.0.0.1:21000",
+      "replication": {
+        "status": "HEALTHY",
+        "logical_blocks": 188,
+        "actual_replicas": 376
+      },
+      "recovery_request": {
+        "category": "features",
+        "artifact_id": "task10",
+        "hdfs_destination": "/taxi-bigdata/features/task10"
+      },
+      "persistent_payload_verified": true,
+      "same_runtime_hdfs_verified": true,
+      "fresh_runtime_restore_test": "NOT_EXECUTED",
+      "checks": {
+        "cell1 acceptance": true,
+        "cell1b acceptance": true,
+        "cell2a acceptance": true,
+        "cell2b acceptance": true,
+        "cell3a acceptance": true,
+        "cell3b acceptance": true,
+        "cell3c1 acceptance": true,
+        "cell3c2 acceptance": true,
+        "Full readback validated": true,
+        "Global leakage validated": true,
+        "Regional coverage validated": true,
+        "Regional statistics equivalence": true,
+        "Zero exact-duplicate leakage": true,
+        "Resource monitoring": true,
+        "Cluster health": true,
+        "YARN idle": true,
+        "Task 6 source inventory": true,
+        "Task 9 source inventory": true,
+        "Split source integrity": true,
+        "Grid source integrity": true,
+        "Protocol integrity": true,
+        "Production configuration integrity": true,
+        "Production script integrity": true,
+        "Content validation script integrity": true,
+        "Regional validation script integrity": true,
+        "Exactly one HDFS publication source": true,
+        "Validated dataset inventory unchanged": true,
+        "Artifact export capacity": true,
+        "Drive reported free capacity": true,
+        "Actual HDFS replication healthy": true,
+        "Artifact persistence": true,
+        "Persistent artifact SHA256 verification": true,
+        "Manifest committed": true,
+        "Artifact provenance preserved": true,
+        "Artifact category and ID": true,
+        "Persistent file inventory": true,
+        "Persistent file count": true,
+        "Persistent byte count": true,
+        "Staging matches committed Drive payload": true,
+        "Official HDFS destination exists": true,
+        "Staging path no longer exists": true,
+        "Official HDFS inventory": true,
+        "Official HDFS SHA256": true,
+        "Official HDFS replication healthy": true,
+        "Logical blocks preserved": true,
+        "Task 6 unchanged": true,
+        "Task 9 unchanged": true,
+        "Protocol unchanged": true,
+        "Grid module unchanged": true,
+        "Split candidate unchanged": true,
+        "Physical disk reserve": true,
+        "Final cluster health": true,
+        "YARN remains idle": true
+      },
+      "checks_passed": 53,
+      "checks_total": 53,
+      "spark_applications_launched": 0,
+      "publication_seconds": 627.7,
+      "elapsed_seconds": 812.51
+    },
+    "cell4b": {
+      "status": "PASS",
+      "checks": {
+        "cell1 acceptance": true,
+        "cell1b acceptance": true,
+        "cell2a acceptance": true,
+        "cell2b acceptance": true,
+        "cell3a acceptance": true,
+        "cell3b acceptance": true,
+        "cell3c1 acceptance": true,
+        "cell3c2 acceptance": true,
+        "cell4a acceptance": true,
+        "Artifact committed": true,
+        "Persistent payload verified": true,
+        "Official HDFS verified": true,
+        "Official HDFS available": true,
+        "Staging removed by commit": true,
+        "Artifact fingerprint unchanged": true,
+        "Manifest SHA256 unchanged": true,
+        "Official HDFS inventory unchanged": true,
+        "Split candidate SHA256": true,
+        "Grid source SHA256": true,
+        "Research protocol SHA256": true,
+        "Cluster health": true,
+        "YARN idle": true,
+        "Task 10 notebook exists": true,
+        "Artifact manifest exists": true,
+        "Persistent payload exists": true,
+        "Official module matches tested candidate": true,
+        "Official module syntax": true,
+        "Research report content preserved": true,
+        "Deliverable: notebook": true,
+        "Deliverable: split_module": true,
+        "Deliverable: split_report": true,
+        "Deliverable: artifact_manifest": true,
+        "Task 6 source preserved": true,
+        "Task 9 source preserved": true,
+        "Official HDFS dataset preserved": true,
+        "Protocol preserved": true,
+        "Grid source preserved": true,
+        "Official split source preserved": true,
+        "Physical disk reserve": true,
+        "Final cluster health": true
+      },
+      "checks_passed": 40,
+      "checks_total": 40,
+      "source_sha256": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+      "report_sha256": "effe3acecc3082c5fc1b0358efe9b3fae0053263e11306e410e999950657b803",
+      "spark_applications_launched": 0,
+      "elapsed_seconds": 22.57
+    }
+  },
+  "checkpoint_elapsed_seconds": {
+    "cell1": 28.98,
+    "cell1b": 68.2,
+    "cell2a": 1.84,
+    "cell2b": 104.29,
+    "cell3a": 19.21,
+    "cell3b": 1099.65,
+    "cell3c1": 513.67,
+    "cell3c2": 113.25,
+    "cell4a": 812.51
+  },
+  "recorded_checkpoint_elapsed_sum": 2761.6,
+  "output_sha256": {
+    "src/models/split_data.py": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+    "reports/split_check.md": "effe3acecc3082c5fc1b0358efe9b3fae0053263e11306e410e999950657b803",
+    "data/features/task10/_artifact_manifest.json": "aadf7ed1a2035dd9087b575f653078a607bed8f4bac3c27508603d1b66826d4f"
+  },
+  "notebook": {
+    "relative_path": "notebooks/train_test_split.ipynb",
+    "file_exists": true,
+    "final_save_verification": "REQUIRES_USER_SAVE_AFTER_EXECUTION",
+    "sha256": null
+  },
+  "limitations": [
+    "Near-duplicate leakage not evaluated.",
+    "No region-level stratification.",
+    "Content fingerprints are probabilistic.",
+    "Regional coverage measures data availability, not fitted model coverage.",
+    "No model eligibility threshold selected.",
+    "No model training or model evaluation.",
+    "Fresh-runtime Task 10 restoration not executed.",
+    "Final notebook save must be confirmed."
+  ],
+  "next_task_readiness": {
+    "task10_processing": "COMPLETE",
+    "fixed_split_available": true,
+    "pilot_training": "READY_AFTER_RECOVERY",
+    "test_based_tuning_allowed": false,
+    "baseline_evaluation_complete": false
+  }
+}

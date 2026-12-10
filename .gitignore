@@ -29,3 +29,24 @@ __pycache__/
 .env.*
 credentials.json
 *token.json
+
+# Python and notebooks
+# System files
+*.pem
+*.key
+# Runtime and caches
+.cache/
+spark_runtime/
+# Large datasets and artifacts
+*.parquet
+*.orc
+*.avro
+*.jar
+*.tar.gz
+*.zip
+*.pkl
+*.joblib
+
+/cache/
+
+/smoke_tests/artifacts/

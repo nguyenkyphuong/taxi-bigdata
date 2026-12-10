@@ -1,0 +1,1037 @@
+{
+  "schema_version": "1.0",
+  "status": "COMMITTED",
+  "artifact_id": "task10",
+  "category": "features",
+  "created_at": "2026-12-10T13:10:53.324158+00:00",
+  "artifact_path": "data/features/task10",
+  "provenance": {
+    "task_id": 10,
+    "source": {
+      "snapshot_id": "baseline_2014_v1",
+      "source_artifact_id": "task6",
+      "source_artifact_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+      "snapshot_artifact_fingerprint": "85789ea853ef44d40b539c08d25333d4815e8910d575befea5d338248304f904",
+      "task9_artifact_fingerprint": "c8685df4eed92b3e0b4f7611506a6a568fd15e7c318a77a778732291efe1da31",
+      "protocol_sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f",
+      "grid_source_sha256": "da9ca2741ec79530fdd86d783c2ddc33d41fd3f9f00c2948ac3395b1d1747435",
+      "split_source_sha256": "7a90504f0a7b48a9baae85ccf9263925f98b9e98832cb2c71bf463214a683d87",
+      "production_script_sha256": "51181c51ea17bc95e94ae5c9746311b0aed582a76d0e93dbfe3f85a53b125ce3",
+      "content_validation_script_sha256": "f9d0d25a407f486570cbabb946c2fd2737a8669d3774d832aab7651665fd9fec",
+      "regional_validation_script_sha256": "2d90de85d202315610b94d9a00a5c4d86f6a47fabcdc059739b1bb653b0b6528"
+    },
+    "configuration_fingerprint": "0078aa6d656fa5382b8ae220c3e111749b571071e36343acebf9a252ecd2137d",
+    "dataset_fingerprint": "abd8a29005a2fa4adf9f6a77650ec7e5bac1977a063fd5176b87359a83986b02",
+    "recovery_metadata": {
+      "bootstrap_request": {
+        "category": "features",
+        "artifact_id": "task10",
+        "hdfs_destination": "/taxi-bigdata/features/task10"
+      },
+      "run_id": "task10_71fc57cccbcd",
+      "dataset": "FIXED_MONTHLY_GROUPED_SPLIT",
+      "format": "parquet",
+      "compression": "snappy",
+      "schema": {
+        "record_id": "string",
+        "duplicate_group_id": "string",
+        "pickup_month": "string",
+        "pickup_latitude": "double",
+        "pickup_longitude": "double",
+        "label": "int",
+        "region_id": "string",
+        "split": "string",
+        "train_subset": "string"
+      },
+      "partition_columns": [
+        "pickup_month",
+        "split"
+      ],
+      "partition_count": 12,
+      "accepted_records": 92982150,
+      "counts": {
+        "records": 92982150,
+        "train": 74385047,
+        "test": 18597103,
+        "fit": 59514545,
+        "validation": 14870502
+      },
+      "months": [
+        "2014-04",
+        "2014-05",
+        "2014-06",
+        "2014-07",
+        "2014-08",
+        "2014-09"
+      ],
+      "seed": 2026,
+      "hash_algorithm": "SHA256",
+      "hash_hex_length": 15,
+      "group_key": "duplicate_group_id",
+      "train_test_ratio": "80/20",
+      "fit_validation_ratio": "80/20_WITHIN_TRAIN",
+      "baseline_feature_columns": [
+        "pickup_latitude",
+        "pickup_longitude"
+      ],
+      "label_column": "label",
+      "label_mapping": {
+        "yellow": 0,
+        "green": 1,
+        "uber": 2
+      },
+      "routing_columns": [
+        "pickup_month",
+        "region_id"
+      ],
+      "global_unique_regions": 100234,
+      "month_region_pairs": 294811,
+      "month_region_service_keys": 508403,
+      "fixed_test_set": true,
+      "resplit_allowed": false,
+      "full_spatial_dataset_persisted": true,
+      "usage": "FIXED_SPLIT_FOR_A1_A2_A3"
+    }
+  },
+  "file_count": 187,
+  "total_bytes": 13815662774,
+  "files": [
+    {
+      "relative_path": "_SUCCESS",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00001-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30122302,
+      "sha256": "00feaf289a481803e0782aad9147b302ef31513f3a5fc9ea0268cb8f62fc0bc6"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00002-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30073691,
+      "sha256": "48fa2a0c2e8642d9d75b583ed24d4420a2271d8ded450b55bf4006a6a48cef3a"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00017-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30185785,
+      "sha256": "ffc8ae35db5c275f1d55db9a4da8ccec11a4b10fe90ba519a5488fe72c18d9cd"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00027-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30124267,
+      "sha256": "730f1e496d68f00aa73164fc4734fa732c6f2f6e02b96e4205ca2f0f9c6e0eff"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30086045,
+      "sha256": "409cdd568fbade926f53e66fd6e4dee40adbf57acc0e478775d2f205ec4f7b4b"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30092792,
+      "sha256": "2856ec364d52ef074e4b42f7c0a4ea82fb8f346a5478d02b0ff6eb7042754373"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00040-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30254265,
+      "sha256": "0a98f49ee34b5e47a2f4ebf797718691506713eecd659171031337380f7f8a6d"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00054-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30088393,
+      "sha256": "53f29852413f93bb556974809d3c480fe8dcce3a775929e2a10bc4ba45fae625"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00055-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30081291,
+      "sha256": "16de992f1d1d968347a9acf127c728f4ffac42320647849236e36c5732f90a16"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30182478,
+      "sha256": "bb0bed1963496c27aac2efd5dc4e64b53a72ac2e67913b1a2decd22b466905d6"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00059-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30091673,
+      "sha256": "294a8f95ebec67290c968c3399707914d703dbf36a2e828172b8119ad61beaac"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00063-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30250869,
+      "sha256": "e28af8f9ff27399045e23c91184e2b72d3a0ae5e130c61e75a94e449f7b52a26"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30193529,
+      "sha256": "fa2fa8d376a47fe3376c53edbc3f857aab309c396e2d36f9268350128ab98f15"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00072-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30149219,
+      "sha256": "e7450e3eb3c9d0de8bee3c7988dc9739d67a3569b13dd903e99adac1ae89a387"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00075-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30156931,
+      "sha256": "898f4e869e1c47d12dde178d039b8868d6cb79e45f041d49f4ea850cc6893c91"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=test/part-00081-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30180459,
+      "sha256": "22e25fcba36d4db47965a972d65460e671b1d8c5a55ab46288d634c1021aba3f"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00023-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120758215,
+      "sha256": "200f2dbe1327557471827fb357f38a98727c000bd0c2ded3c65e120a4f62927e"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00026-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120797396,
+      "sha256": "05dba4385828a68ecfaffcb0d6fa913c3949dab5eff7fac0699685cb6a7b0ea8"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00037-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120782051,
+      "sha256": "2b28d0e17817d7d99659f58f24ae4ffc75dc4cae52520e86c6ff02f9229a355f"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120387852,
+      "sha256": "5cbee52ad94d33ad9946de7e80f1f5dd506978b6188e3caf86285228a5c0ab51"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00051-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120620717,
+      "sha256": "179a0997bbd9f76b24028fc255d90b9db18451bac7e14a58991561ec6de0442a"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00054-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120604021,
+      "sha256": "ad6581ae90ff4d325f2bcc4e0cd8c015759739e69bac3e57c754f9de1ce82b8e"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00056-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120702419,
+      "sha256": "890b7bddaf4ca3660a8d22490d98e8e7fa8c126138767972797e35943311a7ac"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120704444,
+      "sha256": "bc6c27d36de63a4e5efed998f2661935a4541b897a1dbffb93f86cf07d4f5d79"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120593110,
+      "sha256": "fb6f260c3b48c7352f2c5c66df585c72fbc82a8edf9849324145e2abf1eda570"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120773103,
+      "sha256": "5d79e95661717534a42faf6275f1d73d46087c141eefddc0815142daf68b0192"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00085-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 121066141,
+      "sha256": "1059bde06e05ad52d123d330fb699c0cf7abaa69be947cd427418509d56fc956"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00086-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120652694,
+      "sha256": "655f255a24651f26646100453b06298234ddc729f8c6c824aed6dbda894dfd8e"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00088-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120443109,
+      "sha256": "affb81053a8bc10b3c479dc83b76d6b70df28dcd32551ba5be90a272da85bcc2"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120760850,
+      "sha256": "6b58d712ac688db8981bb5d7ead40691fbdea4b75a028438d3af86ea30bee70b"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00096-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120723715,
+      "sha256": "3548914c0ed8a5e195be177373c73caade4c9466ed973be790015cd8097a81df"
+    },
+    {
+      "relative_path": "pickup_month=2014-04/split=train/part-00098-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 120601689,
+      "sha256": "d2f3a7a6221c3a28ba9ac07ae90c4f845b6a314759fa03e457c963e36c9d0b64"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00004-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30752576,
+      "sha256": "750965ec575271aa36b5a2481d6657c85150de3c535e2721e539f7b0968beabc"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30724164,
+      "sha256": "33be28c8c93642797c24965d746ce6c0f3b0ce47f9177ebafaf9c1775c6442f7"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30781541,
+      "sha256": "17b83e3dbf6a90f3b5f7d459bc7b993601c9e1f593b1f8484762423997cd9570"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00020-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30819845,
+      "sha256": "77a52bf3ed6ed62b5a8d85beb79041caa4ed6c1616a7074066b30a21f9eb2c15"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00028-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30731123,
+      "sha256": "0d3fd84cfa48f5f6654be9403d84122560af668db2346fbf97a1fe8c25d6c746"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30783828,
+      "sha256": "ff84332d95316f81e1ee747372f9a13a8c82658735e14c48e1c5678ce90a3532"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00042-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30679122,
+      "sha256": "8670e527876eb009ef7cde2224fc3d5a609fdc57106a01bf528c0661b6223f55"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00060-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30752620,
+      "sha256": "082e2842a7eeae2323e25dcb291af4405d0cd30893f74583e7568062f3796d47"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30622621,
+      "sha256": "debeac105d39f343bc897f4a782308a8dae6ab08fbcc6801ca0dab026385694c"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00065-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30805439,
+      "sha256": "588ab240b749c913467e1393e969adc6b21521675ae2fbdb09457c970388d8a1"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30666066,
+      "sha256": "2bfb3f6b4b02c85d6f2045151525353d80a173382214a900610a3dad63b2559a"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00071-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30665949,
+      "sha256": "6b1fd0f76e6cbe7d0ec09077f8797cbcb4df5a37bc6f275227e90802ec45fca8"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30594833,
+      "sha256": "4f1bbf7391ade9d5cec45479abb7f02db7f63c8f89b9e845edfb016ee8c09731"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00085-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30743197,
+      "sha256": "61fe70f3cad7ae73ea53971c49070d63bb7e222ec24e5a53d9fc01682a66e091"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30633765,
+      "sha256": "9e2732d4dfc7176b1e799ceadfac7888d7530e82f1840fb83c2e50b603f10207"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=test/part-00097-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 30703830,
+      "sha256": "0d0b9e44e9278a060f2978dbeac8683dde76f84c95577597b22602af9e0a442b"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00000-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122765570,
+      "sha256": "b313faf1d489bb2261990c8a5067daa5ff1212ea80cc2e3e7b01d7157bc4e400"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00008-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122734158,
+      "sha256": "645b4dac8f1065dcb9ce35621c5bcf41329f2f227c39b2f2b0ee36028474457e"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00021-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122819367,
+      "sha256": "56c750e629b1e15855c96cb3d7543a508b685ab1b5ece45f229d86f583c58ff0"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00022-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122646964,
+      "sha256": "0bdaa202542c3173c26d41dc5f4faf5f504c13113163eb88d8e99743c14033bb"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00024-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122761270,
+      "sha256": "5b33bdfe8aef9b9ce3ea027f86467eeda6db3686a11338134b90c52f81cffdd3"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00031-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122882047,
+      "sha256": "22768c446cf89c3aa7b8b48a1d90ee7e36c4ec035aa1459eeaec9643b5efbfd5"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00044-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122738034,
+      "sha256": "e5c952d9cd94610fcd4d45ee328b45cf14f3be653e0ca55b154bb36a0076fbe3"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00050-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122673129,
+      "sha256": "9205c1f9314b426a2ad6691debab6aa2d07461379efe65a2f24a02d11821b6b1"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00052-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122794498,
+      "sha256": "58e0bc11dc2af045889222eb4d4ff2e77a85a96762911c54b2122c4bffa49b45"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00059-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 123145483,
+      "sha256": "bba5da58a1e0a057f36642dd3c47302694de550cef88a5366a4186aa2af1f807"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00063-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 123017949,
+      "sha256": "5598fd6e4b4c737bab569008c8735b42efafec084f2cdfa5b07102893d55ed20"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00073-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122977047,
+      "sha256": "c519f9a67200602e3ed9ddf428226275bedd8718fdff38061dc73ec04b354096"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00075-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 123057547,
+      "sha256": "cc34da6f831d87e53004a05321654d627a16316d15163e37fac9a794fa1d387a"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122929661,
+      "sha256": "f80f2b10412372e74f85cf79023978b5415a4c0f788edc600ebbd3a618d6164e"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 122696659,
+      "sha256": "32819cf8dbee4f630b4f08709dd694a3cd10a09f8883e80dab71da0823284c2a"
+    },
+    {
+      "relative_path": "pickup_month=2014-05/split=train/part-00089-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 123009353,
+      "sha256": "4a1feeab0845e1ded42804ccfee27a9fcb48c24b609d9a1863d4432afff0fe2e"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00006-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28786248,
+      "sha256": "69483228016374fc3dc1f65db261e8106ebd16e73be044d931546e0dae531d61"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00007-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28757306,
+      "sha256": "927dc1ec7abf23c4087fa105799e9c99de6a832e7043209a397851a086a135f5"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00009-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28680881,
+      "sha256": "5ffd4d0aea391646a978ca623fcf1e89988205cbfbe1b57e81b2445488fccdfe"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28929162,
+      "sha256": "7b5783d6d3ab7c0dd887e7af2e9490529d0be45138272b9b985792d9f958cd6e"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00016-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28808104,
+      "sha256": "b6eb76cf3b45d701ef7ce693c49ec1898595996215537fa5ccb90b5cf75cb558"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28729065,
+      "sha256": "99e51440ea10fe13dbfa725dc1dc63050e73f4afe8e94ed7f7513a2e43fc0e28"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00031-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28853464,
+      "sha256": "792640d593ad17c3926f1cfef9ae712cd6d98ea7def9a39983977e9570acfca0"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28720278,
+      "sha256": "15d6efdfcfea368b0353d4bd3d0499881ab2b4a177a67a4755f6975afa5804ac"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28822287,
+      "sha256": "2a713d9f9c5d04410899b9eab450aeb1fa109936be9647a9eea847cbcb2fa018"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 57470373,
+      "sha256": "1114369ae8e6a1f4f84e34b64ab9ae7091aff50ed1eaf71a3494b14b40514704"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00065-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28710150,
+      "sha256": "332191585b4358f3862e6276df5ba3ceea6a63895dc2ef0c6456c261a1d327f0"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00069-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28664326,
+      "sha256": "a249623e00ce62b9b820801a6fca52c67c50c90e204a0801bc23de3650e8f2b7"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28605477,
+      "sha256": "f28d79ccef6d534c772661c6356d1f628eb1f80d1bf677411e713c92ddf7f521"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28820285,
+      "sha256": "fd8442db2ac402b536baee76c590ead95c64f19813d166b8465e0191f22d1f60"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=test/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28745646,
+      "sha256": "f91389cc4cb91c165cefcb8ba983c0637b2886f9812364400f79393b039c7c53"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00000-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 114900873,
+      "sha256": "6b2d29446d7ab2f7a36141272b50f8be9122bb9055c4b79173f13d152436dbc6"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00013-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115108903,
+      "sha256": "b093f9beada10e16f3caca18ce9802e96c4f16ff6c9cf5d4c436d2d3f542251b"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 114996995,
+      "sha256": "eafa1a53bd330e1bf7bfffb907cb4e74a2232ee55304bdb96c8dfb98d3de2c9b"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115184860,
+      "sha256": "20be66175c4632ee1c143018a11e2b0e1e68952b894b461f4cfb966b64d7c3bc"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00035-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 114909192,
+      "sha256": "7efcbc5bd5949b1aa5eda675ce7e35fb7dd18342841985bdde329b1e0da9835d"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00037-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115011708,
+      "sha256": "0dc5e00796e7979628afba6f1f5657206f474d22363cc74a2f378c2eeda4d8a8"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115029618,
+      "sha256": "6a513a5028cfdbf32d480b86637dbd71dd0942b2844d3d10df0fe0a7e14bc188"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00061-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115116772,
+      "sha256": "887a7f49b0d036a30294d8b471bbb31ed2dd43b39db4b0a5b5c751c864e01d62"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115186732,
+      "sha256": "c37932c54a0fc39fee1e154e33f1881db3bc9caffc721157614058998efbc651"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00072-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 114959125,
+      "sha256": "a1db28968a0ab35af4d4096b4821544d10a06452e246dd35cebd306c7a2176c6"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 114921165,
+      "sha256": "b3997747ebc426f96a94ef2fa64c1947a4d59389b83ac3fab55f8c90e9e1dc37"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 223263822,
+      "sha256": "085d919b536dd8be7e809c6c725113cc1ad0e7b156cdad1fe34ad7c5bb57a339"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c001.snappy.parquet",
+      "size_bytes": 121957873,
+      "sha256": "ccd1dd9f86fcbf8379ccbd9ace35ff8ae15911012a43e56ad6ae75f91fd8d2f9"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00083-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115136428,
+      "sha256": "cd8af109a47ae5dff2ca8c9dbfe6d9d736252c20882b4b6e002455d28e0aa58f"
+    },
+    {
+      "relative_path": "pickup_month=2014-06/split=train/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115085621,
+      "sha256": "2d7da9d5a107897fb9ad22ca95262d038a3c51298129f106515b35f998bb3536"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00007-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27593093,
+      "sha256": "1744cc30b3e83655ae96713f8c515107bb9747d0eb5a4dc5d8180ec5ad48f9e3"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00028-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27555064,
+      "sha256": "ecb90dece5da4d29d9640be5babbb7adba2c1c5beb4b38bf707f32976a64ce34"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27488569,
+      "sha256": "8016969bb91d58f2e385c19e8263661fb1e89246d809f57021ea6c6dd48cba82"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00039-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27581352,
+      "sha256": "8201ee15335161be364299ec295c6d3cf6948bdd0d1488a4b46e53e62f8ffcea"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00044-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27598799,
+      "sha256": "cd29d7413c436cc64fec7d830732e307c4fcce417529ec262f64f17f1743a5f2"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00048-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27474449,
+      "sha256": "bc368d22a7e1cb8937f7e655f35cbf39b369637ad4f12a8de5256ab2867e5362"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00051-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27702497,
+      "sha256": "59bb155a62c7695fcfaff0f2821bc0ad5b51aa7a7133006f4f0820d008828d46"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00053-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27582075,
+      "sha256": "78049446ada166deebf84b2cc33ba26b7523c4e612dff0f1486a50696408ff42"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27603137,
+      "sha256": "3bae78cce4089989b4a3f27258200b42e6c0419785bf867756cc4e1005b40cd6"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27567726,
+      "sha256": "6fe21a9e985c1b74c48d5c841ab52d141d33fd15f2e3ea4e8208f1a39b1162fc"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00071-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27497654,
+      "sha256": "e0b5bd98dc98d376c9f0ffc3b1fec58038e187b1613478920d4015ba74afd461"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00078-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27689644,
+      "sha256": "d0ddbc7fd84678425a8325918a022213234929fbf76283ede47427ee3dc4ae1f"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00083-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27599389,
+      "sha256": "b6a9bb3201bc3825fc210e5278aa9263f64240ad48af702c738ece62c5871484"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00085-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27549636,
+      "sha256": "a622f59f6b4246d577d2f10f3f75158a2b06821de49c7a72043dddac1735a75b"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00087-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27621061,
+      "sha256": "8f729770b14b7d97e3a3ea2368a410e452d7b1985dd83297414ffd887002bc1f"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=test/part-00090-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27412752,
+      "sha256": "b0c73d30bef59be52e4a270df72f5e9879230dabf10779bead5315dff2dd25e7"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00007-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110446905,
+      "sha256": "78120d53f046200da9cb68f0622a433e61494175e89626dcfd70ed614dc753db"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00014-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110272964,
+      "sha256": "6209796c13bdeab2572cb069d85ee565ba369a14e44f2b7e7051f14f4ccf11a7"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110557201,
+      "sha256": "dbde838a374b9a8a25b0ff9f11834fbac39b8c21930cd5df8237a457011cdbbc"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00020-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110071988,
+      "sha256": "560af3c55a605ab798a830f62ff43c7cdd0b61c73f712d4b168bd75a9b01286d"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00024-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110338197,
+      "sha256": "50201a30031e9841efcb75af845f48c9be8770a11c3f35f353962f95b9e5dd57"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00027-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110629464,
+      "sha256": "4b0d2f534bb451088e2227ef4fbd02d754ce08fa0fa9ab66a3eed95547c697fb"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00028-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110449918,
+      "sha256": "90397909502b449c853774cecd4b0362a3f774ef06d7c24f86a869ff739980ac"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110576639,
+      "sha256": "07badea7a73599fa613c9f97d904160d3ff3f59a9ed6f83e85944ef02abd5202"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00043-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110357243,
+      "sha256": "ea79abcadeee07cc80f737e4d0dc4c4bf897d13008eeefa0a8bf2884ce4914a3"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00056-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110418703,
+      "sha256": "6754997ac9862e4b6af695bb965d8bb40787a6e17d770516833d7ebadc593c00"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110345883,
+      "sha256": "a0451c1852c54f4f5eff2683678443585d02428b59923b99e82f4bd326d8f32d"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00069-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110467475,
+      "sha256": "593f010c7be8bbffe7555ec7225225fd4dfd1e40195c74cb0a6acebc6338584d"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00072-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110282807,
+      "sha256": "fdd884539bae139dcb653feb67d50c2ae8f1c40ca61332d59ed1735ca5e25e14"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00078-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110264724,
+      "sha256": "d3f650c17467a5b1bc08e5ab5b85c3993c20e06786c126c5d1d55dee0df5345e"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00079-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110529657,
+      "sha256": "fefd05d688e31fcf04541e5701f1f717f90a956a48e317a1138a2535ac1c734d"
+    },
+    {
+      "relative_path": "pickup_month=2014-07/split=train/part-00093-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 110143249,
+      "sha256": "6a6fe75e693f3aa9ed7f31477f64c7c706148c85e32d01dfe4a11adcda4a14d5"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00016-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27197152,
+      "sha256": "1b34ce38d7a1ddc7adeaa7f8ac455b95176980b8509b9e9acab1711ce5b1ab27"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00026-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 26339126,
+      "sha256": "d92d24bff02a9d402dfdd8414ab98a4147e10d4fece266ff1b81ee19f5de7b60"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00029-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 26207007,
+      "sha256": "133104b37e6c1e8531031e31e2e5a9fb18065d55e76421974924fa1830eb891b"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 26223725,
+      "sha256": "7375322ea50a950c92c77dee3c9cb8307dab6ebe530268ae890431e14c3c917c"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00038-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27109848,
+      "sha256": "2dd5c86cc54881e7f9c920fb338f1d3bf433b92c2478dd26e8badc1bdfa90944"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00042-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27157425,
+      "sha256": "11c5c4ddba72685e580825949572fa0092e84b0e40544d54c14ed379967d0c2f"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00055-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 26695652,
+      "sha256": "6b9319ca44b740d2772d0ba91ae77b8edf999db9297bc84e0f23017636402977"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00056-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27175549,
+      "sha256": "7e5aea5d193a5b1604f7caa5c9f696d6c6d1ead9c44dd5bc05c22dbccd5913fb"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00057-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 26764733,
+      "sha256": "9a6543a99262cce6669e8efc79a27556e28c4db86da605f8acdcb8f5d7a68afd"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00070-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 80682200,
+      "sha256": "1977accb6fe62a4aaf9abc0abfc6f914f1f845f81143fd2f99efdb6d5e557de8"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00074-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27054473,
+      "sha256": "27ff5e43f21915767a6afec9b89f857c89832a43181722a545a747c682696218"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27025047,
+      "sha256": "10ef9d4c69773330bc82283162a6374a078271ddbed4a61b786ffc50ff4c312c"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00088-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 27101994,
+      "sha256": "eec6bd38f3c6a2ab68298f62b5cdf1f61a7851255a1f5fe0324d0c77c066e082"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=test/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 26696823,
+      "sha256": "24dddbd92defb098fa056233572c5d9ff49373d13083256d6663bb1b9229716e"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00001-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 108180244,
+      "sha256": "336d2ff9a07fa6ba71a33c47bf141a4c4d522aded0b75dc7fb79a1afce3d444a"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00004-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 216540344,
+      "sha256": "a18f63c3f3d809ace2665d04ba49140874dfec79042441bac401703e32f05eaf"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00009-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 108311450,
+      "sha256": "bd734e3f323353a1a8f200eda140798197f1502df2e26021903a72218109ad82"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 102477292,
+      "sha256": "36b05fa44fea96de4bd05bab02476f4993e3ce955882d7d7dea18cd9e0597393"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00023-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 108174165,
+      "sha256": "d02d531470cf0137127b140a36590db945887a7074ee3338c00b2db3987ef48c"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00030-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 107916667,
+      "sha256": "644fba14b7a5bb43c47b20c469c1b318c003f2eb306e7ddf20789bc7ffc49f22"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 103729498,
+      "sha256": "a236bd00facf782b043594b45654472aa0a7f72c577857d40e304ff7f5d81363"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00035-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 108113161,
+      "sha256": "35cf7d6eac8049ad2894bf7066f9b9d7fdf9e84270814857a97f3e466857f689"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00039-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 108326642,
+      "sha256": "a60a301a4c020f13cbb20bbed9fa36641f6c6c1eca2c4b67b6fee0ef6729a31e"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00062-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 107943876,
+      "sha256": "6a4465d51034a030facbe1d6911bb72c45d870dc9e8c69e8db13a94291e1f194"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00079-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 103477543,
+      "sha256": "a0014b8bd9dab725a5f8d00446cd147bba2ea8e14350c3470d29becc79479259"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 103733863,
+      "sha256": "2021467017bfb8e8cede23e387278dfb1818cd570acb7e49a2f4868da7bc6466"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00082-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 103385789,
+      "sha256": "d40381ff13ec0c06ff8d2a211a8191a206a968bb3795cee2f6c2d771848f0459"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00083-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 103500923,
+      "sha256": "e22ad62c86751bc478fec3bd385d0615cd818e7b72d4e5e4d3c4e9c5b4ccc011"
+    },
+    {
+      "relative_path": "pickup_month=2014-08/split=train/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 108208991,
+      "sha256": "c1a9fc83effde4287c0f29e0dc0f6038683fbcccf6b529c3fb930fb58bdbe2e1"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00013-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28735989,
+      "sha256": "f89f78c744d01ebaf45b2fd20d22b332e5ea97cee01a60e41aee086df14f857f"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00015-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28796625,
+      "sha256": "6eb97fbc27163bb1e6c16997fdeb5a8d95a801256eb5bf71141dd4459eeb08b4"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00019-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28755878,
+      "sha256": "60fe549e7c2460f92c199a91763db057690b08c8c5719e127fa5e15532f50996"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00020-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28820486,
+      "sha256": "8221894daf12b3f2eaf7a84efffd8e291714b795459f6731fea6a60102556f27"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00034-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28888236,
+      "sha256": "22c1259d761cd3c5faa0b9c3d70cf8014d4e7985ee8516b46b8496a188599ef3"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00036-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28837294,
+      "sha256": "a936343e257e60177e9737e16cca40a7da4a155ec5bfaad43d3490bf4f897cdc"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28806759,
+      "sha256": "a043813ac3013b74106624f612e9e7bead0672c473ff931b85d25578274a5da8"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00063-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 57777233,
+      "sha256": "c28eb44e2fd561eed0d9dde1c3ea4436b37397eb66ff54f9c9241ac3ca590a4a"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00064-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28854010,
+      "sha256": "5f5ffca90b425a608060c05f1b4fd90565182690039a6536d64ed454c12093dc"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00076-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28938611,
+      "sha256": "0ae77b8bd4c658071a3dce15c8b15e483dd4cfdb618af02bc201a86beacb23b5"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00077-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28779408,
+      "sha256": "5509fc6339a52c9898e62b4fdde317f2bb3c1587daa5730639001dae145fe92d"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00080-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28877469,
+      "sha256": "2df9c861d808dc146100ae12c8425595f10f664bd4d8efe7b036a08f23ce463c"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00086-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28750371,
+      "sha256": "39b4761a64104c4df2f8604af120920a5b380a16713cce6a24dc3032f1b61485"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00091-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28868974,
+      "sha256": "a8d234372fabfaec3e4dad6923cda44b1b585d784c32b6682d9b931de232a94d"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=test/part-00093-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 28817379,
+      "sha256": "c82eaf06d797360735f129d704daa050709faa5c33b97a243d325aa3eac47f5a"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00010-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115044630,
+      "sha256": "6d4d95b7e8a2ea1ef6851834ee4cc459b187024cb80d148a852950a75b7a5f64"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00026-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115088480,
+      "sha256": "29ffa6f76fb28bfc2bdb0f99af20184231c912930e58686924116f7351f5bfe9"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00032-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115105745,
+      "sha256": "eaad63befec71c216dc7cfdbd526661ec081db82511495ccc233e9fc78e7084d"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00033-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115086397,
+      "sha256": "520dc93da5f7667986638353864fc5d8d1ab74e2dc5e00fb676294cf6c358caf"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00040-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115205317,
+      "sha256": "ba2cbb1dd421acff871dc6d26569230ee31edabc8e0a45268d7068dabcfd4d99"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00041-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115374126,
+      "sha256": "52d331573bd6eeeb39eeb1e97a44de69e9400ea6f56a8f1ae5f6112df6b9d9e3"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00042-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115272414,
+      "sha256": "b18e88ff1048c40e17eea1c59cd02ebc663f2acf443f661fc16a6aa284af294b"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00043-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115443411,
+      "sha256": "84a6a97fcb6b78f455d914321edcfef80303b9ac2945c821f27bf8d6fe68ebb4"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00048-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115468946,
+      "sha256": "9cbafa25c1eced43a45f1e478d7fb6e3caf651f93de18cb7f742bac8be3a38ae"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00059-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115363350,
+      "sha256": "586df965d79357a565c1773bd89d8124337fdd14c98a34b0e614c59b62f2534f"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00060-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115617228,
+      "sha256": "de72d6157fd401ae78a8b97cb02727a7fbc6e28bb175bdd7520b94e140ca36eb"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00061-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115141170,
+      "sha256": "b3fbad9060ee0c85c041563d90154c2d4f42b5e3195b554505acc9d9ca0ead1e"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00066-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115114219,
+      "sha256": "55d73a116f07e2145cc183173e0de86170bbb6f96630923c365dfc209211d329"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00068-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115274060,
+      "sha256": "a91db4da5520c2755a3c933e1098b45c65932d5e3ff09035d315677fda486f2b"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00092-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115251550,
+      "sha256": "4225a9331fbdf64a04ff8adcf60ec5ca0aa19d0227a755619d2a3c250662409a"
+    },
+    {
+      "relative_path": "pickup_month=2014-09/split=train/part-00094-4702a9a8-ce10-437f-9936-8b903e775011.c000.snappy.parquet",
+      "size_bytes": 115518384,
+      "sha256": "bc7aa5b28df5615c3706554389e7a72174d6ba08b06a641587a6203edeaca419"
+    }
+  ],
+  "artifact_fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+  "manifest_sha256": "0a48f48084fe2eb6d8a8df74be7eba3f59b13b3cdc0ee5246bfeabe071455531"
+}
