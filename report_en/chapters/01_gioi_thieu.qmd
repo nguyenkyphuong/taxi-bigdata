@@ -1,0 +1,63 @@
+# Introduction {#sec-gioi-thieu}
+
+## Background and motivation {#sec-boi-canh}
+
+In 2014 the passenger transport market in New York was changing very quickly. Alongside the yellow taxi, which held almost the entire market in Manhattan, the city had added the green taxi (also called Boro Taxi), which may only pick up passengers outside the central area, and Uber, an app-based ride-hailing service that was growing month by month. The city's taxi regulator (NYC Taxi & Limousine Commission, TLC) publishes every trip, and Uber also released its pickup data for six months of 2014. Together they form a large data source with detailed coordinates, well suited to finding out which service dominates in each area of the city.
+
+Sun et al. [@sun2018bigdata] used exactly this data source for a paper on big data analytics: they built a pipeline on Hadoop, Spark and Hive, divided the city into grid cells of about 100 m, and trained one Logistic Regression model per cell to predict the pickup service. The paper reports an average accuracy of about 85%. This project starts by rebuilding that system on the full data, checks whether the 85% figure can be reproduced, and then looks for a better approach backed by experimental evidence.
+
+## Problem {#sec-bai-toan}
+
+The problem is kept exactly as the original paper defines it, so that the results remain comparable. Pickup coordinates are rounded to three decimal places with the `HALF_UP` rule, and each rounded (latitude, longitude) pair is a *region* of about 100 m × 100 m. For a region in a given month, the model must say which service (yellow, green or Uber) is most likely to pick up passengers there. Besides the predicted label, the method proposed in this project also returns the probability distribution over the three services, because in practice the question "what share does Uber have here" is often more useful than a single label.
+
+Two views of the problem must be distinguished. Prediction *per pickup* asks "which service does this trip belong to", while the problem here asks "which service dominates in this cell". Take a cell with 10 trips: 6 yellow taxi, 3 green taxi and 1 Uber. The model gives one label for the whole cell, and the best label is "yellow". The accuracy of this cell is then 6/10 = 60%, even though the model identified the dominant service correctly. The accuracy of a cell is therefore bounded by the share of its largest class, and the more "mixed" a cell is, the harder it is to score high.
+
+The main metric is *Mean Region Accuracy* (MRA): for each region in the evaluation set, compute the share of pickups predicted correctly, take the unweighted mean over all regions, and then average over months. A test region for which the model has no prediction (`UNKNOWN`) or a tied prediction (`TIE`) counts as wrong. Under this metric, cells with little data weigh as much as cells in Midtown with tens of thousands of trips, so the way sparse cells are handled has a large effect on the result.
+
+## Objectives and research questions {#sec-muc-tieu}
+
+The overall objective of the project is to build a Big Data system on Hadoop, Spark and Hive that processes all New York taxi and Uber data from April to September 2014, to replicate the baseline of Sun et al., and then to propose and test an improvement with evidence. The testing also measures execution time, serving latency, scalability, and includes a working demo. This objective is made concrete in four research questions:
+
+| ID | Research question |
+|:--|:--|
+| RQ1 | Does the proposed method (HSB) give a higher MRA than the paper's baseline when all evaluation rules are fixed before scoring? |
+| RQ2 | If there is an improvement, where does it come from: cells without data, sparse cells or dense cells; and does adding time information or using a stronger machine learning model help further? |
+| RQ3 | Compared with the paper's method, is HSB faster or slower at training, prediction and answering queries; how does the system scale, and how do Hadoop MapReduce and Spark differ on the same job? |
+| RQ4 | Does a model learned from August data still predict well for September? |
+
+: Research questions of the project {#tbl-rq}
+
+## Scope and point of comparison {#sec-pham-vi}
+
+The data consist of 129 CSV files with 94,958,638 records (13.55 GB); after cleaning, 92,982,150 valid trips remain over the six months April–September 2014. All main results run on this full data, without sampling. The 2015 data mentioned in the paper is out of scope, because the project did not collect 2015 data and did not want to substitute 2014 data for it.
+
+The official point of comparison is the paper's method, re-implemented and tested by the project in its first phase under the name Baseline V2 (@tbl-baseline-v2). Every accuracy and performance comparison in @sec-hsb is a comparison with this method on the same data. The project does not compare against the paper's 85% figure. The reason is given in @sec-baseline: that figure could not be reproduced, and under the V2 evaluation the 90% the paper reports for April is mathematically unattainable.
+
+| Metric (official test, 6 months) | Value |
+|:-------|--------:|
+| Mean Region Accuracy | 59.6361% |
+| Pickup Accuracy | 91.4734% |
+| Macro-F1 | 62.76% |
+| Uber recall | 9.66% |
+| Test regions (region-months) | 167,532 |
+| LR models trained | 134,374 |
+
+: Baseline V2 results on the official test (source: `reports/task12/task12_v2_ca26ef0b9d0b/evaluation_result.json`) {#tbl-baseline-v2}
+
+## Contributions {#sec-dong-gop}
+
+The main contribution of the project is HSB, a prediction method that gives *every* cell on the map an answer, including cells that have no trip yet, while training reduces to a count on Spark. The original paper trains one model per cell, so it cannot answer for cells without data. The contribution has three consecutive parts: finding the weak point, proposing a fix, and turning that fix into a working system. @tbl-dong-gop puts each part next to what the paper already had.
+
+| Contribution | Original paper | What this project adds | Evidence |
+|:--|:--|:--|:--|
+| **1. Locating the bottleneck** | Reports 85% accuracy, does not say how cells without data are counted | Re-implements the method on the full data (Baseline V2), tries 77 evaluation variants, finds where points are lost | 13.35% of test cells have no training data; V2 reaches 59.64% (@sec-baseline) |
+| **2. Proposing HSB** | One model per cell, cells share no information | A cell lacking data borrows information from the larger cells around it, over 7 levels from 100 m to 6.4 km | MRA 68.41%, +8.77 points; +18.20 points on a new month (@sec-ket-qua-t1-t2) |
+| **3. The model is a count table** | 134,374 separate optimisation problems, new data requires retraining | One count shared by training, streaming updates and lookup | Training 1,718 s down to 24.6 s; new data in the model after 2.13 s (@sec-benchmark) |
+
+: The three contributions compared with the original paper. The paper's numbers in the evidence column are the project's rerun (V2) {#tbl-dong-gop tbl-colwidths="[17,25,31,27]"}
+
+It must be clear what is inherited. The problem, the 0.001° grid and the per-cell averaged metric come from the paper. Back-off, Dirichlet smoothing and the quadtree are existing techniques, cited in @sec-phan-loai-khong-gian. The project's part is to diagnose the bottleneck correctly with data, to combine those three techniques so that they fit the paper's grid, to reduce training to a distributed count, and to verify the result with a protocol locked before scoring. The cost of HSB is also measured and reported: recall of the Uber class drops by 2.83 points.
+
+## Report structure {#sec-cau-truc}
+
+@sec-co-so summarises the theoretical background. @sec-du-lieu-kien-truc describes the data and the system architecture. @sec-baseline presents Baseline V2 and the replication of the paper. @sec-hsb is the main part: the HSB method, the evaluation, the results and the benchmarks. @sec-ket-luan answers the research questions. The appendix records the protocol, the list of artifacts and the environment configuration.

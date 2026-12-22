@@ -1,0 +1,247 @@
+# The HSB method and experiments {#sec-hsb}
+
+## Motivation: a bottleneck backed by evidence {#sec-dong-co}
+
+The previous chapter showed that changing the classifier inside each cell brings almost nothing, because coordinates within 100 m carry almost no additional information about the service. The large share of error lies elsewhere: on average over six months, 13.35% of test regions have not a single pickup in train. For such cells, V2 either returns `UNKNOWN` or relies on a few very noisy data points. On the April validation set, 33.2% of regions have fewer than 5 pickups in the fit set. Meanwhile, around each sparse cell there are usually neighbouring cells with plenty of data, and the service mix changes fairly smoothly in space: if green taxis dominate a street in Brooklyn, the neighbouring streets are likely to be the same. If a sparse cell can "borrow" information from the wider area containing it, most of this error can be fixed.
+
+Before choosing this direction, the project ran a small feasibility experiment on April. The experiment used only the fit set for estimation and the validation set for scoring, never touching the test. Predicting the per-cell majority label (approximating V2) gave an MRA of 65.36%. The first HSB version reached 72.20%, an increase of 6.84 points. A breakdown by support shows that 4.63 points came from cells without fit data, 2.15 points from cells with 1–49 pickups and almost no change in dense cells. The experiment also tried adding the time of day, but MRA did not increase (71.99% versus 72.20%); only log loss and Brier improved slightly. This result matches the hypothesised mechanism and is the basis for choosing HSB as the main direction. Other directions such as switching to Random Forest/XGBoost, moving the grid to H3 or adding time features were kept as ablation experiments rather than the main direction.
+
+## The Hierarchical Spatial Back-off model {#sec-mo-hinh-hsb}
+
+HSB builds a quadtree aligned with V2's grid. For a base cell $g_0 = (g_i, g_j)$, the parent cell at level $k$ is $g_k = (\lfloor g_i / 2^k \rfloor, \lfloor g_j / 2^k \rfloor)$, which merges $2^k \times 2^k$ base cells. With $K = 6$, the levels range from about 100 m (level 0, identical to V2's regions) to about 6.4 km (level 6). In the source code this division is written as the bit shift `gi >> k`, and for integers a right shift by $k$ bits equals exactly $\lfloor g_i / 2^k \rfloor$, including for negative numbers. The point that needs care is that longitudes in New York are negative (about −74°, i.e. $g_j \approx -74000$). The SQL expression `CAST(gj / 8 AS INT)` rounds towards zero rather than down, so using it would make the parent cell computed in Spark SQL differ by one cell from the parent computed in Python. The protocol therefore states explicitly that floor must be used, and an automatic check verifies that every implementation gives the same parent cell.
+
+Let $n_c(g_k)$ be the number of pickups of service $c$ in cell $g_k$, counted on the training data. The estimate goes from coarse to fine: start from a Laplace-smoothed global prior $p_{K+1}(c) = (N_c + 1)/(N + 3)$, then at each level use the parent level's estimate as the Dirichlet prior for the child level:
+$$
+p_k(c \mid g) = \frac{n_c(g_k) + \alpha \, p_{k+1}(c \mid g)}{n(g_k) + \alpha}, \qquad k = K, K-1, \dots, 0.
+$$ {#eq-hsb}
+
+The prediction is $\hat y = \arg\max_c p_0(c \mid g)$. If two classes have exactly equal probability, the result is `TIE` and counts as wrong, as in V2. @eq-hsb can be understood simply. In a Midtown cell with tens of thousands of pickups, $n(g_0) \gg \alpha$, so $p_0$ is almost equal to the observed frequency of that cell itself. In a cell with only 2 pickups, the observed frequency gets weight $2/(2+8) = 20\%$ and 80% comes from the parent cell's estimate. In a cell that has never had a pickup, $n(g_0) = 0$, so $p_0$ equals the parent cell's estimate entirely. This repeats up to a level that has data. HSB therefore never returns `UNKNOWN`. The constant $\alpha$ can be read as the number of "pseudo-pickups" contributed by the parent cell: with $\alpha = 8$, a cell needs exactly 8 real pickups before its own frequency weighs as much as the parent (50/50).
+
+![HSB's hierarchical back-off mechanism: a quadtree aligned with the V2 grid (left) and the chain of estimates from the global prior down to the 100 m cell (right).](figures/fig_hsb_backoff.png){#fig-hsb-backoff width=100%}
+
+What makes HSB fit a Big Data platform is that training is just counting. The whole "model" is the table $n_c(g_k)$ for 7 levels, computed with one Spark job `groupBy(level, a, b, label).count()` over all the data, written to Parquet and declared as the Hive table `hsb_counts`. These counts are sufficient statistics and are additive: merging two months is just adding two tables, and updating with new data is just adding the counts of the new part. This is the precondition for updating with Structured Streaming in @sec-benchmark. Besides the label, each prediction also carries the distribution $p_0(\cdot)$, the support $n(g_0)$ and the governing back-off level (the finest level with $n(g_k) \ge \alpha$), so the user knows how much data, and at what scale, the prediction is based on.
+
+@tbl-ke-thua separates what is inherited from what the project does, with the measured contribution of each component on Dev (@sec-ablation).
+
+| HSB component | Already existing | The project's part | Measured effect (MRA, Dev) |
+|:--|:--|:--|:--|
+| Dirichlet smoothing | Hierarchical Bayesian models [@gelman2013bayesian] | Applied to grid cells instead of one LR model per cell | +5.04 points over the cell majority label |
+| Multi-level back-off | Katz [@katz1987estimation], Micci-Barreca [@micci2001preprocessing] | From 6.4 km down to 100 m, every level contributes according to its amount of data | A further +2.78 points |
+| Quadtree | Samet [@samet1984quadtree] | Aligned with the paper's 0.001° grid, correct also for negative longitudes | 1.83 points better than an unaligned H3 tree |
+| Distributed count | Spark's `groupBy` | Counts all 7 levels in one job, additive when new data arrives | No change in accuracy, training about 70 times faster |
+
+: Inherited parts and the project's parts in HSB (source: `reports/hsb/ablation_validation.md`, `d_benchmarks.json`) {#tbl-ke-thua tbl-colwidths="[18,26,32,24]"}
+
+The project has two independent implementations of the same formula: one in Spark SQL (used for the official results) and one in NumPy (used for cross-checking). On the check set, the two implementations agree exactly on 24,352 cells, with zero probability difference. The count cube was rebuilt on three different VMs and gave the same checksum `25035861589543006299337`, showing that the result does not depend on Spark's processing order.
+
+## Evaluation protocol {#sec-protocol}
+
+Because the official test was looked at many times during the replication phase, the only way for test results to remain credible is to decide everything before looking at them. The project's protocol was written down (`docs/hsb_protocol.md`, version 1.1), went through an independent review round, and was *locked* with a file recording the SHA-256 hashes of the protocol, the evaluation source code and the input data. The evaluation script rechecks all hashes before running and refuses to run if anything has changed. @fig-protocol summarises the process.
+
+![Pre-registered evaluation workflow: select the configuration on Dev, lock the protocol, then score T1 and T2 exactly once.](figures/fig_protocol.png){#fig-protocol width=100%}
+
+The data are used in three tiers. The **Dev** tier uses the fit set as the count source and the validation set for scoring. Validation is further split in half by hash into val-A (used for every configuration choice) and val-B (for reporting only). The **T1 (comparability)** tier uses the whole train set of each month as the count source, scores on that month's official test, and compares directly with the existing V2 predictions, without retraining V2. The **T2 (temporal transfer)** tier answers RQ4: HSB counts on August's train set, V2 uses exactly its August model, and both are scored on September's fit set. T2 gives both sides the same amount of history for a fair comparison. The variant pooling April–August is reported separately to see whether the benefit comes from having more data.
+
+The main hypothesis H1 is that HSB (configuration A3: $\alpha = 8$, $K = 6$) has a higher MRA than V2. H1 is accepted only when *both* T1 and T2 give a difference $\Delta > 0$ with the lower bound of the 95% confidence interval above 0. If the lower bound also exceeds +1.0 point (the smallest effect size of interest, SESOI), the improvement is considered practically meaningful. Confidence intervals are computed with a *paired spatial block bootstrap*: regions are grouped into blocks by level-4 quadtree cells (about 1.6 km), each resample draws blocks rather than single regions, synchronised across months, repeated $B = 10{,}000$ times. This preserves the spatial correlation between nearby cells. On simulated data, its confidence interval is about 2.6 times wider than a per-region bootstrap. Three secondary hypotheses were written down in advance but play only a descriptive role: H2 (the benefit comes mainly from sparse cells), H3 (adding time bands does not improve MRA but improves log loss) and H4 (LightGBM does not beat HSB). Seven secondary metrics are corrected for multiple testing with the Holm procedure: sort the p-values in increasing order, compare the smallest with 0.05/7, the next with 0.05/6, and stop at the first metric that fails. This keeps the probability of at least one false positive conclusion below 5%.
+
+| Symbol | Meaning |
+|:--|:--|
+| Dev | Fit → validation within train; val-A for configuration selection, val-B for reporting |
+| T1 | Count on train, score on the official test of the same month, 6 months; compared with existing V2 predictions |
+| T2 | Count on August train, score on September fit; compared with V2's August model |
+| A1 | Per-cell majority label (approximating V2), used on Dev |
+| A2 | Flat smoothing straight to the global prior, no hierarchy |
+| **A3** | **HSB quadtree, α = 8, K = 6: main configuration** |
+| A4 | A3 + 10 time bands (5 bands per day × weekday/weekend) |
+| A5 | Time bands but no spatial hierarchy |
+| A6 | Parent tree on the H3 hexagonal grid instead of the quadtree |
+| A7 / A7′ | Pool earlier months, without / with a weight decay of 0.5 per month |
+| A8 | LightGBM on 4-decimal coordinates, hour, weekday, plus out-of-fold HSB counts |
+| A9 | Sensitivity over the α × K grid |
+| R1 | Remove a whole 1.6 km block from the count source, score only inside that block |
+| H1 | Main hypothesis: A3 has a higher MRA than V2 on both T1 and T2 |
+| H2–H4 | Secondary hypotheses on sparse cells, time bands and LightGBM |
+
+: Configuration symbols and evaluation tiers used in this chapter {#tbl-ky-hieu tbl-colwidths="[15,85]"}
+
+Eight points had to be done differently from the plan, all recorded with their reasons in Appendix A. The most important one was found when someone else was asked to reread the protocol: on Dev, September's validation set had contributed to configuration selection, while the first protocol version planned to score T2 on September's train set itself. In addition, because val-A and val-B were split by record rather than by duplicate group, 6,636 groups (13,304 rows, 0.089% of validation) lie in both halves. This number is small and only affects Dev figures. The remedy was to reselect the configuration on April–August only (giving exactly the same configuration), to switch the main T2 scoring set to September's fit set, which had never been used for scoring, and to call T2 honestly a "locked retrospective evaluation" rather than untouched data.
+
+## Quality results: comparison with the paper's method {#sec-ket-qua-chat-luong}
+
+Throughout this chapter, the point of comparison is the original paper's method [@sun2018bigdata]: one Logistic Regression model per cell, re-implemented and run on exactly the project's data, splits and scoring. This implementation is called Baseline V2 (@sec-baseline-v2). The project does not compare directly with the 85% the paper reports, because that figure could not be reproduced and its calculation is unclear (@sec-dieu-tra). Comparing with the paper's method on the same data is the only way to know whether HSB is better or worse.
+
+### Configuration selection and ablation on Dev {#sec-ablation}
+
+On Dev, the search grid is $\alpha \in \{0.5, 2, 8, 32\}$ and $K \in \{4, 6\}$. The configuration $\alpha = 8, K = 6$ is best on val-A and also best on val-B. MRA on val-B ranges from 68.28% to 69.79% over the whole grid, and $K = 6$ is always better than $K = 4$, so the result is not very sensitive to hyperparameters. @fig-ablation compares the variants. HSB (A3) beats the per-cell majority label (A1) by 7.82 points. Flat smoothing straight to the global prior (A2) recovers only about 5 points, showing that the hierarchical structure contributes nearly 3 points. Replacing the quadtree with an H3 tree (A6) is 1.83 points worse, most likely because H3 cells are not aligned with V2's regions. Adding time bands without the hierarchy (A5) is even worse than A1, because each cell is split ten times further and becomes even sparser. Pooling data from earlier months does not help if all months are treated equally (A7), but helps slightly when old data is down-weighted (A7′, +0.38 points), consistent with Uber changing quickly from month to month.
+
+![MRA on val-B (6-month average) of the ablation configurations. Source: `reports/hsb/ablation_validation.md`.](figures/fig_ablation.png){#fig-ablation width=90%}
+
+Two additional robustness experiments complement the results above. In experiment R1, a whole 1.6 km × 1.6 km block is removed from the count source and only the cells inside that block are scored, simulating a completely new area. The per-cell majority label then scores 0% (every cell is unseen), flat smoothing 42.29%, and HSB 62.21%. The hierarchical structure therefore still gives useful predictions in areas without data. For LightGBM (A8), the project added small noise to the coordinates ($|\varepsilon| < 5\cdot 10^{-5}$ degrees) to check whether the model relies on coordinate precision. The reason is that 100% of Uber records have at most 4 decimal places, compared with only 1.5% of yellow taxi records, so a model could learn the "data source" rather than the "location". The result changed by at most 0.0005 points, so A8 does not use this shortcut.
+
+### Main results: T1 and T2 {#sec-ket-qua-t1-t2}
+
+The official evaluation was run exactly once after the protocol was locked. The script's first step is to reproduce the V2 result from the existing predictions, and it matches the published figures exactly (MRA 59.6361%, pickup accuracy 91.4734%). This confirms that HSB and V2 are scored on exactly the same population. @tbl-h1 and @fig-h1-forest present the results.
+
+| Evaluation tier | HSB (A3) | Baseline V2 | Δ (pp) | 95% CI |
+|:--|--:|--:|--:|:--:|
+| T1 — official test, 6 months | 68.41 | 59.64 | **+8.77** | [7.86; 9.90] |
+| T2 main — August → September fit | 64.60 | 46.40 | **+18.20** | [16.71; 19.85] |
+| T2 secondary — pooled April–August → September fit | 64.52 | 46.40 | +18.12 | [16.60; 19.80] |
+| T2 sensitivity — August → full September train | 64.57 | 44.60 | +19.98 | [18.45; 21.69] |
+| T2 sensitivity — pooled April–August → full September train | 64.49 | 44.60 | +19.90 | [18.34; 21.64] |
+
+: Mean Region Accuracy of HSB and V2. CI: level-4 paired spatial block bootstrap, B = 10,000 (source: `reports/hsb/c_results.json`, sha `dc87c38c…`) {#tbl-h1}
+
+![MRA difference between HSB and V2 with 95% confidence intervals. The dashed orange line is the SESOI threshold of +1 point.](figures/fig_h1_forest.png){#fig-h1-forest width=95%}
+
+Both tiers are positive with confidence interval lower bounds far above the +1 point threshold, so by the locked rule **H1 is confirmed and practically meaningful**. The conclusion does not change with another way of computing the interval: with level-5 blocks (larger), the T1 interval is [7.27; 10.87], and with the per-region bootstrap of protocol v1.0 it is [8.60; 8.96]. T1 has 3,084 spatial blocks. @fig-t1-theo-thang shows that HSB beats V2 in all six months, by between 6.73 points (April) and 9.62 points (July).
+
+![Monthly MRA on the official test (T1).](figures/fig_t1_theo_thang.png){#fig-t1-theo-thang width=85%}
+
+The gain in T2 is twice that of T1, and the reason is fairly clear. When the August model is used to predict September, many cells have pickups in September but none in August, so V2 must return `UNKNOWN` for those cells and its MRA drops to 46.40%. HSB can still predict thanks to the parent cells. The variant pooling April–August gives almost the same result as the August-only variant (+18.12 versus +18.20). This experiment shows no benefit from adding earlier months, so the gain cannot be attributed to the amount of historical data. That does not mean historical data is useless: on Dev, pooling with down-weighted old data (A7′) still added 0.38 points.
+
+### Where the benefit comes from {#sec-phan-ra}
+
+@fig-phan-ra-support breaks down the MRA difference by region support. In T1, regions without training data contribute +8.06 points, regions with 1–4 pickups +0.36 and regions with 5–49 pickups +0.52. In dense regions HSB is slightly worse than V2: −0.12 points in the 50–499 group and −0.04 in the ≥ 500 group. The total contribution of the three sparse groups (8.94 points) is more than half of the total difference, so H2 is supported in both T1 and T2. Another way to see it: 91.8% of the gain in T1 and 93.0% in T2 come from regions where V2 returns `UNKNOWN`. Even so, HSB does not merely "fill gaps". On regions where V2 does have a prediction, HSB's MRA is still 0.83 points higher in T1 (CI [0.59; 1.09]) and 1.77 points higher in T2.
+
+![Contribution to the MRA difference by region support group.](figures/fig_phan_ra_support.png){#fig-phan-ra-support width=100%}
+
+The slightly negative part in dense cells also has an explanation. V2 uses coordinates inside the cell, so it can draw a boundary between two services within a single 100 m cell. HSB treats the whole cell as homogeneous, and for cells with hundreds of pickups the prior from the parent cell still pulls the probabilities towards the area's common class. This loss is small (under 0.2 points) compared with the gain, but it shows that the two approaches complement each other and could be combined in the future.
+
+@fig-ban-do compares the predictions of the two models on a map frame of Manhattan and western Brooklyn–Queens for April. The light grey areas on the V2 map are `UNKNOWN` cells, scattered along the edges of areas with data and along the riverbanks. HSB fills those cells with the colour of the surrounding area, and the overall picture (yellow in Manhattan, green in Brooklyn and Queens) stays the same. In this frame, V2's MRA is 74.4% and HSB's is 76.8%.
+
+![Actual dominant service, V2 predictions and HSB predictions on the April 2014 official test (frame 40.70–40.82°N, 74.02–73.90°W, 8,971 regions). Results recomputed from the count cube match `c_results.json` exactly for the whole month.](figures/fig_ban_do_v2_hsb.png){#fig-ban-do width=100%}
+
+### Secondary metrics and limitations on the minority class {#sec-chi-so-phu}
+
+@fig-secondary-t1 and @tbl-holm present the secondary metrics. Pickup accuracy is almost unchanged (−0.09 points; the bootstrap confidence interval leans slightly negative but the Holm-adjusted p is 0.128), because dense cells decide this metric and there the two models are almost identical. Per-region dominant-label agreement rises by 10.97 points, consistent with HSB predicting in more cells. Conversely, **macro-F1 drops by 1.60 points and Uber recall by 2.83 points (from 9.66% to 6.83%), both significant after Holm correction**. Balanced accuracy, the mean recall of the three classes, also drops by 0.70 points (Holm-adjusted p 0.039). This is the same phenomenon seen from another angle, since Uber recall falls more than green recall rises. T2 shows a similar trend: macro-F1 −1.48 and Uber recall −2.77 points, while balanced accuracy drops by 0.52 points but is no longer significant after correction.
+
+| Metric | Δ T1 | 95% CI | p | p (Holm) | Δ T2 | p (Holm) |
+|:--|--:|:--:|--:|--:|--:|--:|
+| Pickup accuracy | −0.09 | [−0.20; −0.01] | 0.064 | 0.128 | −0.10 | 0.102 |
+| Balanced accuracy | −0.70 | [−1.29; −0.18] | 0.013 | 0.039 | −0.52 | 0.102 |
+| Macro-F1 | −1.60 | [−2.21; −1.03] | 0.0001 | 0.0007 | −1.48 | 0.0007 |
+| Recall green | +0.73 | [−0.31; 1.77] | 0.167 | 0.167 | +1.24 | 0.039 |
+| Recall Uber | −2.83 | [−4.27; −1.74] | 0.0006 | 0.0024 | −2.77 | 0.0007 |
+| Dominant agreement | +10.97 | [10.00; 12.12] | 0.0001 | 0.0007 | +20.14 | 0.0007 |
+| MRA on cells where V2 predicts | +0.83 | [0.59; 1.09] | 0.0001 | 0.0007 | +1.77 | 0.0007 |
+
+: Secondary metrics (A3 − V2, pp) with p-values before and after Holm correction. p = 0.0001 is the smallest value measurable with B = 10,000 {#tbl-holm tbl-colwidths="[29,10,19,10,11,10,11]"}
+
+![Differences in secondary metrics between HSB and V2 on T1 with 95% CI. An asterisk marks metrics significant after Holm correction.](figures/fig_secondary_t1.png){#fig-secondary-t1 width=90%}
+
+This drop is large enough to be considered a limitation of the method. Back-off pulls the probabilities of sparse cells towards the distribution of the wider area, and in most areas Uber is the smallest class, so isolated Uber cells are easily "swallowed" by the colour of the surrounding area. V2, with a separate model for each cell, sometimes keeps those cells. In short, HSB wins on coverage and on sparse cells, but V2 is still better at recognising the minority class inside the cells where it has data.
+
+On probability quality, HSB has a log loss of 0.247, a Brier score of 0.133 and an ECE of 0.0007 on T1. ECE here is computed on the probability of the predicted class, pooling all classes, so it shows that overall confidence matches the frequency of being correct, but it does not prove that the probability of the Uber class alone is well calibrated. The project did not compute per-class calibration. V2 returns labels from separate models and has no common probability distribution for `UNKNOWN` cells, so these metrics cannot be compared fairly.
+
+### Stratification by borough and back-off level {#sec-phan-tang}
+
+The protocol requires an additional description of the T1 results by borough and by governing back-off level (@fig-phan-tang-t1). The results by borough make clear something the overall figure does not show: 4.82 of the 8.77 points of gain come from cells outside the boundaries of the five boroughs. This group, about 4,065 cells per month on average, includes cells at the river edge and on bridges, cells on the New Jersey side, airports outside the city, and also coordinates far from the city due to GPS errors that cleaning did not remove (since the paper has no geographic filter). There V2 reaches only 40.1% because most cells are sparse or unseen, while HSB reaches 73.1%. Within the five boroughs, the largest gains are in Queens (+1.63), the Bronx (+1.12) and Brooklyn (+0.99). In Manhattan, where almost every cell is dense, the two models are nearly equal (81.9% versus 82.5%). Stratification by back-off level gives the same conclusion: in cells where the 100 m cell itself has enough data (level 0, about 15,900 cells per month) the two models are almost equal (71.6% versus 71.8%). When it has to back off to levels 2–6, V2 drops to 14–42% while HSB stays around 61–69%.
+
+![MRA on T1 by borough (left) and by HSB's governing back-off level (right), 6-month average. Results recomputed for each month match `c_results.json` exactly.](figures/fig_phan_tang_t1.png){#fig-phan-tang-t1 width=100%}
+
+### Trying to improve the Uber class (exploratory experiment) {#sec-uber}
+
+To see whether the weakness on the Uber class can be fixed, the project ran one more small experiment after the main results were in. This experiment is outside the protocol and uses only Dev data, never reading the test. Instead of taking the argmax of $p_0$, the Uber probability is multiplied by a weight $w$ before choosing the label: $\hat y = \arg\max_c w_c\, p_0(c)$ with $w = (1, 1, w)$. The validation data of all six months is split in half by a hash of the region. The weight is chosen on half A by a rule written in advance: take the $w$ with the highest macro-F1 among the values that reduce MRA by no more than 1 point. The results are reported on half B.
+
+![Trade-off between MRA and Uber recall as the weight of the Uber class increases (Dev, half B). Source: `reports/hsb/e_extra.json`.](figures/fig_uber_tradeoff.png){#fig-uber-tradeoff width=100%}
+
+The rule selects $w = 1.5$. On half B, Uber recall rises from 6.70% to 10.14%, macro-F1 from 61.26% to 62.80%, balanced accuracy from 62.21% to 62.88%, while MRA drops by only 0.33 points (68.82% to 68.49%). @fig-uber-tradeoff shows that this is a continuous trade-off curve: with $w = 4$, Uber recall reaches 20.50% and macro-F1 reaches its maximum of 64.91%, but MRA drops by more than 5 points. The weakness on Uber is therefore not a limit of the estimation method but of the argmax decision rule, which favours the large class. Depending on the purpose, a user can pick a suitable operating point on this curve. Because this experiment was not pre-registered and has not been scored on T1/T2, the result is used only as evidence that the weakness can be fixed and does not change the main conclusion.
+
+### Secondary hypotheses: time bands and LightGBM {#sec-h3-h4}
+
+Adding time bands (A4, 10 bands by hour and weekend, backing off from A3's spatial chain) increases MRA by a further 0.59 points in T1 (CI [0.49; 0.68]) and 0.25 points in T2, while log loss drops from 0.247 to 0.241. H3 predicted that MRA would not increase, so this part of H3 is wrong. However, the gain is much smaller than the effect of spatial back-off, consistent with the remark in @sec-taxi-nyc that time mainly changes the shares and rarely reverses the dominant service. A4 also improves Uber recall by 1.49 points over A3.
+
+LightGBM [@ke2017lightgbm] (A8, 127 leaves per tree) uses coordinates rounded to 4 decimals, hour, day of week, and HSB's counts at each level. These counts are computed out-of-fold: the fit data is split into several folds by duplicate group, and the counts used for a row come only from the other folds, so that the model does not "see" the row's own label. This model beats A3 by a further 1.77 points in T1 and 2.37 points in T2, has the best log loss (0.235), and closes part of the gap in Uber recall. H4 is therefore rejected. This result must be read correctly: A8 is not a competitor independent of HSB, since it uses HSB's own hierarchical counts as features. What the result says is that a strong learner can extract more from the HSB features and from time. The price is that A8 must train a GBDT model on a sample of 5 million rows per month, loses the additivity of the count cube (no incremental updates), and its result varies slightly with the sample (deviation D5: a difference of 0.058 points between two data extractions). For serving and near-real-time updating, A3 remains the reasonable choice. A8 is evidence that there is still headroom if a higher cost is accepted.
+
+## System performance: comparison with the paper's method {#sec-benchmark}
+
+All performance measurements run on one Colab High-RAM VM (8 vCPU, about 51 GiB RAM). Each measurement point is run 3 times after one warm-up run, and the median and interquartile range are reported. These conditions were written into the protocol before measuring. Because this is a pseudo-distributed cluster on one machine, the results are not generalised to multi-machine clusters.
+
+### Training, prediction and query time {#sec-he-thong-v2}
+
+The original paper reports no running times, so the performance comparison uses the project's measurements for the paper's method (V2) and for HSB on the same cluster (@fig-v2-hsb-he-thong). Training is the closest comparison: both run on YARN with 2 executors × 2 cores on the same 74.4 million training rows of six months. V2 has to train 134,374 LR models, taking 1,718 seconds. HSB needs only one count, taking 24.6 seconds, about 70 times faster. The reason is that V2's cost is proportional to the number of models to optimise (each model is a separate L-BFGS problem, run in a Python process), while HSB's cost is proportional to the number of rows and lies almost entirely inside Spark's engine.
+
+![Performance comparison between the paper's method (Baseline V2) and HSB. Source: V2 from `reports/research_gate_task13.json`, HSB from `reports/hsb/d_benchmarks.json`.](figures/fig_v2_hsb_he_thong.png){#fig-v2-hsb-he-thong width=100%}
+
+For prediction on all 18.6 million test pickups, V2 takes 909 seconds on Spark because it has to load and apply each per-cell model. HSB's prediction step was not measured separately on Spark. Based on the measured speed of the NumPy version (1.49 million pickups per second on the 9.92 million pickups of September), the same volume is estimated to take about 12.5 seconds. Because the two sides run on different engines, this figure only indicates the difference in order of magnitude. For single queries, the biggest difference is when the system is still "cold": V2 has to load the model of the queried cell, so p95 reaches 6,257 ms, while HSB loads the whole count cube once at start-up (1.6 seconds) and the first query takes only 2.3 ms. Once "warm", both are around one millisecond (V2 p95 1.68 ms measured in-process, HSB p95 1.16 ms measured over HTTP).
+
+| Criterion | Paper's own report | Paper's method, rerun by the project (V2) | HSB |
+|:--|:--|:--|:--|
+| Mean Region Accuracy, 6 months | 85% (calculation unclear) | 59.64% | **68.41%** (+8.77, CI [7.86; 9.90]) |
+| April MRA | 90% | 63.76% | **70.48%** |
+| MRA predicting September from the August model | Not reported | 46.40% | **64.60%** |
+| Pickup accuracy | Not reported | 91.47% | 91.39% (−0.09, not significant) |
+| Macro-F1 / Uber recall | Not reported | **62.76% / 9.66%** | 61.17% / 6.83% |
+| Share of test cells with a prediction | Not reported | 86.63% | **100%** |
+| §6.1-style queries with a recommendation | Not reported | 61.3% | **100%** |
+| Training, 6 months (same YARN cluster) | Not reported | 1,718 s | **24.6 s** |
+| Prediction on the whole test | Not reported | 909 s (Spark) | **~12.5 s** (estimate, NumPy) |
+| Cold / warm query | Not reported | 6,257 ms / 1.68 ms (p95) | **2.3 ms / 1.16 ms** |
+| Model size for one month | Not reported | ~14.7 MB | **0.54 MB** |
+| Update when new data arrives | Not described | Retrain the models | **Additive via streaming, freshness 2.13 s** |
+
+: Summary of the comparison between HSB and the paper's method. Bold marks the better side {#tbl-tong-hop tbl-colwidths="[28,18,27,27]"}
+
+@tbl-tong-hop gathers the whole comparison with the paper's method in one place. HSB is better in per-cell accuracy, in coverage and in every system criterion measured. The paper's method is still better on the Uber minority class, and the two are nearly equal on pickup accuracy.
+
+### Additional comparison: MapReduce and Spark on the same job {#sec-mr-spark}
+
+The job chosen for comparison is HSB's training step itself: counting pickups by (level, cell, label) for all 7 levels on the training set, read from CSV. The MapReduce version is written with Hadoop Streaming with a Python mapper and reducer; the Spark version uses DataFrame. Before measuring time, the project checked that the two versions give the same result: at all four data levels (25%, 50%, 75% and 100%), the number of output keys and the checksum of MapReduce match Spark, with 304,686 keys at 100%.
+
+![HSB count job time: Hadoop MapReduce versus Spark at 4 data levels. Source: `reports/hsb/d_benchmarks.json` (sha `8a2f58a0…`).](figures/fig_mr_vs_spark.png){#fig-mr-vs-spark width=85%}
+
+@fig-mr-vs-spark compares the two engines. The main comparison uses the same measurement boundary for both, namely the time from job submission to job completion: on the full 74.4 million rows, MapReduce takes 540 seconds and Spark 67.0 seconds, about 8 times faster. Counting only the processing inside the Spark job (41.2 seconds, excluding `spark-submit` start-up), the ratio rises to about 13 times. Part of the gap comes from the architecture, as discussed in @sec-he-sinh-thai: MapReduce writes intermediate results to disk between map and reduce, while Spark keeps them in memory. The rest comes from the implementation: the MapReduce version uses Hadoop Streaming with a mapper and reducer written in Python, so every record has to pass through stdin/stdout between the JVM and the Python process. In the early phase, when cross-checking outputs, the project ran a MapReduce version written in Java (with a Combiner) for the count by (month, region, service) on all 92.98 million rows. That version took 449.8 seconds, while Spark took 542.9 seconds. These two figures use different measurement boundaries and output formats so they are not used as a benchmark, but they show that an optimised Java MapReduce can be much faster than the Streaming version. The factor of 8 should therefore be read as "Spark versus MapReduce Streaming in Python", not versus MapReduce in general. One more limitation: MapReduce ran only once per data level instead of three times (5–9 minutes each), so its variability cannot be estimated.
+
+| Measurement | Run mode | Input | Rows | Spark time (median) | IQR |
+|:--|:--|:--|--:|--:|--:|
+| MR versus Spark (@fig-mr-vs-spark) | YARN, 2 executors × 2 cores | CSV on HDFS | 74.4 million | 41.2 s (job), 67.0 s (whole spark-submit) | 8.9 s / 4.4 s |
+| Scaling with data (@fig-scaling left) | YARN, 2 executors × 2 cores | Parquet on HDFS | 13.0–74.4 million | 13.2–24.6 s | 0.2–2.2 s |
+| Scaling with cores (@fig-scaling right) | `local[1..8]`, one JVM | Parquet on local disk | 74.4 million | 39.8 s (1 core) – 14.6 s (8 cores) | 0.1–1.2 s |
+| COST reference | NumPy, 1 thread | Parquet on local disk | 74.4 million | 12.7 s | 1.5 s |
+
+: Conditions of the timing measurements on the same count. Each Spark point is the median of 3 runs after one warm-up {#tbl-dieu-kien-do tbl-colwidths="[22,20,18,12,18,10]"}
+
+@tbl-dieu-kien-do explains why Spark's time differs between figures for the same 74.4 million rows. Reading CSV is much slower than Parquet because every row's text has to be parsed (41.2 versus 24.6 seconds). The `local[8]` mode uses 8 cores in one JVM and reads from local disk, while the YARN cluster has only 4 executor cores and reads through HDFS (24.6 versus 14.6 seconds).
+
+### Scalability and the COST metric {#sec-scaling}
+
+@fig-scaling (left) measures the Spark job time as data grows from 1 month (13.0 million rows) to 6 months (74.4 million rows). Data grows 5.7 times but time only grows from 13.2 to 24.6 seconds, about 1.9 times. The curve lies far below the ideal linear line because a large part of the time is fixed overhead (scheduling, task initialisation), and at this scale the actual data processing does not yet dominate. @fig-scaling (right) fixes all 74.4 million rows and varies the number of cores for Spark in local mode: 39.8 seconds with 1 core, 27.3 seconds with 2 cores, 20.3 seconds with 4 cores and 14.6 seconds with 8 cores. The speed-up is 2.7 times with 8 cores, an efficiency of about 34%.
+
+![Scaling with data (left) and with the number of cores (right), with the COST reference of a single-threaded NumPy program.](figures/fig_scaling.png){#fig-scaling width=100%}
+
+The horizontal line on the right panel is the time of a single-threaded NumPy program doing exactly the same count on the same data: 12.7 seconds, faster than Spark even with 8 cores. By the COST measure [@mcsherry2015scalability], on this machine Spark is never faster than a well-written single thread. This result correctly reflects the data scale: 74 million rows with a few integer columns fit just within the RAM of one machine, and Spark then pays coordination overhead without being compensated. Spark's advantages in this project are: reading and writing directly on HDFS, handling data that exceeds the memory of one machine (for example ETL on the raw CSV), sharing one code base for batch and streaming, and being able to run on a multi-machine cluster without rewriting.
+
+### Serving latency {#sec-latency}
+
+The HSB lookup service is an HTTP server written with the Python standard library. At start-up it loads the August count cube into seven hash tables (one per level), taking 1.6 seconds. Each query needs only 7 hash table lookups and a few multiplications, so its complexity is constant. For 10,000 sequential queries at locations taken from September data, end-to-end latency over HTTP has a median of 0.78 ms, p95 1.16 ms and p99 1.38 ms. The first (cold) query takes 2.3 ms. With 8 concurrent threads, the server reaches 1,672 queries per second with p99 5.4 ms. For batch prediction with NumPy, September's 9.92 million pickups are processed in 6.66 seconds, i.e. 1.49 million pickups per second.
+
+Compared with V2, the clearest difference is the cold query. V2 has to load the model of the queried cell, so its cold p95 is 6.3 seconds, while HSB has only one data structure loaded once and every subsequent query is "warm". The two measurements are not under exactly the same conditions (V2's measurement does not go through HTTP), so the figures are only for comparing orders of magnitude.
+
+### Incremental updates with Structured Streaming {#sec-streaming}
+
+To test the ability to update the model when new data arrives, the September fit data (9,922,015 pickups) was split into 24 files and dropped one by one into a source folder, one file every 5 seconds. A Structured Streaming query reads this folder, computes the counts for 7 levels in each micro-batch and adds them to the state. Freshness, the time from when a file appears to when its counts are in the result, has a median of 2.13 seconds and p95 of 4.54 seconds. Throughput is about 253 thousand rows per second. Most importantly, the count cube obtained after streaming all 24 files matches exactly (by checksum) the count cube computed by a batch job on the same data. In other words, incremental updating gives exactly the same result as retraining from scratch, except that the cost is proportional to the amount of new data.
+
+![Freshness of the 24 micro-batches while replaying September data, sorted in increasing order.](figures/fig_streaming.png){#fig-streaming width=85%}
+
+@fig-streaming sorts the 24 micro-batches by freshness: 20 batches under 3 seconds, and only one batch above 5 seconds (9.8 seconds). This slow batch may be due to resource contention on the VM, but the stored data are not enough to establish the cause. With the V2 model, updating means retraining tens of thousands of LR models (about 1,718 seconds for all six months), and there is no way to add results incrementally. This additive mechanism was built into the demo so it can be observed directly (@sec-demo-luong).
+
+## System demo {#sec-demo}
+
+The demo has two parts running on a personal computer, without a Hadoop cluster: the HSB lookup service measured in @sec-latency and a web map page (@fig-demo-kien-truc). The demo data is an extract from the count cube on Drive, consisting of the August cube (the T2 source, used for prediction), 24 September micro-batches (used for the streaming update) and the per-region comparison table of the April official test. When the user clicks a point on the map, the page sends the coordinates to `GET /predict`, receives the predicted service, the probabilities of the three services, the cell's support and the back-off level, and shows them in a small panel. Another map layer colours the cells by the predictions of HSB and V2 so the viewer can compare them, as in @fig-ban-do. The page also has a recommendation mode in the style of the paper's section 6.1: take 32 points within a 100 m radius around the chosen location and take a majority vote. Unlike V2, with HSB this mode always returns a recommendation.
+
+![Demo architecture: the upper branch serves lookups, the lower branch adds new data to the count cube being served.](figures/fig_demo_kien_truc.png){#fig-demo-kien-truc width=95%}
+
+@fig-demo-giao-dien shows the interface when a point in Bed-Stuy (Brooklyn) is selected. This cell has 876 pickups in August, HSB predicts green taxi with probability 88.8%, and the governing back-off level is the 100 m cell itself. When a point in Staten Island with no pickups is selected, the interface shows a support of 0 and a governing back-off level of 5 (about 3.2 km). This is exactly the case in which V2 returns `UNKNOWN`. After the first query, server-side processing time per query is usually under 0.1 ms. The source code and running instructions are in the project's `demo/` folder.
+
+![Demo interface: HSB prediction layer on the map, the streaming update card and the detail panel of the selected point.](figures/demo_giao_dien.jpg){#fig-demo-giao-dien width=100%}
+
+### Live streaming updates in the demo {#sec-demo-luong}
+
+The measurement in @sec-streaming shows that the count cube updates quickly and correctly, but not what that means for someone doing lookups. The demo therefore has an extra "Streaming update" card. While serving queries, the server scans the `deltas/` folder every 0.5 seconds and adds the counts in new files to the count cube held in RAM. These files have the same schema as the output of the Structured Streaming job (`hsb_d_stream.py`). During the demonstration, a replayer drops the 24 files one by one, one every 1.5 seconds, 12,397,980 trips in total from September's train set. This number is larger than the 9,922,015 in @sec-streaming because that measurement used only the fit set, while the demo uses the whole train set, the same kind of set as the initial August cube.
+
+@fig-demo-luong shows a cell next to the St. George ferry terminal (Staten Island). In August this cell has no pickups, so HSB has to rely on the parent cell at level 3 (about 800 m) and predicts Uber with probability 73.2%. As the September batches are added, the governing back-off level falls step by step from 3 to 0. After 24 batches the cell has 15 pickups and the prediction switches to green taxi with probability 90.2%. Throughout this process, the row for the paper's method remains `UNKNOWN`, because V2 has an answer for this cell only after being retrained with September data. No training step takes place and the server does not need to restart. The accompanying test script confirms that after 24 batches the predictions at five test points equal the results computed from the sum of the August and September cubes.
+
+![The same cell before streaming (left) and after all 24 September batches have been added (right). Source: `demo/data/stream_presets.json`.](figures/demo_luong.jpg){#fig-demo-luong width=100%}
+
+This demonstration has two limitations. First, Spark does not run in the demo: the replayer plays the role of the streaming job, and the result with real Spark on YARN is the measurement in @sec-streaming. The latency shown in the interface is therefore only the accumulation time on the demo server and does not replace the 2.13-second freshness. Second, the count cube is already aggregated by cell, so the time order of individual trips is lost. Trip counts are split randomly into 24 batches with a fixed seed, so the intermediate progression is only illustrative, while the sum of the 24 batches equals the September cube exactly at all seven levels. The cell in the figure was chosen deliberately to show the change clearly and does not represent the average improvement.

@@ -1,74 +1,78 @@
-# Phân tích dữ liệu lớn và phân loại dịch vụ đón khách Taxi/Uber tại New York trên nền tảng Hadoop–Spark
+# Big Data Analysis and Classification of Taxi/Uber Pickup Services in New York on Hadoop–Spark
 
-Đồ án môn **Công nghệ dữ liệu lớn (IE212.R12)**, Trường Đại học Công nghệ Thông tin – ĐHQG TP.HCM. Sinh viên thực hiện: **Nguyễn Kỳ Phương** (MSSV 23521243). Giảng viên hướng dẫn: **TS. Hà Minh Tân**. Tháng 12/2026.
+Course project for **Big Data Technology (IE212.R12)**, University of Information Technology – VNU-HCM. Student: **Nguyễn Kỳ Phương** (Student ID 23521243). Supervisor: **Dr. Hà Minh Tân**. December 2026.
 
-Thư mục này là bản nộp của đồ án, được tổ chức giống một repository: báo cáo và slide nằm ở thư mục gốc, mã nguồn, cấu hình, demo và kết quả gốc nằm trong các thư mục con.
+*Tiếng Việt: xem [README.vi.md](README.vi.md).*
 
-## Đọc gì trước
+This folder is the project submission, organised like a repository: the report and slides are at the root, and the source code, configuration, demo and original results are in subfolders.
 
-| File | Nội dung |
+## What to read first
+
+| File | Content |
 | :---- | :---- |
-| `Bao_cao_IE212.R12_NguyenKyPhuong.pdf` | Báo cáo đồ án (bản nộp chính) |
-| `Slide_IE212.R12_NguyenKyPhuong.pptx` | Slide bảo vệ, có ghi chú người nói |
-| `Video_demo.mp4` | Video demo, nằm ngay ở thư mục gốc này: tra cứu trên bản đồ và cập nhật luồng dữ liệu tháng 9 |
+| `Bao_cao_IE212.R12_NguyenKyPhuong.pdf` | Project report in Vietnamese (the official submission) |
+| `Report_IE212.R12_NguyenKyPhuong_EN.pdf` | English translation of the report (sources in `report_en/`) |
+| `Slide_IE212.R12_NguyenKyPhuong.pptx` | Defence slides (Vietnamese), with speaker notes |
+| `Video_demo.mp4` | Demo video: map lookup and streaming update with September data |
 
-## Tóm tắt
+## Summary
 
-Đồ án xây dựng một hệ thống Hadoop/Spark/Hive xử lý toàn bộ 92,982,150 chuyến taxi vàng, taxi xanh và Uber tại New York từ tháng 4 đến tháng 9 năm 2014, với bài toán xác định dịch vụ chiếm ưu thế tại mỗi ô lưới khoảng 100 m. Phương pháp của bài báo gốc (Sun và cộng sự, Journal of Internet Technology, 2018\) được tái lập thành Baseline V2 với Mean Region Accuracy 59.64%; con số 85% của bài báo không tái lập được và lý do được trình bày trong báo cáo. Phương pháp đề xuất là Hierarchical Spatial Back-off (HSB), ước lượng phân phối dịch vụ trên một quadtree từ 100 m đến 6.4 km bằng làm mượt Dirichlet, với bước huấn luyện chỉ là một job đếm trên Spark.
+The project builds a Hadoop/Spark/Hive system that processes all 92,982,150 yellow taxi, green taxi and Uber trips in New York from April to September 2014, with the task of identifying the dominant service in each grid cell of about 100 m. The method of the original paper (Sun et al., Journal of Internet Technology, 2018) is replicated as Baseline V2 with a Mean Region Accuracy of 59.64%; the paper's figure of 85% could not be reproduced, and the reasons are given in the report. The proposed method is Hierarchical Spatial Back-off (HSB), which estimates the service distribution on a quadtree from 100 m to 6.4 km with Dirichlet smoothing, and whose training step is just a count job on Spark.
 
-|  | Phương pháp của bài báo (Baseline V2) | HSB |
+|  | Paper's method (Baseline V2) | HSB |
 | :---- | ----: | ----: |
-| Mean Region Accuracy, official test 6 tháng | 59.64% | **68.41%** (+8.77, CI 95% \[7.86; 9.90\]) |
-| Học tháng 8 → dự đoán tháng 9 | 46.40% | **64.60%** (+18.20) |
-| Recall Uber | **9.66%** | 6.83% |
-| Huấn luyện 6 tháng (cùng cụm YARN) | 1,718 s | **24.6 s** |
-| Truy vấn lạnh | 6,257 ms | **2.3 ms** |
+| Mean Region Accuracy, official test, 6 months | 59.64% | **68.41%** (+8.77, 95% CI [7.86; 9.90]) |
+| Learn on August → predict September | 46.40% | **64.60%** (+18.20) |
+| Uber recall | **9.66%** | 6.83% |
+| Training, 6 months (same YARN cluster) | 1,718 s | **24.6 s** |
+| Cold query | 6,257 ms | **2.3 ms** |
 
-## Đóng góp chính
+## Main contributions
 
-1. **Chỉ ra điểm nghẽn của bài báo:** 13.35% số ô trong tập test chưa có dữ liệu để học, nên cách làm "mỗi ô một mô hình" không trả lời được.
-2. **Đề xuất HSB:** ô thiếu dữ liệu mượn thông tin từ ô lớn hơn bao quanh, nên ô nào cũng có câu trả lời. Độ chính xác trung bình theo ô tăng 8.77 điểm.
-3. **Biến mô hình thành một bảng đếm trên Spark:** huấn luyện, cập nhật luồng và tra cứu dùng chung một bảng. Huấn luyện giảm từ 1,718 s xuống 24.6 s.
+1. **Locating the paper's bottleneck:** 13.35% of the test cells have no data to learn from, so the "one model per cell" approach cannot answer for them.
+2. **Proposing HSB:** a cell lacking data borrows information from the larger cells around it, so every cell gets an answer. Mean per-cell accuracy rises by 8.77 points.
+3. **Turning the model into a count table on Spark:** training, streaming updates and lookup share one table. Training time drops from 1,718 s to 24.6 s.
 
-Chi tiết ở Mục 1.5 của báo cáo. Lý do chọn kiến trúc ở Mục 3.4.
+Details are in Section 1.5 of the report. The reasons for the architecture are in Section 3.4.
 
-## Cấu trúc thư mục
+## Folder structure
 
-| Thư mục / file | Nội dung |
+| Folder / file | Content |
 | :---- | :---- |
-| `src/` | Mã nguồn. Hạ tầng dựng cụm (`bootstrap.py`, `_bootstrap_*.py`, adapter HDFS/Hive); xử lý dữ liệu (`data/`, `features/`); Baseline (`models/`, `models/baseline_v2/`, `evaluation/`); phương pháp HSB (`hsb/`) |
-| `notebooks/` | Notebook dựng cụm Hadoop/Spark/Hive trên Colab (`00_bootstrap_environment.ipynb`) và các bước tiền xử lý, chia tập, huấn luyện baseline |
-| `configs/` | Cấu hình Baseline V2, file khóa protocol `hsb_protocol_lock.json`, cấu hình Spark |
-| `demo/` | Demo bản đồ, API tra cứu và cập nhật luồng trực tiếp (`python demo/server.py`, xem `demo/README.md`) |
-| `docs/` | Protocol đánh giá HSB đã khóa trước lần chấm, protocol tái lập baseline |
-| `reports/` | Kết quả gốc: `reports/hsb/` (kết quả HSB, benchmark, manifest `SHA256SUMS.txt`), `reports/task12/task12_v2_ca26ef0b9d0b/` (Baseline V2), kết luận tái lập và nghiên cứu cải tiến |
-| `báo cáo/` | Mã nguồn báo cáo (Quarto) và các script sinh hình, slide; `báo cáo/render.sh` xuất lại báo cáo |
-| `REPRODUCE.md` | Hướng dẫn tái lập kết quả |
-| `data_manifest.csv` | Danh mục các file dữ liệu thô đã dùng kèm mã băm |
-| `Ke_hoach_Taxi_BigData_revised_V2.0.1.xlsm` | Kế hoạch và trạng thái từng task |
-| `requirements.txt` | Các thư viện Python cần thiết |
+| `src/` | Source code. Cluster setup (`bootstrap.py`, `_bootstrap_*.py`, HDFS/Hive adapters); data processing (`data/`, `features/`); Baseline (`models/`, `models/baseline_v2/`, `evaluation/`); the HSB method (`hsb/`) |
+| `notebooks/` | Notebook that sets up the Hadoop/Spark/Hive cluster on Colab (`00_bootstrap_environment.ipynb`) and the preprocessing, splitting and baseline training steps |
+| `configs/` | Baseline V2 configuration, the protocol lock file `hsb_protocol_lock.json`, Spark configuration |
+| `demo/` | Map demo, lookup API and live streaming update (`python demo/server.py`, see `demo/README.md`) |
+| `docs/` | The HSB evaluation protocol locked before scoring, the baseline replication protocol |
+| `reports/` | Original results: `reports/hsb/` (HSB results, benchmarks, manifest `SHA256SUMS.txt`), `reports/task12/task12_v2_ca26ef0b9d0b/` (Baseline V2), the replication verdict and the improvement research |
+| `báo cáo/` | Report sources (Quarto, Vietnamese) and the scripts that generate figures and slides; `báo cáo/render.sh` re-renders the report |
+| `report_en/` | English report sources (Quarto); figures are shared with `báo cáo/figures` |
+| `REPRODUCE.md` | Instructions for reproducing the results |
+| `data_manifest.csv` | List of the raw data files used, with hashes |
+| `Ke_hoach_Taxi_BigData_revised_V2.0.1.xlsm` | Project plan and status of each task |
+| `requirements.txt` | Required Python libraries |
 
-## Chạy thử
+## Try it
 
-Demo không cần Hadoop, chỉ cần Python có `pandas` và `pyarrow`:
+The demo needs no Hadoop, only Python with `pandas` and `pyarrow`:
 
 ```sh
 pip install pandas pyarrow
-python demo/server.py        # mở http://127.0.0.1:8765
+python demo/server.py        # open http://127.0.0.1:8765
 ```
 
-Để xem phần cập nhật luồng, bấm điểm mẫu "Ô mới phát sinh tháng 9" rồi bấm "Chạy luồng". Trong khoảng 35 giây, 24 micro-batch của tháng 9 được cộng dần vào count cube và dự đoán của ô thay đổi trực tiếp trên giao diện mà không phải huấn luyện lại. Demo phát lại các batch đã chuẩn bị sẵn, còn phép đo với Spark Structured Streaming thật nằm trong `reports/hsb/d_benchmarks.json`.
+To see the streaming update, click the sample point "Ô mới phát sinh tháng 9" (new cell appearing in September), then click "Chạy luồng" (run stream). Over about 35 seconds, 24 September micro-batches are added to the count cube and the cell's prediction changes live in the interface without retraining. The demo replays prepared batches; the measurement with real Spark Structured Streaming is in `reports/hsb/d_benchmarks.json`.
 
-Hệ thống đầy đủ chạy trên một máy ảo Google Colab High-RAM: notebook `notebooks/00_bootstrap_environment.ipynb` dựng cụm Hadoop 3.4.1 giả lập phân tán (1 NameNode, 3 DataNode, 1 ResourceManager, 3 NodeManager), Spark 4.0.4 trên YARN và Hive metastore, sau đó các script trong `src/hsb/` được gửi lên cụm theo thứ tự trong `REPRODUCE.md`.
+The full system runs on one Google Colab High-RAM VM: the notebook `notebooks/00_bootstrap_environment.ipynb` sets up a pseudo-distributed Hadoop 3.4.1 cluster (1 NameNode, 3 DataNodes, 1 ResourceManager, 3 NodeManagers), Spark 4.0.4 on YARN and a Hive metastore; the scripts in `src/hsb/` are then submitted to the cluster in the order given in `REPRODUCE.md`.
 
-Dữ liệu thô (khoảng 13.55 GB CSV) và các mô hình, dự đoán trung gian (khoảng 45 GB) không nằm trong thư mục này vì dung lượng lớn. Dữ liệu gốc lấy từ NYC Taxi & Limousine Commission (taxi vàng, taxi xanh) và bộ dữ liệu Uber tháng 4–9/2014 do FiveThirtyEight công bố; danh sách file và mã băm nằm trong `data_manifest.csv`.
+The raw data (about 13.55 GB of CSV) and the intermediate models and predictions (about 45 GB) are not in this folder because of their size. The original data come from the NYC Taxi & Limousine Commission (yellow and green taxis) and the April–September 2014 Uber data set published by FiveThirtyEight; the list of files and their hashes is in `data_manifest.csv`.
 
-## Kiểm tra tính toàn vẹn của kết quả
+## Checking the integrity of the results
 
-Mọi con số trong báo cáo lấy từ các file kết quả có mã băm SHA-256. Có thể kiểm tra các file trong thư mục này khớp với manifest bằng lệnh:
+Every number in the report comes from result files with SHA-256 hashes. You can check that the files in this folder match the manifest with:
 
 ```sh
 sha256sum -c reports/hsb/SHA256SUMS.txt
 ```
 
-Kiểm tra đầy đủ (tính lại Mean Region Accuracy từ count cube và dự đoán đã lưu) cần thêm thư mục `models/` và `data/` của dự án, cách chạy được mô tả trong `REPRODUCE.md`.
+A full check (recomputing Mean Region Accuracy from the count cube and the stored predictions) also needs the project's `models/` and `data/` folders; how to run it is described in `REPRODUCE.md`.

@@ -1,0 +1,124 @@
+# Data and Big Data system architecture {#sec-du-lieu-kien-truc}
+
+## Data sources {#sec-nguon-du-lieu}
+
+The data come from three public sources for April to September 2014. Yellow and green taxi data are taken from the NYC TLC trip record page. In 2014 these files still contained pickup coordinate columns, before TLC switched to publishing only taxi zone codes. Uber data come from the pickup data set that Uber provided to FiveThirtyEight; each record has a timestamp, latitude, longitude and base code. The project uses only the fields needed for the problem, namely pickup time and pickup coordinates, plus the service label derived from the source file.
+
+| Source | CSV files | Raw records | Accepted | Rejected |
+|:--|--:|--:|--:|--:|
+| Yellow taxi | 97 | 82,375,087 | 80,413,107 | 1,961,980 |
+| Green taxi | 26 | 8,049,224 | 8,034,716 | 14,508 |
+| Uber | 6 | 4,534,327 | 4,534,327 | 0 |
+| **Total** | **129** | **94,958,638** | **92,982,150** | **1,976,488** |
+
+: Data volume by source (source: `reports/data_quality.md`, `reports/etl_counts.csv`) {#tbl-nguon-du-lieu}
+
+The raw data total 13.55 GB. This is small compared with industrial systems, and as @sec-scaling will show, once converted to a compact columnar form the main count still fits in the memory of one machine. The distributed platform is most useful in the steps that work directly with the raw data: reading and cleaning 129 CSV files, writing them back as partitioned Parquet, and storing several versions of intermediate data with replication factor 2. The raw data are kept immutable on Google Drive. Every processing step only reads from there and writes to a new folder, with a SHA-256 manifest.
+
+## Preprocessing and data quality {#sec-tien-xu-ly}
+
+Preprocessing is written in Spark and runs on YARN. Each CSV file is read with a predeclared schema, column names are normalised across sources, and two identifiers are attached. `record_id` identifies each record. `duplicate_group_id` groups records that are fully identical in time, coordinates and service. A record is rejected when its coordinates are zero or unreadable. @tbl-nguon-du-lieu shows that almost all rejected records are yellow taxi: 1,961,938 records with coordinates (0, 0) and 42 records with invalid coordinates. Green taxi has 14,508 records with zero coordinates, and Uber has no rejected records. The overall acceptance rate is 97.92%.
+
+Beyond this rule the project deliberately applies no further filtering. There is no clipping to the city boundary, no removal of duplicates and no class balancing. The reason is that the original paper describes no filtering step other than coordinate rounding, so adding filters would bias the comparison. Duplicate records are kept but always placed on the same side of the train/test split. A reconciliation check shows that, for each of the 129 files, the number of raw records equals the number accepted plus the number rejected, and 132/132 payload files on HDFS match their hashes.
+
+A small detail that caused a significant error in a preliminary experiment is the time zone. After ETL the `pickup_datetime` column is an absolute instant (stored in UTC). The hour of day must therefore be computed in the America/New_York time zone. Computed in UTC, every time band would be shifted by 4 hours (April–September is daylight saving time, EDT). This error was found in the exploration phase and is checked automatically when the HSB data set is built: the computed hour must match the hour in the original string for 100% of records, and the quietest hour of the day must fall between 3 and 5 a.m.
+
+## Spatial representation and data splits {#sec-luoi-split}
+
+Each coordinate is rounded to three decimal places with the `HALF_UP` rule on the absolute value, keeping the sign. The integer pair $(g_i, g_j) = (\text{round}(1000\cdot\text{lat}), \text{round}(1000\cdot\text{lon}))$ defines the `region_id`. At New York's latitude such a cell measures about 111 m × 84 m. Rounding is implemented with `BigDecimal` in both Spark and MapReduce to avoid floating-point errors for values lying exactly between two cells. An automatic check on all 92,982,150 rows confirms that the mapping between $(g_i, g_j)$ and `region_id` is a bijection.
+
+@fig-chia-tap summarises the split tiers used in the project. Each month's data is split 80/20 into train and test. The split does not use random numbers in row order but a hash function: with the key `2026|split|yyyy-MM|duplicate_group_id`, the first 15 hex digits of SHA-256 are taken as an integer $h$, and the record goes to train if $5h < 4\cdot 16^{15}$. This gives the same result regardless of the order in which Spark reads the data, and guarantees that duplicate records are always on the same side, preventing leakage from train to test. Within train, a second hash key splits a further 80/20 into `fit` and `validation`. The final result has 74,385,047 train records and 18,597,103 test records.
+
+![Data split tiers and the role of each part in the evaluation.](figures/fig_chia_tap.png){#fig-chia-tap width=100%}
+
+The sparsity of the data is clear when looking by region. Over the six months there are 272,414 region-months with training data and 167,532 region-months appearing in test. Of the test regions, 22,397 have no pickup at all in the training data of the same month. @fig-support-region shows the distribution of support (number of training pickups) of test regions, averaged per month. Regions with 5 to 49 pickups are the most numerous, while cells with more than 500 pickups make up only about 12%. Because MRA averages uniformly over regions, it is these sparse cells that decide most of the score.
+
+![Support distribution of regions in the official test (average per month). Source: `reports/hsb/t1_support_bins.csv`.](figures/fig_support_region.png){#fig-support-region width=80%}
+
+## System architecture {#sec-kien-truc}
+
+@fig-kien-truc shows the system architecture. Because of resource constraints, the whole Hadoop cluster runs on one Colab High-RAM virtual machine (8 vCPU, about 51 GiB RAM). Even so, the cluster is configured in multi-process mode: one NameNode, three DataNodes, one ResourceManager, three NodeManagers, a Secondary NameNode and a Job History Server, 10 daemons in total. HDFS uses replication factor 2 and 128 MB blocks. YARN manages 24 GB of memory and 6 vcores. Spark runs in client mode on YARN with 2 executors, each with 2 cores and 5 GB of memory. This configuration cannot replace a real multi-machine cluster. It still forces every job through the actual distributed components (reading blocks through DataNodes, requesting containers from YARN, shuffling over the loopback network), so configuration errors or wrong assumptions about local data show up as they would on a real cluster. The fault tolerance of the cluster is tested with two experiments, presented in @sec-chiu-loi.
+
+![Big Data system architecture of the project.](figures/hinh_kien_truc.png){#fig-kien-truc width=72%}
+
+| Component | Version | Role in the project |
+|:--|:--|:--|
+| HDFS | Hadoop 3.4.1 (Java 11) | Stores raw, processed, features and the count cube for Spark/MR jobs |
+| YARN | Hadoop 3.4.1 | Allocates containers for Spark executors and MapReduce tasks |
+| Spark / PySpark | 4.0.4 (Scala 2.13, Java 17) | ETL, grid assignment, splitting, HSB training (counting), inference, evaluation, bootstrap |
+| Hadoop MapReduce | 3.4.1 | Reference implementation of the count job, used for output comparison and benchmarks |
+| Hive metastore | 2.3.10, Derby 10.16 | Catalog for the external tables `baseline_2014_v1`, `hsb_v1`, `hsb_counts` |
+| Structured Streaming | Spark 4.0.4 | Incrementally updates the count cube while replaying September data |
+| Google Drive | — | Durable storage: immutable raw data, artifacts, SHA-256 manifests |
+
+: Software components (source: `reports/environment_release.json`) {#tbl-thanh-phan}
+
+One point that needs explaining is why Drive and HDFS coexist. The Colab VM is reclaimed after each session, so HDFS is only a temporary place for computation. In each new session, a bootstrap notebook reinstalls Hadoop and Spark, starts the daemons, reloads the data from Drive into HDFS and checks the hash of every file before any job may run. As a result every result in this report has been rerun on several different VMs. For example, the HSB count cube was built three times on three VMs and gave the same checksum.
+
+@fig-quy-trinh summarises the whole processing workflow. The top part is the shared data preparation step. From there the workflow splits into two branches: Baseline V2 trains per-cell logistic regression models, while HSB selects its configuration on Dev, locks the protocol and then builds the count cube. The bottom part is the protocol-based evaluation, performance measurement and the demo. Each step has an acceptance file recording the automatic checks, and is considered done only when all checks pass.
+
+![Processing workflow from raw data to results.](figures/hinh_quy_trinh.png){#fig-quy-trinh width=100%}
+
+### Why this architecture {#sec-ly-do-kien-truc}
+
+@fig-kien-truc should be read from top to bottom in four layers: durable storage (Google Drive), Hadoop infrastructure (HDFS and YARN), processing engines (Spark, MapReduce, Hive) and the project's jobs. Each layer was chosen for a specific requirement. @tbl-ly-do-kien-truc records that requirement, why the alternative was not used, and the price paid.
+
+| Component | Requirement | Why not another way | Cost |
+|:--|:--|:--|:--|
+| Google Drive and Bootstrap | The Colab VM is reclaimed after each session | With HDFS alone, all data is lost when the VM is reclaimed | Each session must reload the data and check hashes |
+| HDFS: 3 DataNodes, 2 replicas | Parallel block reads and the ability to test losing a node | With one DataNode this cannot be tested. Three replicas on the same disk only waste space. With three nodes, losing one still leaves two to re-replicate onto | Doubles the storage used |
+| YARN | Spark and MapReduce share one resource allocator so they can be compared | Spark Standalone cannot run MapReduce | Extra time to request containers |
+| Spark: 2 executors, 2 cores and 5 GB each | One engine for ETL, training, evaluation and streaming | With one executor there is no shuffle between processes and losing an executor cannot be tested. The rest is left for the driver and the 10 daemons | The configuration has not been tuned |
+| MapReduce | An independent implementation to check Spark's results, and the engine the paper used | With Spark alone there is nothing to cross-check against | The same count has to be written twice |
+| Hive metastore (Derby) | Jobs refer to data by table name and share one schema | Embedded Derby is enough because only one session runs at a time | Concurrent users would need MySQL or PostgreSQL |
+
+: Reasons for choosing each component of the architecture {#tbl-ly-do-kien-truc tbl-colwidths="[19,26,35,20]"}
+
+The most important reason lies in the bottom layer of the diagram. Because the HSB model is just a count table, batch training, updates via Structured Streaming and lookup all share this table, so the architecture needs no model store and no separate training step for the stream. The paper's method is different: the system has to store 134,374 models, load the model of the queried cell (cold p95 is 6.3 seconds), and retrain when new data arrives. The cluster was built during the paper replication phase, before HSB existed. When moving to HSB, the project reused the cluster as it was and could drop the model store; that is the benefit of the third contribution in @sec-dong-gop.
+
+This architecture also has limits. The whole cluster sits on one VM, so a machine failure brings down the whole cluster, and the processes share the same CPU and disk. On the reduced data, running Spark in one process with 8 cores is faster than running through YARN with 4 cores (14.6 versus 24.6 seconds, @tbl-dieu-kien-do). The project still uses YARN and HDFS for the main results because the goal is a pipeline that can move to a multi-machine cluster without rewriting, not the shortest time on one machine.
+
+### Cross-checking results between Spark and MapReduce {#sec-doi-chieu-engine}
+
+To check that the two engines give the same result, the project implements the same aggregation, counting pickups by (month, region, service), both in Spark DataFrame and as a Java MapReduce program with Mapper, Combiner and Reducer. Both programs read the same Parquet snapshot on HDFS. A full outer join between the two outputs gives 508,403 keys that match exactly, with no missing key and no count mismatch. This check also confirms that grid assignment in Java and in Spark is identical.
+
+## Operating Spark: partitioning, shuffle and data skew {#sec-van-hanh-spark}
+
+The most important job of the project is the count `groupBy(level, a, b, label).count()` used to train HSB. Spark compiles this statement into two stages. The first stage reads the input block by block (each 128 MB HDFS block is one task) and performs *local aggregation*: each task counts by key on its own share of the data, like a Combiner in MapReduce. The local counts are shuffled by key to the second stage, where counts with the same key are added up. The project sets the number of post-shuffle partitions to 101 for every research job. The reason is that the cluster has only 4 executor cores, so a few dozen to a little over a hundred partitions are enough to spread the work evenly without creating too many small tasks. This number is kept fixed so that timing measurements are comparable.
+
+Taxi data are very strongly skewed in space. Measured on the April count cube: at level 0 there are 41,359 cells, the busiest cell has 52,853 pickups while the median is only 4, and 1% of cells hold 36.4% of pickups. At level 6 (about 6.4 km), a single cell covering Midtown contains 4,948,378 of the 12,956,743 pickups, or 38%. If Spark shuffled the raw records, the partition holding this key would be hundreds of times heavier than the others. Thanks to local aggregation, each first-stage task sends only one row per key it encounters, so the shuffle volume is proportional to the number of keys (76,548 keys across all 7 levels for April), not to the number of records. The count job therefore needs no skew-handling techniques such as salting. This analysis is based on Spark's standard execution plan for aggregation, combined with the measured key distribution. The project did not record the shuffle bytes of each stage, so it gives no directly measured figure.
+
+| Data | Format | Size |
+|:--|:--|--:|
+| Raw data, 129 files | CSV | 13.55 GB |
+| Cleaned data (snapshot) | Parquet | 16.65 GB |
+| Split data with cell features | Parquet | 13.82 GB |
+| V2 predictions on the full test | Parquet | 1.23 GB |
+| V2 models for 6 months (134,374 LR + 138,040 single-class cells) | — | 88.3 MB |
+| HSB count cube (14 sources × 3 time partitions × 7 levels) | Parquet | 137.8 MB |
+| HSB count cube for the demo only (August, no time partition) | Parquet | 0.6 MB |
+| 24 September micro-batches for the demo's streaming update | Parquet | 3.1 MB |
+
+: Storage size of the main artifacts (measured on Drive on 14/12/2026) {#tbl-dung-luong}
+
+@tbl-dung-luong compares storage sizes. The cleaned snapshot is larger than the raw data because it keeps extra data quality columns, record identifiers and the original timestamp strings for reconciliation. The model side is the opposite: the count cube for every variant is about the size of the V2 models, and the part actually needed to serve one month is only 0.6 MB.
+
+## Fault tolerance of the cluster {#sec-chiu-loi}
+
+Two fault tolerance experiments were run during infrastructure acceptance. In the first, the DataNode process of worker 3 was stopped while HDFS held all 129 raw data files (163 blocks, 2 replicas each). This worker held 112 blocks of 97 files. The NameNode detected the lost DataNode after 40.6 seconds (with the heartbeat recheck interval lowered to 5 seconds for the experiment). While worker 3 was down, three test files from the three services were still read normally in about 2 seconds each with correct hashes, thanks to the replicas on the two remaining workers. HDFS automatically re-replicated the missing blocks in 399 seconds, bringing the number of live replicas back to the full 326. After the DataNode was restarted (3 seconds), all 129 files were rechecked with SHA-256 and matched.
+
+The second experiment killed the JVM process of a Spark executor on YARN while it was running tasks. YARN reported the container exiting with code 137, Spark marked the task as failed due to the lost executor and reran it on another executor. The job still completed all 24 partitions, and the output checksum (240,000 records, total 28,799,880,000) exactly equalled the expected value. Both experiments ran on one physical machine, so they demonstrate recovery at the process level, not the ability to survive losing an entire machine.
+
+## Descriptive analysis {#sec-phan-tich-mo-ta}
+
+@fig-chuyen-theo-thang shows that the total number of trips per month varies around 15–16.5 million, with yellow taxis dominating at 84.6–88.4%. Uber is the only service growing steadily: from 3.49% of trips in April to 6.63% in September, nearly doubling in half a year. Green taxis hold about 8–9%. The monthly average on the cleaned data is 13.40 million yellow taxi trips, 1.34 million green taxi trips and 0.76 million Uber trips, the same order of magnitude as the 14, 1.2 and 0.7 million stated in the original paper.
+
+![Accepted trips by month and service, with Uber's share. Source: `reports/task9a_data/monthly_pickups.csv`.](figures/fig_chuyen_theo_thang.png){#fig-chuyen-theo-thang width=85%}
+
+Class imbalance at the trip level does not reflect the picture at the spatial level. Yellow taxis account for 92.65% of trips in Manhattan but only 7.61% in the Bronx, where green taxis account for 88.10%. In Brooklyn, green taxis lead with 51.36%, and Uber has 11.37%. @fig-dich-vu-chiem-uu-the counts regions by dominant service: the number of regions dominated by green taxis is close to that of yellow taxis, and thousands of regions are dominated by Uber. Hence a model that always predicts "yellow" can reach a pickup accuracy above 86% but an MRA of only about 40%. That is why the problem uses MRA as the main metric.
+
+![Number of regions by dominant service in each month. Source: `reports/task9a_data/regional_dominance.csv`.](figures/fig_dich_vu_chiem_uu_the.png){#fig-dich-vu-chiem-uu-the width=85%}
+
+@fig-heatmap recreates the Manhattan pickup density heatmaps of figures 5–6 of the paper, on a log scale so that Uber is visible, for yellow taxis and Uber on two Tuesdays (15/4 and 16/9/2014). The paper does not state the exact dates, so the project chose two working days on the same weekday for a fair comparison. The four panels share the same coordinate frame and colour scale. On a linear scale (the original version of this task), Uber is almost invisible. Yellow taxis are densely concentrated in Midtown, with 439,441 pickups in Manhattan on 15/4 and 409,846 on 16/9. Uber has only 17,334 pickups on 15/4. Even so, this number rises to 28,853 on 16/9, about 66% more after five months, while yellow taxis fall by about 7%. The figure clearly illustrates two features the model has to face: the Uber class is very small compared with yellow taxis in the centre, and the service mix changes over time.
+
+![Pickup density heatmaps in Manhattan, yellow taxi and Uber, on 15/04 and 16/09/2014, with one shared log colour scale for all four panels (recreating figures 5–6 of the original paper).](figures/t9a_08_manhattan_heatmaps_log.png){#fig-heatmap width=70%}

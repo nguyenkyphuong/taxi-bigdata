@@ -1,0 +1,65 @@
+---
+title: "Big Data Analysis and Classification of Taxi/Uber Pickup Services in New York on Hadoop–Spark"
+subtitle: "Course project report, Big Data Technology (IE212.R12)"
+author: "Nguyễn Kỳ Phương — Student ID 23521243 · Supervisor: Dr. Hà Minh Tân"
+date: last-modified
+date-format: "DD/MM/YYYY"
+abstract: |
+  Trip records of taxis and ride-hailing cars in large cities are a typical example of big data: tens of millions of
+  records per year, each with coordinates and a timestamp, carrying information that is useful for dispatching vehicles.
+  Starting from the paper by Sun et al. on classifying pickup services in New York, I chose this topic both to build a
+  complete Big Data system on Hadoop, Spark and Hive and to try to verify and improve a published result.
+
+  The project processes all 92,982,150 yellow taxi, green taxi and Uber trips in New York from April to September 2014,
+  with the task of identifying the dominant service in each grid cell of roughly 100 m. The original paper trains one
+  model per cell, so a cell without data cannot be answered. The contribution has three parts. First, I re-implemented
+  the paper's method (Baseline V2, Mean Region Accuracy 59.64%) and located its bottleneck: 13.35% of the cells in the
+  test set have no data to learn from. The paper's figure of 85% could not be reproduced after the 77 evaluation
+  variants that were tried. Second, I propose Hierarchical Spatial Back-off (HSB): a cell that lacks data borrows
+  information from the larger cells around it, over seven levels from 100 m to 6.4 km, so every cell gets an answer.
+  Third, HSB turns the model into a count table on Spark, shared by training, streaming updates and lookup.
+
+  Under a protocol locked before the single scoring run (a retrospective evaluation, because the official test set had
+  already been used during the replication phase), HSB raises Mean Region Accuracy by 8.77 percentage points on the
+  official test (95% CI [7.86; 9.90]) and by 18.20 points when moving from August to September, but it lowers Uber
+  recall by 2.83 points. On the same cluster, training takes 24.6 seconds against 1,718 seconds for the paper's method,
+  and new data reaches the model after 2.13 seconds (median) thanks to Structured Streaming. The web demo shows this
+  directly: when the September data is replayed, the predictions on the map change immediately without retraining.
+  The project also records that at this scale a single-threaded program is still faster than Spark on one machine.
+
+  The report has six chapters. Chapter 1 introduces the problem and the objectives, Chapter 2 presents the theoretical
+  background and related work, Chapter 3 describes the data and the system architecture, Chapter 4 presents the
+  replication of the paper, Chapter 5 presents the HSB method with its experiments and benchmarks, and Chapter 6
+  summarises the results, limitations and future work. The appendix records the locked evaluation protocol, the list of
+  artifacts with reproduction instructions, and the environment configuration.
+
+  I sincerely thank Dr. Hà Minh Tân for his guidance throughout this project. Because of limited time and knowledge,
+  the report surely has shortcomings, and I would be grateful for his comments.
+
+  *This English version is a translation of the official Vietnamese report. Figures keep their original Vietnamese
+  labels; their captions are translated.*
+---
+
+<!--
+MAIN FILE (English translation of report/bao_cao.qmd). Each chapter lives in chapters/.
+Render: ~/Applications/quarto/bin/quarto render --to typst
+-->
+
+{{< include chapters/01_gioi_thieu.qmd >}}
+
+{{< include chapters/02_co_so_ly_thuyet.qmd >}}
+
+{{< include chapters/03_du_lieu_kien_truc.qmd >}}
+
+{{< include chapters/04_baseline_tai_lap.qmd >}}
+
+{{< include chapters/05_hsb_thuc_nghiem.qmd >}}
+
+{{< include chapters/06_ket_luan.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include chapters/99_phu_luc.qmd >}}

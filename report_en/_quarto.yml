@@ -1,0 +1,45 @@
+project:
+  type: default
+  output-dir: _output
+  render:
+    - bao_cao.qmd
+
+lang: en
+bibliography: references.bib
+csl: csl/ieee.csl
+link-citations: true
+
+number-sections: true
+number-depth: 3
+toc: true
+toc-depth: 3
+lof: true
+lot: true
+
+crossref:
+  chapters: true        # number Figure 3.1, Table 4.2 by chapter
+
+
+fig-dpi: 200
+fig-align: center
+execute:
+  echo: false           # do not print code
+  warning: false
+
+format:
+  docx:
+    reference-doc: templates/reference.docx
+    toc-title: "Contents"
+    fig-width: 6
+  typst:
+    template-partials: [templates/typst-show.typ]   # UIT cover + preface before the contents
+    papersize: a4
+    margin: {left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm}
+    citeproc: true            # use the IEEE CSL
+    mainfont: "Times New Roman"
+    fontsize: 13pt
+    toc-title: "Contents"
+  html:
+    embed-resources: true
+    toc-location: left
+    theme: cosmo

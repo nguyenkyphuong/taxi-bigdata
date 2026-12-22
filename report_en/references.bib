@@ -1,0 +1,276 @@
+% Tài liệu tham khảo dùng chung cho báo cáo (trích dẫn trong .qmd bằng [@key]).
+% Trạng thái kiểm tra (2026-12-13):
+%   [đã kiểm metadata qua tra cứu web] sun2018bigdata, poulsen2016green, toman2020spatiotemporal,
+%     correa2023analysis, micci2001preprocessing, brodsky2018h3, zhang2017deep, armbrust2018structured,
+%     roberts2017cross, recht2019imagenet, roelofs2019measuring, dwork2015reusable, guo2017calibration
+%   [ghi theo hiểu biết, CẦN KIỂM trước khi nộp — nhất là DOI/trang] zaharia2016spark, mcsherry2015scalability,
+%     gneiting2007strictly, li2018diffusion, và các DOI của dwork2015reusable, roberts2017cross,
+%     micci2001preprocessing, zhang2017deep
+% Không thêm nguồn nào chưa kiểm được. Không bịa DOI.
+
+@article{sun2018bigdata,
+  author  = {Sun, Huiyu and Hu, Siyuan and McIntosh, Suzanne and Cao, Yi},
+  title   = {Big Data Trip Classification on the New York City Taxi and Uber Sensor Network},
+  journal = {Journal of Internet Technology},
+  year    = {2018},
+  volume  = {19},
+  number  = {2},
+  pages   = {591--598},
+  doi     = {10.3966/160792642018031902027}
+}
+
+@inproceedings{poulsen2016green,
+  author    = {Poulsen, Lasse Korsholm and Dekkers, Daan and Wagenaar, Nicolaas and Snijders, Wesley and Lewinsky, Ben and Mukkamala, Raghava Rao and Vatrapu, Ravi},
+  title     = {Green Cabs vs. Uber in New York City},
+  booktitle = {2016 IEEE International Congress on Big Data (BigData Congress)},
+  year      = {2016},
+  doi       = {10.1109/BigDataCongress.2016.35}
+}
+
+@misc{toman2020spatiotemporal,
+  author        = {Toman, Patrick and Zhang, Jingyue and Ravishanker, Nalini and Konduri, Karthik C.},
+  title         = {Spatiotemporal Analysis of Ridesourcing and Taxi Demand by Taxi Zones in New York City},
+  year          = {2020},
+  eprint        = {2008.00568},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2008.00568}
+}
+
+@article{correa2023analysis,
+  author  = {Correa, Diego and Moyano, Cristian},
+  title   = {Analysis \& Prediction of New York City Taxi and Uber Demands},
+  journal = {Journal of Applied Research and Technology},
+  year    = {2023},
+  volume  = {21},
+  number  = {5},
+  pages   = {886--898},
+  doi     = {10.22201/icat.24486736e.2023.21.5.2074}
+}
+
+@article{micci2001preprocessing,
+  author  = {Micci-Barreca, Daniele},
+  title   = {A Preprocessing Scheme for High-Cardinality Categorical Attributes in Classification and Prediction Problems},
+  journal = {ACM SIGKDD Explorations Newsletter},
+  year    = {2001},
+  volume  = {3},
+  number  = {1},
+  pages   = {27--32},
+  doi     = {10.1145/507533.507538}
+}
+
+@misc{brodsky2018h3,
+  author       = {Brodsky, Isaac},
+  title        = {{H3}: Uber's Hexagonal Hierarchical Spatial Index},
+  year         = {2018},
+  howpublished = {Uber Engineering Blog},
+  url          = {https://www.uber.com/blog/h3/}
+}
+
+@inproceedings{zhang2017deep,
+  author    = {Zhang, Junbo and Zheng, Yu and Qi, Dekang},
+  title     = {Deep Spatio-Temporal Residual Networks for Citywide Crowd Flows Prediction},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2017},
+  volume    = {31},
+  number    = {1},
+  doi       = {10.1609/aaai.v31i1.10735}
+}
+
+@inproceedings{li2018diffusion,
+  author    = {Li, Yaguang and Yu, Rose and Shahabi, Cyrus and Liu, Yan},
+  title     = {Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018}
+}
+
+@inproceedings{armbrust2018structured,
+  author    = {Armbrust, Michael and Das, Tathagata and Torres, Joseph and Yavuz, Burak and Zhu, Shixiong and Xin, Reynold and Ghodsi, Ali and Stoica, Ion and Zaharia, Matei},
+  title     = {Structured Streaming: A Declarative {API} for Real-Time Applications in Apache Spark},
+  booktitle = {Proceedings of the 2018 International Conference on Management of Data (SIGMOD)},
+  year      = {2018},
+  pages     = {601--613},
+  doi       = {10.1145/3183713.3190664}
+}
+
+@article{zaharia2016spark,
+  author  = {Zaharia, Matei and Xin, Reynold S. and Wendell, Patrick and Das, Tathagata and Armbrust, Michael and Dave, Ankur and Meng, Xiangrui and Rosen, Josh and Venkataraman, Shivaram and Franklin, Michael J. and Ghodsi, Ali and Gonzalez, Joseph and Shenker, Scott and Stoica, Ion},
+  title   = {Apache Spark: A Unified Engine for Big Data Processing},
+  journal = {Communications of the ACM},
+  year    = {2016},
+  volume  = {59},
+  number  = {11},
+  pages   = {56--65},
+  doi     = {10.1145/2934664}
+}
+
+@inproceedings{mcsherry2015scalability,
+  author    = {McSherry, Frank and Isard, Michael and Murray, Derek G.},
+  title     = {Scalability! But at what {COST}?},
+  booktitle = {15th Workshop on Hot Topics in Operating Systems (HotOS XV)},
+  year      = {2015}
+}
+
+@article{roberts2017cross,
+  author  = {Roberts, David R. and Bahn, Volker and Ciuti, Simone and Boyce, Mark S. and Elith, Jane and Guillera-Arroita, Gurutzeta and Hauenstein, Severin and Lahoz-Monfort, José J. and Schröder, Boris and Thuiller, Wilfried and Warton, David I. and Wintle, Brendan A. and Hartig, Florian and Dormann, Carsten F.},
+  title   = {Cross-Validation Strategies for Data with Temporal, Spatial, Hierarchical, or Phylogenetic Structure},
+  journal = {Ecography},
+  year    = {2017},
+  volume  = {40},
+  number  = {8},
+  pages   = {913--929},
+  doi     = {10.1111/ecog.02881}
+}
+
+@inproceedings{recht2019imagenet,
+  author    = {Recht, Benjamin and Roelofs, Rebecca and Schmidt, Ludwig and Shankar, Vaishaal},
+  title     = {Do {ImageNet} Classifiers Generalize to {ImageNet}?},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {97},
+  pages     = {5389--5400},
+  year      = {2019}
+}
+
+@phdthesis{roelofs2019measuring,
+  author = {Roelofs, Rebecca},
+  title  = {Measuring Generalization and Overfitting in Machine Learning},
+  school = {University of California, Berkeley},
+  year   = {2019},
+  number = {UCB/EECS-2019-102},
+  url    = {https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/EECS-2019-102.pdf}
+}
+
+@article{dwork2015reusable,
+  author  = {Dwork, Cynthia and Feldman, Vitaly and Hardt, Moritz and Pitassi, Toniann and Reingold, Omer and Roth, Aaron},
+  title   = {The Reusable Holdout: Preserving Validity in Adaptive Data Analysis},
+  journal = {Science},
+  year    = {2015},
+  volume  = {349},
+  number  = {6248},
+  pages   = {636--638},
+  doi     = {10.1126/science.aaa9375}
+}
+
+@article{gneiting2007strictly,
+  author  = {Gneiting, Tilmann and Raftery, Adrian E.},
+  title   = {Strictly Proper Scoring Rules, Prediction, and Estimation},
+  journal = {Journal of the American Statistical Association},
+  year    = {2007},
+  volume  = {102},
+  number  = {477},
+  pages   = {359--378},
+  doi     = {10.1198/016214506000001437}
+}
+
+@inproceedings{guo2017calibration,
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title     = {On Calibration of Modern Neural Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {70},
+  year      = {2017}
+}
+
+@article{dean2008mapreduce,
+  author  = {Dean, Jeffrey and Ghemawat, Sanjay},
+  title   = {{MapReduce}: Simplified Data Processing on Large Clusters},
+  journal = {Communications of the ACM},
+  volume  = {51},
+  number  = {1},
+  pages   = {107--113},
+  year    = {2008}
+}
+
+@inproceedings{shvachko2010hdfs,
+  author    = {Shvachko, Konstantin and Kuang, Hairong and Radia, Sanjay and Chansler, Robert},
+  title     = {The {Hadoop} Distributed File System},
+  booktitle = {2010 IEEE 26th Symposium on Mass Storage Systems and Technologies (MSST)},
+  year      = {2010}
+}
+
+@inproceedings{vavilapalli2013yarn,
+  author    = {Vavilapalli, Vinod Kumar and others},
+  title     = {Apache {Hadoop} {YARN}: Yet Another Resource Negotiator},
+  booktitle = {Proceedings of the 4th Annual Symposium on Cloud Computing (SoCC)},
+  year      = {2013}
+}
+
+@article{thusoo2009hive,
+  author  = {Thusoo, Ashish and Sarma, Joydeep Sen and Jain, Namit and Shao, Zheng and Chakka, Prasad and Anthony, Suresh and Liu, Hao and Wyckoff, Pete and Murthy, Raghotham},
+  title   = {{Hive}: A Warehousing Solution over a Map-Reduce Framework},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {2},
+  number  = {2},
+  year    = {2009}
+}
+
+@article{katz1987estimation,
+  author  = {Katz, Slava M.},
+  title   = {Estimation of Probabilities from Sparse Data for the Language Model Component of a Speech Recognizer},
+  journal = {IEEE Transactions on Acoustics, Speech, and Signal Processing},
+  volume  = {35},
+  number  = {3},
+  pages   = {400--401},
+  year    = {1987}
+}
+
+@article{samet1984quadtree,
+  author  = {Samet, Hanan},
+  title   = {The Quadtree and Related Hierarchical Data Structures},
+  journal = {ACM Computing Surveys},
+  volume  = {16},
+  number  = {2},
+  pages   = {187--260},
+  year    = {1984}
+}
+
+@book{gelman2013bayesian,
+  author    = {Gelman, Andrew and Carlin, John B. and Stern, Hal S. and Dunson, David B. and Vehtari, Aki and Rubin, Donald B.},
+  title     = {Bayesian Data Analysis},
+  edition   = {3},
+  publisher = {CRC Press},
+  year      = {2013}
+}
+
+@article{kunsch1989jackknife,
+  author  = {K{\"u}nsch, Hans R.},
+  title   = {The Jackknife and the Bootstrap for General Stationary Observations},
+  journal = {The Annals of Statistics},
+  volume  = {17},
+  number  = {3},
+  pages   = {1217--1241},
+  year    = {1989}
+}
+
+@book{efron1993bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall},
+  year      = {1993}
+}
+
+@article{holm1979simple,
+  author  = {Holm, Sture},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+@inproceedings{ke2017lightgbm,
+  author    = {Ke, Guolin and Meng, Qi and Finley, Thomas and Wang, Taifeng and Chen, Wei and Ma, Weidong and Ye, Qiwei and Liu, Tie-Yan},
+  title     = {{LightGBM}: A Highly Efficient Gradient Boosting Decision Tree},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
+  year      = {2017}
+}
+
+@article{liu1989limited,
+  author  = {Liu, Dong C. and Nocedal, Jorge},
+  title   = {On the Limited Memory {BFGS} Method for Large Scale Optimization},
+  journal = {Mathematical Programming},
+  volume  = {45},
+  pages   = {503--528},
+  year    = {1989}
+}
