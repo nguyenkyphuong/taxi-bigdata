@@ -1,0 +1,46 @@
+{
+  "application": {
+    "application_id": "application_1796976675964_0018",
+    "application_name": "Taxi_Baseline_V2_Evaluation",
+    "application_type": "SPARK",
+    "yarn_state": "FINISHED",
+    "yarn_final_status": "SUCCEEDED",
+    "yarn_elapsed_ms": 109809,
+    "yarn_memory_seconds": 1447601,
+    "yarn_vcore_seconds": 525,
+    "registration_404_count": 4,
+    "log_path": "/content/taxi_distributed_runtime/spark/logs/7de56cea100d426991cad34d2b20238a.log"
+  },
+  "resource_monitor": {
+    "status": "COMPLETED",
+    "sample_count": 119,
+    "sampling_errors": [],
+    "cpu_mean_percent": 60.563025210084035,
+    "cpu_peak_sampled_percent": 99.4,
+    "physical_ram_peak_sampled_bytes": 13535313920,
+    "physical_ram_min_available_bytes": 41215078400,
+    "disk_used_delta_bytes": 23031808,
+    "yarn_allocated_memory_peak_mb": 13824,
+    "yarn_allocated_vcores_peak": 5,
+    "yarn_allocated_containers_peak": 3,
+    "daemon_rss_sum_peak_sampled_bytes": 7127441408,
+    "container_rss_sum_peak_sampled_bytes": 3560452096,
+    "observed_container_ids": [
+      "container_1796976675964_0018_01_000001",
+      "container_1796976675964_0018_01_000003",
+      "container_1796976675964_0018_01_000004"
+    ],
+    "observed_executor_container_ids": [
+      "container_1796976675964_0018_01_000003",
+      "container_1796976675964_0018_01_000004"
+    ],
+    "measurement_scope": {
+      "physical_resources": "SYSTEM_WIDE",
+      "yarn_resources": "SCHEDULER_ALLOCATION",
+      "container_memory": "PROCESS_RSS_SUM",
+      "daemon_memory": "PROCESS_RSS_SUM",
+      "hard_resource_isolation": false
+    }
+  },
+  "wall_seconds": 120.49732484800006
+}

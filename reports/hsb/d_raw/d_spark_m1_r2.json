@@ -1,0 +1,1 @@
+{"input": "/taxi-bigdata/bench/pq_m1", "fmt": "parquet", "job_seconds": 13.353, "out_lines": 131625, "checksum": "-1980319236208046997279", "master": "yarn", "default_parallelism": 4}

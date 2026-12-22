@@ -1,0 +1,79 @@
+{
+ "task": "B6 pre-lock dgid val-A/val-B",
+ "per_month": [
+  {
+   "pickup_month": "2014-04",
+   "groups": 2590284,
+   "groups_in_both": 628,
+   "rows_in_shared_groups": 1257,
+   "rows": 2591501
+  },
+  {
+   "pickup_month": "2014-05",
+   "groups": 2636363,
+   "groups_in_both": 801,
+   "rows_in_shared_groups": 1603,
+   "rows": 2637959
+  },
+  {
+   "pickup_month": "2014-06",
+   "groups": 2470093,
+   "groups_in_both": 849,
+   "rows_in_shared_groups": 1698,
+   "rows": 2471783
+  },
+  {
+   "pickup_month": "2014-07",
+   "groups": 2370617,
+   "groups_in_both": 1105,
+   "rows_in_shared_groups": 2210,
+   "rows": 2372855
+  },
+  {
+   "pickup_month": "2014-08",
+   "groups": 2317912,
+   "groups_in_both": 1276,
+   "rows_in_shared_groups": 2556,
+   "rows": 2320439
+  },
+  {
+   "pickup_month": "2014-09",
+   "groups": 2472022,
+   "groups_in_both": 1977,
+   "rows_in_shared_groups": 3980,
+   "rows": 2475965
+  }
+ ],
+ "total": {
+  "groups": 14857291,
+  "groups_in_both": 6636,
+  "rows_in_shared_groups": 13304,
+  "rows": 14870502,
+  "share_rows_pct": 0.08946570868959232
+ },
+ "hsb_v1_fingerprint": {
+  "path": "/taxi-bigdata/features/hsb_v1",
+  "rows": 92982150,
+  "xxhash64_sum": "-72156959701139352623354",
+  "columns": [
+   "dow",
+   "duplicate_group_id",
+   "gi",
+   "gj",
+   "hour",
+   "hour_weekend",
+   "label",
+   "pickup_datetime",
+   "pickup_latitude",
+   "pickup_longitude",
+   "pickup_month",
+   "record_id",
+   "region_id",
+   "split",
+   "timeband",
+   "train_subset",
+   "val_half"
+  ]
+ },
+ "elapsed_s": 120.4
+}

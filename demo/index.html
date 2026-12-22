@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo HSB — dịch vụ đón khách NYC 2014</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root { --ink:#191919; --ink2:#666; --line:#e6e6e6; --yellow:#f2a600; --green:#008a17; --uber:#257de0; --v2:#f47230; --hsb:#257de0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); display:flex; height:100vh; }
+  #map { flex:1; }
+  aside { width:360px; padding:16px 18px; overflow-y:auto; border-left:1px solid var(--line); background:#fafafa; }
+  h1 { font-size:17px; margin:0 0 4px; }
+  .sub { color:var(--ink2); font-size:12.5px; margin-bottom:12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
+  .card h2 { font-size:13px; margin:0 0 8px; color:var(--ink2); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+  .stat { display:flex; justify-content:space-between; margin:3px 0; }
+  .stat b { font-variant-numeric: tabular-nums; }
+  button { font:inherit; font-size:12.5px; padding:4px 9px; border:1px solid #ccc; border-radius:6px; background:#fff; cursor:pointer; }
+  button:hover { border-color:#257de0; }
+  select { width:100%; padding:6px; font:inherit; border:1px solid #ccc; border-radius:6px; }
+  .bar { display:flex; align-items:center; gap:8px; margin:5px 0; }
+  .bar .lab { width:54px; }
+  .bar .track { flex:1; height:12px; background:#f0f0f0; border-radius:3px; overflow:hidden; }
+  .bar .fill { height:100%; border-radius:3px; }
+  .bar .val { width:52px; text-align:right; font-variant-numeric: tabular-nums; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; margin-right:10px; font-size:12.5px; }
+  .sw { width:11px; height:11px; border-radius:2px; display:inline-block; }
+  .muted { color:var(--ink2); font-size:12.5px; }
+  .leaflet-tile-pane { filter: grayscale(1) opacity(.55); }
+  .fill { transition: width .6s ease; }
+  .progress { height:6px; background:#f0f0f0; border-radius:3px; overflow:hidden; margin:6px 0 8px; }
+  .progress i { display:block; height:100%; width:0; background:#257de0; transition: width .4s ease; }
+  button.primary { background:#257de0; border-color:#257de0; color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  @keyframes flash { from { background:#fff0c2; } to { background:transparent; } }
+  @keyframes flashCard { from { border-color:#f2a600; box-shadow:0 0 0 2px #ffe3a0; } to { border-color:var(--line); box-shadow:none; } }
+  .flash { animation: flash .9s ease-out; border-radius:4px; }
+  .card.flash { animation-name: flashCard; border-radius:8px; }
+  .pill { display:inline-block; white-space:nowrap; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<aside>
+  <h1>Dịch vụ đón khách tại NYC — HSB vs Baseline V2</h1>
+  <div class="sub">Bấm một điểm bất kỳ trên bản đồ để xem dự đoán của HSB (count tháng 8/2014, α = 8, K = 6).</div>
+
+  <div class="card">
+    <h2>Lớp bản đồ (official test tháng 4/2014)</h2>
+    <select id="layer">
+      <option value="dom">Dịch vụ chiếm ưu thế thực tế</option>
+      <option value="v2">Dự đoán Baseline V2</option>
+      <option value="hsb" selected>Dự đoán HSB</option>
+      <option value="diff">So sánh: ô HSB đúng hơn / V2 đúng hơn</option>
+    </select>
+    <div class="legend" id="legend" style="margin-top:8px"></div>
+    <div class="stat" style="margin-top:8px"><span>MRA tháng 4 — V2</span><b id="mraV2">…</b></div>
+    <div class="stat"><span>MRA tháng 4 — HSB</span><b id="mraHSB">…</b></div>
+    <div class="muted">Ô không tô màu: không có pickup nào trong test tháng 4. MRA tính trên toàn bộ region test tháng 4, khớp <code>c_results.json</code>.</div>
+  </div>
+
+  <div class="card">
+    <h2>Điểm mẫu</h2>
+    <div id="presets" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+
+  <div class="card" id="stream">
+    <h2>Cập nhật luồng (Structured Streaming)</h2>
+    <div class="stat"><span>Tiến độ</span><b id="stBatch">Batch 0/24</b></div>
+    <div class="progress"><i id="stBar"></i></div>
+    <div class="stat"><span>Chuyến mới đã cộng dồn</span><b id="stTrips">0</b></div>
+    <div class="stat"><span>Độ trễ cập nhật batch gần nhất</span><b id="stMs">–</b></div>
+    <div style="display:flex;gap:6px;margin:8px 0 6px">
+      <button id="stToggle" class="primary">Chạy luồng</button>
+      <button id="stReset">Reset</button>
+    </div>
+    <div class="muted" id="stNote"></div>
+  </div>
+
+  <div class="card" id="pred">
+    <h2>Điểm đã chọn</h2>
+    <div class="muted">Chưa chọn điểm nào.</div>
+  </div>
+
+  <div class="card" id="sugg">
+    <h2>Gợi ý kiểu bài báo §6.1</h2>
+    <div class="muted">32 điểm ngẫu nhiên trong bán kính 100 m quanh điểm chọn, bỏ phiếu đa số.</div>
+  </div>
+</aside>
+<script>
+const COL = {0:"#f2a600", 1:"#008a17", 2:"#257de0", "-1":"#4a4a4a", "-2":"#8c8c8c"};
+const NAME = {0:"Yellow", 1:"Green", 2:"Uber", "-1":"UNKNOWN", "-2":"Hòa (TIE)"};
+const map = L.map("map", {preferCanvas:true}).setView([40.745, -73.95], 12);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+const renderer = L.canvas({padding:0.3});
+let regions = null, layer = L.layerGroup().addTo(map), marker = null, circle = null;
+
+function cellBounds(gi, gj) { return [[(gi-0.5)/1000, (gj-0.5)/1000], [(gi+0.5)/1000, (gj+0.5)/1000]]; }
+
+function legend(mode) {
+  const el = document.getElementById("legend");
+  const items = mode === "diff"
+    ? [["#257de0","HSB đúng hơn"],["#f47230","V2 đúng hơn"],["#e0e0e0","như nhau"]]
+    : [[COL[0],"Yellow"],[COL[1],"Green"],[COL[2],"Uber"],[COL[-1],"Không trả lời được (UNKNOWN)"],[COL[-2],"Hòa"]];
+  el.innerHTML = items.map(([c,t]) => `<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("");
+}
+
+function draw() {
+  if (!regions) return;
+  const mode = document.getElementById("layer").value;
+  layer.clearLayers(); legend(mode);
+  const c = Object.fromEntries(regions.columns.map((k,i)=>[k,i]));
+  for (const r of regions.rows) {
+    let color;
+    if (mode === "diff") {
+      const d = r[c.hsb_ok] - r[c.v2_ok];
+      color = d > 0 ? "#257de0" : d < 0 ? "#f47230" : "#e0e0e0";
+    } else color = COL[r[c[mode]]];
+    L.rectangle(cellBounds(r[c.gi], r[c.gj]), {renderer, stroke:false, fillColor:color, fillOpacity:0.75, interactive:false}).addTo(layer);
+  }
+}
+
+function bars(probs) {
+  return probs.map((p,i)=>`<div class="bar"><span class="lab">${NAME[i]}</span>
+    <span class="track"><span class="fill" style="display:block;width:${(100*p).toFixed(1)}%;background:${COL[i]}"></span></span>
+    <span class="val">${(100*p).toFixed(1)}%</span></div>`).join("");
+}
+
+// Điểm đang chọn và kết quả lần trước, để so sánh khi luồng cập nhật cube.
+let sel = null, last = null, seq = 0, stream = {new_trips: 0, running: false};
+
+function pick(lat, lon) {
+  if (marker) map.removeLayer(marker); if (circle) map.removeLayer(circle);
+  marker = L.circleMarker([lat, lon], {radius:6, color:"#191919", weight:2, fillColor:"#fff", fillOpacity:1}).addTo(map);
+  circle = L.circle([lat, lon], {radius:100, color:"#191919", weight:1, dashArray:"4 4", fill:false}).addTo(map);
+  sel = {lat, lon}; last = null;
+  return refresh();
+}
+
+function flash(el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+
+async function refresh() {
+  const {lat, lon} = sel, my = ++seq;
+  const t = performance.now();
+  const p = await (await fetch(`/predict?lat=${lat}&lon=${lon}`)).json();
+  const rtt = performance.now() - t;
+  if (my !== seq) return;                       // đã chọn điểm khác trong lúc chờ
+  const old = last; last = p;
+  const changed = old && {support: old.support !== p.support, level: old.backoff_level !== p.backoff_level,
+                          probs: old.probs.some((v, i) => Math.abs(v - p.probs[i]) >= 0.0005), label: old.label !== p.label};
+  const any = changed && Object.values(changed).some(Boolean);
+  if (old && !any) return;
+  const lvl = p.backoff_level, km = lvl == null ? "prior toàn cục" : `mức ${lvl} (~${(100*2**lvl).toLocaleString("vi")} m)`;
+  document.getElementById("pred").innerHTML = `<h2>Điểm đã chọn</h2>
+    <div class="stat"><span>Tọa độ</span><b>${lat.toFixed(4)}, ${lon.toFixed(4)}</b></div>
+    <div class="stat"><span>Ô (region V2)</span><b>${p.cell[0]}_${p.cell[1]}</b></div>
+    <div class="stat"><span>Bài báo (V2, mô hình tháng 8)</span><span class="pill" style="background:${p.base_support ? "#8c8c8c" : COL[-1]}">${p.base_support ? "có mô hình" : "UNKNOWN"}</span></div>
+    <div class="stat" data-f="label"><span>Dự đoán HSB</span><span class="pill" style="background:${COL[p.label]}">${p.name}</span></div>
+    <div data-f="probs">${bars(p.probs)}</div>
+    <div class="stat" data-f="support"><span>Support của ô (tháng 8${stream.new_trips ? " + luồng" : ""})</span><b>${p.support.toLocaleString("vi")}</b></div>
+    <div class="stat" data-f="level"><span>Mức back-off chi phối</span><b>${km}</b></div>
+    <div class="muted">${p.support === 0 ? "Ô chưa có dữ liệu: V2 không trả lời được, HSB mượn thông tin từ ô lớn hơn." :
+      !p.base_support ? "V2 vẫn UNKNOWN cho tới khi huấn luyện lại. HSB chỉ cộng thêm số đếm." :
+      p.support < 8 ? "Ô thưa: ước lượng được co về phân phối của vùng lớn hơn." : "Ô đủ dữ liệu: ước lượng gần với tần suất của chính ô."}</div>
+    <div class="muted" style="margin-top:6px">Server ${p.server_ms.toFixed(3)} ms · khứ hồi ${rtt.toFixed(1)} ms</div>`;
+  if (any) {
+    const card = document.getElementById("pred"), fills = card.querySelectorAll(".fill");
+    fills.forEach((f, i) => { f.style.width = 100 * old.probs[i] + "%"; });
+    void card.offsetWidth;                      // thanh xác suất trượt từ giá trị cũ sang giá trị mới
+    fills.forEach((f, i) => { f.style.width = 100 * p.probs[i] + "%"; });
+    flash(card);
+    for (const k in changed) if (changed[k]) flash(card.querySelector(`[data-f=${k}]`));
+  }
+  const s = await (await fetch(`/suggest?lat=${lat}&lon=${lon}`)).json();
+  if (my !== seq) return;
+  document.getElementById("sugg").innerHTML = `<h2>Gợi ý kiểu bài báo §6.1</h2>
+    <div class="stat"><span>Gợi ý</span><span class="pill" style="background:${COL[["yellow","green","uber"].indexOf(s.suggestion)] || "#8c8c8c"}">${s.suggestion}</span></div>
+    <div class="muted">Phiếu của ${s.points} điểm trong bán kính ${s.radius_m} m: yellow ${s.votes.yellow}, green ${s.votes.green}, uber ${s.votes.uber}.
+    Với HSB, mọi điểm đều có dự đoán; với V2, trung bình chỉ 38% điểm lân cận có mô hình.</div>`;
+}
+
+map.on("click", e => pick(e.latlng.lat, e.latlng.lng));
+const PRESETS = [["Times Square", 40.7580, -73.9855, 16], ["Brooklyn (Bed-Stuy)", 40.6800, -73.9500, 15],
+                 ["Bronx (Fordham)", 40.8615, -73.8905, 15], ["Ô chưa có dữ liệu (Staten Island)", 40.5800, -74.1500, 14]];
+function drawPresets() {
+  document.getElementById("presets").innerHTML = PRESETS.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join("");
+}
+drawPresets();
+fetch("/stream_presets.json").then(r => r.json()).then(d => {
+  const p = d.presets[0]; if (!p) return;
+  PRESETS.push([p.name, p.lat, p.lon, p.zoom]); drawPresets();
+}).catch(() => {});
+document.getElementById("presets").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const [_, la, lo, z] = PRESETS[+b.dataset.i]; map.setView([la, lo], z); pick(la, lo);
+});
+document.getElementById("layer").addEventListener("change", draw);
+
+// ---------- luồng cập nhật ----------
+const $ = id => document.getElementById(id);
+const ms = v => v == null ? "–" : `${Math.round(v).toLocaleString("vi")} ms`;
+function showStream(s) {
+  const moved = s.new_trips !== stream.new_trips; stream = s;
+  $("stBatch").textContent = `Batch ${s.done}/${s.total}`;
+  $("stBar").style.width = (s.total ? Math.min(100, 100 * s.done / s.total) : 0) + "%";
+  $("stTrips").textContent = s.new_trips.toLocaleString("vi");
+  $("stMs").textContent = ms(s.last_update_ms);
+  $("stToggle").textContent = s.running ? "Tạm dừng" : s.done && !s.finished ? "Chạy tiếp" : "Chạy luồng";
+  $("stToggle").disabled = s.finished || !s.total;
+  $("stNote").textContent = s.error ? `Lỗi đọc delta: ${s.error}`
+    : s.last_freshness_ms != null ? `Từ lúc file đến tới lúc tra cứu được: ${ms(s.last_freshness_ms)} (gồm chu kỳ quét 0,5 s).`
+    : "Phát lại dữ liệu train tháng 9/2014, chia thành 24 batch.";
+  if (sel && (s.running || moved)) return refresh();
+}
+const call = (path, method = "GET") => fetch(path, {method}).then(r => r.json()).then(showStream).catch(() => {});
+$("stToggle").addEventListener("click", () => {
+  $("stream").scrollIntoView({behavior: "smooth", block: "start"});   // thẻ luồng và thẻ điểm đã chọn cùng nằm trong màn hình
+  call("/stream/toggle", "POST");
+});
+$("stReset").addEventListener("click", () => call("/stream/reset", "POST"));
+(async function poll() { await call("/stream/status"); setTimeout(poll, 1000); })();
+fetch("/regions").then(r=>r.json()).then(d => {
+  regions = d;
+  document.getElementById("mraV2").textContent = d.mra_all.v2.toFixed(2) + "%";
+  document.getElementById("mraHSB").textContent = d.mra_all.hsb.toFixed(2) + "%";
+  draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+---
+title: "Phân tích dữ liệu lớn và phân loại dịch vụ đón khách Taxi/Uber tại New York trên nền tảng Hadoop–Spark"
+subtitle: "Báo cáo đồ án môn Công nghệ dữ liệu lớn (IE212.R12)"
+author: "Nguyễn Kỳ Phương — MSSV 23521243 · GVHD: TS. Hà Minh Tân"
+date: last-modified
+date-format: "DD/MM/YYYY"
+abstract: |
+  Dữ liệu chuyến đi taxi và xe công nghệ ở các đô thị lớn là một ví dụ điển hình của dữ liệu lớn: khối lượng
+  hàng chục triệu bản ghi mỗi năm, có tọa độ và thời gian, và chứa thông tin hữu ích cho việc điều phối xe. Xuất phát
+  từ bài báo của Sun và cộng sự về phân loại dịch vụ đón khách tại New York, em chọn đề tài này để vừa thực hành
+  trọn vẹn một hệ thống Big Data trên Hadoop, Spark và Hive, vừa thử kiểm chứng và cải tiến một kết quả đã công bố.
+
+  Đồ án xử lý toàn bộ 92,982,150 chuyến đi taxi vàng, taxi xanh và Uber tại New York từ tháng 4 đến tháng 9 năm 2014,
+  với bài toán xác định dịch vụ chiếm ưu thế tại mỗi ô lưới khoảng 100 m. Bài báo gốc huấn luyện mỗi ô một mô hình, nên
+  ô nào chưa có dữ liệu thì không trả lời được. Đóng góp của đồ án gồm ba phần. Thứ nhất, em cài lại phương pháp của bài báo
+  (Baseline V2, Mean Region Accuracy 59.64%) và chỉ ra điểm nghẽn: 13.35% số ô trong tập test chưa có dữ liệu để học. Con số
+  85% của bài báo không tái lập được sau 77 cách đánh giá đã thử. Thứ hai, em đề xuất Hierarchical Spatial Back-off (HSB):
+  ô thiếu dữ liệu mượn thông tin từ ô lớn hơn bao quanh, qua bảy mức từ 100 m đến 6.4 km, nên ô nào cũng có câu trả lời.
+  Thứ ba, HSB biến mô hình thành một bảng đếm trên Spark, dùng chung cho huấn luyện, cập nhật luồng và tra cứu.
+
+  Theo một protocol được khóa trước lần chấm duy nhất (đánh giá hồi cứu, vì official test đã được dùng trong giai đoạn tái lập),
+  HSB tăng Mean Region Accuracy thêm 8.77 điểm phần trăm trên official test (CI 95% [7.86; 9.90]) và 18.20 điểm khi chuyển từ
+  tháng 8 sang tháng 9, nhưng làm giảm recall của Uber 2.83 điểm. Trên cùng cụm, huấn luyện mất 24.6 giây so với 1,718 giây của
+  phương pháp trong bài báo, và dữ liệu mới có trong mô hình sau 2.13 giây (trung vị) nhờ Structured Streaming. Bản demo web minh họa
+  trực tiếp điều này: khi dữ liệu tháng 9 được phát lại, dự đoán trên bản đồ thay đổi ngay mà không phải huấn luyện lại. Đồ án
+  cũng ghi nhận rằng ở quy mô này, một chương trình đơn luồng vẫn nhanh hơn Spark trên một máy.
+
+  Báo cáo gồm sáu chương. Chương 1 giới thiệu bài toán và mục tiêu, Chương 2 trình bày cơ sở lý thuyết và các công trình
+  liên quan, Chương 3 mô tả dữ liệu và kiến trúc hệ thống, Chương 4 trình bày việc tái lập bài báo, Chương 5 trình bày
+  phương pháp HSB cùng các thực nghiệm và benchmark, và Chương 6 tổng kết kết quả, hạn chế và hướng phát triển.
+  Phần phụ lục ghi lại protocol đánh giá đã khóa, danh mục artifact kèm hướng dẫn tái lập và cấu hình môi trường.
+
+  Em xin chân thành cảm ơn thầy Hà Minh Tân đã hướng dẫn em trong suốt quá trình thực hiện đồ án. Do thời gian và
+  kiến thức còn hạn chế, báo cáo khó tránh khỏi thiếu sót, em rất mong nhận được góp ý của thầy.
+---
+
+<!--
+FILE CHÍNH. Không viết nội dung ở đây — mỗi chương nằm trong chapters/.
+Thứ tự chương do các dòng include bên dưới quyết định.
+Xuất báo cáo:  quarto render            (ra Word + PDF + HTML trong _output/)
+Chỉ Word:      quarto render --to docx
+-->
+
+{{< include chapters/01_gioi_thieu.qmd >}}
+
+{{< include chapters/02_co_so_ly_thuyet.qmd >}}
+
+{{< include chapters/03_du_lieu_kien_truc.qmd >}}
+
+{{< include chapters/04_baseline_tai_lap.qmd >}}
+
+{{< include chapters/05_hsb_thuc_nghiem.qmd >}}
+
+{{< include chapters/06_ket_luan.qmd >}}
+
+# Tài liệu tham khảo {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include chapters/99_phu_luc.qmd >}}

@@ -1,0 +1,63 @@
+# Giới thiệu {#sec-gioi-thieu}
+
+## Bối cảnh và động lực {#sec-boi-canh}
+
+Năm 2014 là thời điểm thị trường vận chuyển hành khách ở New York thay đổi rất nhanh. Bên cạnh taxi vàng (yellow taxi) vốn chiếm gần như toàn bộ thị phần ở Manhattan, thành phố đã có thêm taxi xanh (green taxi, còn gọi là Boro Taxi), loại xe chỉ được đón khách ở ngoài khu trung tâm, và Uber, dịch vụ gọi xe qua ứng dụng đang tăng trưởng từng tháng. Cơ quan quản lý taxi của thành phố (NYC Taxi & Limousine Commission, TLC) công bố dữ liệu từng chuyến đi, và Uber cũng công khai dữ liệu điểm đón của sáu tháng năm 2014. Gộp lại, đây là một nguồn dữ liệu lớn, có tọa độ chi tiết, phù hợp để tìm hiểu xem ở mỗi khu vực của thành phố thì loại dịch vụ nào đang chiếm ưu thế.
+
+Sun và cộng sự [@sun2018bigdata] đã dùng chính nguồn dữ liệu này cho một bài báo về phân tích dữ liệu lớn: họ xây dựng pipeline trên Hadoop, Spark và Hive, chia thành phố thành các ô lưới cỡ khoảng 100 m, rồi huấn luyện một mô hình Logistic Regression cho từng ô để dự đoán dịch vụ đón khách. Bài báo báo cáo độ chính xác trung bình khoảng 85%. Đồ án này bắt đầu từ việc dựng lại hệ thống đó trên toàn bộ dữ liệu, kiểm tra xem con số 85% có tái lập được hay không, và sau đó đi tìm một cách làm tốt hơn có bằng chứng thực nghiệm đi kèm.
+
+## Bài toán {#sec-bai-toan}
+
+Bài toán được giữ đúng như cách bài báo gốc đặt ra để còn so sánh được. Tọa độ điểm đón được làm tròn đến ba chữ số thập phân theo quy tắc `HALF_UP`, mỗi cặp (vĩ độ, kinh độ) sau khi làm tròn là một *region*, có kích thước khoảng 100 m × 100 m. Với một region trong một tháng, mô hình cần cho biết dịch vụ nào (yellow, green hay Uber) có khả năng đón khách ở đó cao nhất. Bên cạnh nhãn dự đoán, phương pháp đề xuất trong đồ án còn trả về cả phân phối xác suất của ba dịch vụ, vì trong thực tế câu hỏi "Uber chiếm bao nhiêu phần ở đây" thường có ích hơn một nhãn duy nhất.
+
+Cần phân biệt hai cách nhìn bài toán. Dự đoán *theo từng pickup* hỏi "chuyến này thuộc dịch vụ nào", còn bài toán ở đây hỏi "ở ô này dịch vụ nào chiếm ưu thế". Lấy ví dụ một ô có 10 chuyến, gồm 6 chuyến taxi vàng, 3 taxi xanh và 1 Uber. Mô hình chỉ cho một nhãn cho cả ô, và nhãn tốt nhất là "yellow". Khi đó accuracy của ô này là 6/10 = 60%, dù mô hình đã xác định đúng dịch vụ chiếm ưu thế. Như vậy accuracy của một ô bị giới hạn bởi tỷ lệ của lớp lớn nhất trong ô, và một ô càng "pha trộn" thì càng khó đạt điểm cao.
+
+Thước đo chính là *Mean Region Accuracy* (MRA): với mỗi region trong tập đánh giá, tính tỷ lệ pickup được dự đoán đúng, rồi lấy trung bình không trọng số trên mọi region, sau đó trung bình theo tháng. Một region trong tập test mà mô hình không có dự đoán (`UNKNOWN`) hoặc dự đoán hòa (`TIE`) đều bị tính là sai. Cách tính này khiến các ô ít dữ liệu có trọng lượng ngang với các ô ở Midtown có hàng chục nghìn chuyến, nên cách xử lý các ô thưa ảnh hưởng lớn đến kết quả.
+
+## Mục tiêu và câu hỏi nghiên cứu {#sec-muc-tieu}
+
+Mục tiêu tổng quát của đồ án là xây dựng một hệ thống Big Data dựa trên Hadoop, Spark và Hive, xử lý toàn bộ dữ liệu taxi và Uber của New York từ tháng 4 đến tháng 9 năm 2014, tái lập baseline của Sun và cộng sự, rồi đề xuất và kiểm định một cải tiến có bằng chứng. Phần kiểm định đi kèm đo thời gian thực thi, độ trễ phục vụ, khả năng mở rộng và một bản demo chạy thật. Mục tiêu này được cụ thể hóa thành bốn câu hỏi nghiên cứu:
+
+| Mã | Câu hỏi nghiên cứu |
+|:--|:--|
+| RQ1 | Phương pháp đề xuất (HSB) có cho MRA cao hơn baseline của bài báo hay không, khi mọi quy tắc đánh giá được cố định trước khi chấm? |
+| RQ2 | Nếu có cải thiện thì nó đến từ đâu: từ các ô chưa có dữ liệu, các ô thưa hay các ô nhiều dữ liệu; và thêm thông tin thời gian hay dùng mô hình học máy mạnh hơn có giúp thêm không? |
+| RQ3 | So với phương pháp của bài báo, HSB nhanh hay chậm hơn khi huấn luyện, dự đoán và trả lời truy vấn; hệ thống mở rộng ra sao, và Hadoop MapReduce khác Spark thế nào trên cùng một công việc? |
+| RQ4 | Mô hình học từ dữ liệu tháng 8 có còn dự đoán tốt cho tháng 9 hay không? |
+
+: Các câu hỏi nghiên cứu của đồ án {#tbl-rq}
+
+## Phạm vi và mốc so sánh {#sec-pham-vi}
+
+Dữ liệu gồm 129 file CSV với 94,958,638 bản ghi (13.55 GB), sau bước làm sạch còn 92,982,150 chuyến đi hợp lệ trong sáu tháng 4–9/2014. Mọi kết quả chính đều chạy trên toàn bộ số dữ liệu này, không lấy mẫu. Phần dữ liệu năm 2015 mà bài báo có nhắc tới nằm ngoài phạm vi, vì đồ án không thu thập dữ liệu 2015 và không muốn dùng dữ liệu 2014 thay thế.
+
+Mốc so sánh chính thức là phương pháp của bài báo, được đồ án cài đặt lại và kiểm định trong giai đoạn đầu dưới tên Baseline V2 (@tbl-baseline-v2). Mọi so sánh về độ chính xác và hiệu năng ở @sec-hsb đều là so sánh với phương pháp này trên cùng dữ liệu. Đồ án không so sánh với con số 85% của bài báo. Lý do được trình bày ở @sec-baseline: con số đó không tái lập được, và dưới cách đánh giá của V2 thì mức 90% mà bài báo báo cáo cho tháng 4 là không thể đạt được về mặt toán học.
+
+| Chỉ số (official test, 6 tháng) | Giá trị |
+|:-------|--------:|
+| Mean Region Accuracy | 59.6361% |
+| Pickup Accuracy | 91.4734% |
+| Macro-F1 | 62.76% |
+| Recall Uber | 9.66% |
+| Số test region (region-tháng) | 167,532 |
+| Số mô hình LR đã huấn luyện | 134,374 |
+
+: Kết quả Baseline V2 trên official test (nguồn: `reports/task12/task12_v2_ca26ef0b9d0b/evaluation_result.json`) {#tbl-baseline-v2}
+
+## Đóng góp của đồ án {#sec-dong-gop}
+
+Đóng góp lớn nhất của đồ án là HSB, một cách dự đoán giúp *mọi* ô trên bản đồ đều có câu trả lời, kể cả ô chưa có chuyến nào, trong khi việc huấn luyện rút gọn thành một phép đếm trên Spark. Bài báo gốc huấn luyện mỗi ô một mô hình nên không trả lời được ở những ô chưa có dữ liệu. Đóng góp này gồm ba phần nối tiếp nhau: tìm ra chỗ yếu, đề xuất cách sửa, và đưa cách sửa đó thành một hệ thống chạy được. @tbl-dong-gop đặt từng phần cạnh những gì bài báo đã có.
+
+| Đóng góp | Bài báo gốc | Đồ án làm thêm | Bằng chứng |
+|:--|:--|:--|:--|
+| **1. Chỉ ra điểm nghẽn** | Báo cáo độ chính xác 85%, không nói ô chưa có dữ liệu được tính thế nào | Cài lại phương pháp trên toàn bộ dữ liệu (Baseline V2), thử 77 cách đánh giá, tìm ra chỗ mất điểm | 13.35% số ô test chưa có dữ liệu train; V2 đạt 59.64% (@sec-baseline) |
+| **2. Đề xuất HSB** | Mỗi ô một mô hình, các ô không chia sẻ thông tin | Ô thiếu dữ liệu mượn thông tin từ ô lớn hơn bao quanh, qua 7 mức từ 100 m đến 6.4 km | MRA 68.41%, tăng 8.77 điểm; sang tháng mới tăng 18.20 điểm (@sec-ket-qua-t1-t2) |
+| **3. Mô hình là một bảng đếm** | 134,374 bài toán tối ưu riêng, có dữ liệu mới thì phải huấn luyện lại | Một phép đếm dùng chung cho huấn luyện, cập nhật luồng và tra cứu | Huấn luyện 1,718 s còn 24.6 s; dữ liệu mới có trong mô hình sau 2.13 s (@sec-benchmark) |
+
+: Ba đóng góp của đồ án so với bài báo gốc. Số liệu của bài báo ở cột bằng chứng là kết quả đồ án chạy lại (V2) {#tbl-dong-gop tbl-colwidths="[17,25,31,27]"}
+
+Cần nói rõ phần nào là kế thừa. Bài toán, lưới 0.001° và thước đo trung bình theo ô là của bài báo. Back-off, làm mượt Dirichlet và quadtree là các kỹ thuật đã có, được trích dẫn ở @sec-phan-loai-khong-gian. Phần của đồ án là chẩn đoán đúng chỗ nghẽn bằng số liệu, kết hợp ba kỹ thuật đó cho khớp với lưới của bài báo, đưa bước huấn luyện về một phép đếm phân tán, và kiểm chứng kết quả bằng một protocol khóa trước khi chấm. Cái giá của HSB cũng được đo và báo cáo: recall của lớp Uber giảm 2.83 điểm.
+
+## Cấu trúc báo cáo {#sec-cau-truc}
+
+@sec-co-so tóm tắt cơ sở lý thuyết. @sec-du-lieu-kien-truc mô tả dữ liệu và kiến trúc hệ thống. @sec-baseline trình bày Baseline V2 và quá trình tái lập bài báo. @sec-hsb là phần chính: phương pháp HSB, cách đánh giá, kết quả và benchmark. @sec-ket-luan trả lời các câu hỏi nghiên cứu. Phụ lục ghi lại protocol, danh sách artifact và cấu hình môi trường.

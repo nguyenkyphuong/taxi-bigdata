@@ -1,0 +1,52 @@
+# Baseline và tái lập bài báo {#sec-baseline}
+
+## Phương pháp của bài báo {#sec-phuong-phap-paper}
+
+Phương pháp phân loại trong bài báo của Sun và cộng sự [@sun2018bigdata] gồm bốn bước. Đầu tiên, làm tròn tọa độ đón đến ba chữ số thập phân để tạo các ô khoảng 10,000 m². Tiếp theo, coi dữ liệu của mỗi ô là một tập riêng và chia ngẫu nhiên 80/20 trong từng tháng. Sau đó huấn luyện cho mỗi ô một mô hình Logistic Regression trên (vĩ độ, kinh độ) bằng L-BFGS trong Spark MLlib. Cuối cùng, tính accuracy trên phần 20% của từng ô rồi lấy trung bình theo tháng. Bài báo báo cáo trung bình sáu tháng là 85% và riêng tháng 4 là 90%.
+
+Khi cài đặt lại, nhiều chi tiết quan trọng không có trong bài báo. Bài báo không nêu quy tắc làm tròn. Bài báo cũng không nói ô nào trong tập test được tính: những ô chỉ xuất hiện trong test (không có dữ liệu train để huấn luyện) bị bỏ đi hay bị tính là sai. Không có thông tin về số mẫu tối thiểu để huấn luyện một ô, về cách xử lý ô chỉ có một loại dịch vụ, hay về tham số regularization. Công thức (2) của bài báo viết LR ở dạng nhị phân trong khi có ba lớp. Mỗi điểm chưa rõ này là một lựa chọn mà người cài đặt phải tự quyết, và như phần sau cho thấy, chỉ riêng lựa chọn về tập ô được tính đã làm accuracy thay đổi hơn 25 điểm phần trăm.
+
+## Baseline V2 {#sec-baseline-v2}
+
+Baseline V2 là phiên bản cài đặt thứ hai của phương pháp trên, đã sửa các điểm chưa hợp lý của bản đầu tiên (V1). Mỗi region trong mỗi tháng có một mô hình LR đa lớp (softmax) trên tọa độ đã chuẩn hóa, có hệ số chặn, regularization L2 với hệ số 0.01, tối ưu bằng L-BFGS-B. Region nào trong train chỉ có một dịch vụ thì dự đoán hằng bằng dịch vụ đó. Region trong test mà không có dữ liệu train nhận nhãn `UNKNOWN` và bị tính là sai. Việc huấn luyện được phân tán bằng Spark trên YARN theo kiểu grouped-pandas: Spark nhóm dữ liệu theo (tháng, region) rồi giao mỗi nhóm cho một hàm Python huấn luyện mô hình. Tổng cộng có 272,414 cặp tháng–region trong train, trong đó 134,374 cặp đủ điều kiện huấn luyện LR và 138,040 cặp chỉ có một lớp, không có lần huấn luyện nào thất bại. Huấn luyện mất 1,718 giây, dự đoán toàn bộ test mất 909 giây và đánh giá mất 120 giây.
+
+So với V1, V2 nới các ngưỡng support tối thiểu mà V1 tự đặt ra (bài báo không yêu cầu những ngưỡng này) và giữ nguyên split, lưới, feature và regularization. MRA tăng từ 58.11% lên 59.64%. Kết quả đầy đủ của V2 nằm trong @tbl-baseline-v2. Hai con số chính là MRA 59.6361% và pickup accuracy 91.4734%. Pickup accuracy cao vì phần lớn chuyến đi là taxi vàng ở những ô dày dữ liệu, nơi đoán đúng rất dễ. MRA thấp hơn nhiều vì nó tính đều mọi ô, kể cả các ô thưa. V2 cũng gặp khó với lớp thiểu số: recall của Uber chỉ 9.66%, và 78.70% số chuyến Uber bị đoán thành taxi vàng.
+
+@fig-t1-theo-thang (đặt ở chương sau để tiện so sánh) cho thấy MRA của V2 giảm dần từ 63.76% trong tháng 4 xuống khoảng 57.5% trong tháng 7–8, rồi nhích lên 58.55% vào tháng 9. Nguyên nhân phù hợp với dữ liệu mô tả ở @sec-phan-tich-mo-ta: Uber tăng nhanh và lan sang nhiều ô mới, nên số ô có cơ cấu dịch vụ hỗn hợp tăng lên, và các ô đó khó đoán hơn.
+
+## Đối chiếu với bài báo {#sec-doi-chieu}
+
+@tbl-doi-chieu tổng hợp trạng thái tái lập từng phần của bài báo. Phần pipeline Big Data tái lập được hoàn toàn: Spark và MapReduce cho cùng kết quả từng khóa (@sec-kien-truc), và các truy vấn Hive cho kết quả khớp. Các số liệu thống kê năm 2014 khớp về bậc độ lớn. Heatmap được tái tạo với một sai khác có ghi nhận: bài báo không nêu ngày nên đồ án tự chọn hai ngày thứ Ba. Phần không tái lập được là con số accuracy.
+
+| Nội dung bài báo | Trạng thái | Ghi chú / bằng chứng |
+|:--|:--|:--|
+| Pipeline Spark/MapReduce/Hive (§2–3) | Đã tái lập | 508,403 khóa khớp 100% giữa Spark và MR |
+| Số liệu 2014 (§4.2) | Đã tái lập, khớp bậc độ lớn | 13.40 / 1.34 / 0.76 triệu chuyến mỗi tháng so với 14 / 1.2 / 0.7 |
+| Heatmap Manhattan (hình 5–6) | Đã tái lập, có sai khác | Tự chọn ngày 15/4 và 16/9/2014 (thứ Ba) |
+| Accuracy 85% / 90% (§5.3) | **Không tái lập được** | V2 đạt 59.64% (tháng 4: 63.76%); xem @sec-dieu-tra |
+| Ví dụ P1–P3 (§5.3) | Tái lập một phần (1/3) | P2 (40.77, −73.97) ra yellow như bài báo; P1 (40.76, −74.01) ở mép sông Hudson, bài báo ghi Uber nhưng dữ liệu chỉ có 1 chuyến taxi vàng; P3 (40.05, −69.05) nằm giữa Đại Tây Dương |
+| Dự đoán 3 triệu điểm ngẫu nhiên | Tái lập thủ tục | Bài báo không công bố miền lấy mẫu nên không so được số liệu |
+| Gợi ý chuyến đi (§6.1) | Tái lập cơ chế | 32 điểm lân cận, bỏ phiếu đa số; chỉ 61.3% truy vấn có gợi ý |
+| So sánh với 2015 (§4.1–4.2) | Ngoài phạm vi | Không thu thập dữ liệu 2015 |
+
+: Trạng thái tái lập từng phần của bài báo gốc {#tbl-doi-chieu tbl-colwidths="[28,22,50]"}
+
+Chức năng gợi ý chuyến đi ở mục 6.1 đáng được nói thêm vì nó liên quan trực tiếp đến phần demo. Với V2, cứ 100 truy vấn thì chỉ 61 truy vấn nhận được gợi ý. Trung bình chỉ 38% trong số 32 điểm lân cận rơi vào ô có mô hình, phần còn lại là `UNKNOWN`. Độ trễ khi mô hình đã nằm sẵn trong bộ nhớ thấp (p95 1.68 ms), nhưng lần truy vấn đầu tiên phải nạp mô hình nên p95 lên tới 6.3 giây. Đây là hạn chế về mặt hệ thống của cách tiếp cận "một mô hình cho mỗi ô".
+
+## Điều tra chênh lệch 59.64% và 85% {#sec-dieu-tra}
+
+Khoảng cách hơn 25 điểm phần trăm giữa V2 và bài báo quá lớn để bỏ qua, nên đồ án dành một giai đoạn riêng để điều tra. Cách làm là lần lượt kiểm tra từng nguyên nhân có thể có, và với những giả thuyết quan trọng thì ghi tiêu chí "khớp" ra trước khi chạy thí nghiệm, để tránh tự thuyết phục mình sau khi đã thấy kết quả.
+
+Bằng chứng mạnh nhất là một cận trên đơn giản. Gọi $f$ là tỷ lệ region trong test có dữ liệu train. Một mô hình huấn luyện riêng cho từng region không thể dự đoán cho region chưa có dữ liệu, nên khi các region này bị tính là sai thì MRA của *mọi* mô hình như vậy đều không vượt quá $f$. Trong tháng 4, $f$ = 88.26%, thấp hơn mức 90% mà bài báo báo cáo. Cần nói rõ phạm vi của lập luận này: nó chỉ đúng khi các ô chưa có dữ liệu train được tính là sai, như trong V2. Nó không chứng minh con số 85% của bài báo là sai, vì bài báo có thể đã dùng một cách tính khác, ví dụ bỏ hẳn các ô đó khỏi tập đánh giá. Điều lập luận cho thấy là: nếu đánh giá theo cách của V2 thì không mô hình theo ô nào đạt được 90%, nên khoảng chênh không thể do V2 cài đặt kém.
+
+Nếu không phải do mô hình thì có thể do cách tính. @fig-population-v2 cho thấy với cùng một bộ dự đoán V2 của tháng 4, chỉ cần đổi tập ô được tính thì kết quả nhảy từ 63.76% lên 72.24% (bỏ các ô không có dữ liệu train), 81.68% (chỉ tính ô có ít nhất 100 pickup), 88.55% (ít nhất 500 pickup) và 92.80% nếu tính theo từng pickup thay vì theo ô. Các yếu tố khác được đo và loại trừ: quy tắc làm tròn ảnh hưởng tối đa 0.26 điểm, regularization 0 thay vì 0.01 ảnh hưởng tối đa 0.5 điểm, chênh lệch giữa các tháng của V2 khoảng 6 điểm (63.76% ở tháng 4 so với 57.52% ở tháng 7), vẫn nhỏ hơn nhiều so với khoảng cách 25 điểm. Tổng cộng 77 protocol đánh giá khác nhau đã được thử qua ba nhóm thí nghiệm: nhóm thứ nhất (60 biến thể) kết hợp các định nghĩa metric và population trên dự đoán V2 có sẵn; nhóm thứ hai (5 biến thể) thử các thủ tục đánh giá khác như chấm trên chính dữ liệu train; nhóm thứ ba (12 biến thể) huấn luyện lại LR theo từng ô cho cả sáu tháng với các tùy chọn mà bài báo bỏ ngỏ. Với hai nhóm sau, tiêu chí "khớp" được ghi ra trước khi chạy. Không protocol nào cùng lúc khớp mức accuracy của bài báo và khoảng chênh giữa tháng 4 và trung bình sáu tháng.
+
+![Cùng một bộ dự đoán V2 tháng 4, accuracy thay đổi theo tập region được tính. Nguồn: `investigation_artifacts/expA_summary_2014-04.json`.](figures/fig_population_v2.png){#fig-population-v2 width=85%}
+
+Trong quá trình tìm tài liệu gốc, đồ án tìm thấy bài trình bày (slide) của chính nhóm tác giả về cùng dự án. Slide dùng chung nhiều hình với bài báo nhưng ghi accuracy của Logistic Regression là 60%, không kèm định nghĩa. Slide không phải tài liệu có phản biện và không đủ thông tin để biết 60% được tính thế nào, nên đồ án chỉ coi đó là bằng chứng bổ trợ. Điều có thể nói là con số 85% không phải kết quả duy nhất mà chính nhóm tác giả từng báo cáo, và bài báo không mô tả cải tiến phương pháp nào so với slide. Ngoài ra bài báo còn vài điểm mâu thuẫn nội tại. Bài báo nói có "60,000 region" ở Manhattan trong khi diện tích quận này chỉ đủ cho khoảng 5,900 ô. Điểm ví dụ P3 nằm ngoài Đại Tây Dương nhưng vẫn được phân loại. Phần kết quả nói tháng 9 trong khi slide nói tháng 8.
+
+Đồ án cũng đã gửi email cho tác giả liên hệ của bài báo ngày 12/12/2026 để hỏi về cách tính accuracy. Đến thời điểm viết báo cáo chưa có phản hồi, và công việc không phụ thuộc vào câu trả lời này. Kết luận chính thức của giai đoạn điều tra là: **việc tái lập chính xác con số 85% của bài báo chưa xác lập được (NOT_ESTABLISHED)** vì bài báo không đặc tả đủ và có mâu thuẫn nội tại, còn Baseline V2 không có lỗi nào giải thích được khoảng chênh. V2 được dùng làm baseline đã kiểm định cho giai đoạn cải tiến, và mọi so sánh sau này đều so với V2 trên cùng population, không so với 85%.
+
+## Hạn chế của baseline {#sec-han-che-baseline}
+
+Điều tra tái lập để lại ba bài học cho giai đoạn cải tiến. Thứ nhất, trên tập validation tháng 4 và chỉ tính các ô có dữ liệu trong tập fit, dự đoán nhãn đa số của ô đạt 69.33%, kNN toàn cục 69.59% và HistGradientBoosting 68.49%. Với ba mô hình đã thử và dữ liệu một tháng, việc thay LR bằng một bộ phân lớp khác trên cùng (vĩ độ, kinh độ) cho thấy dư địa rất nhỏ. Đây là bằng chứng gợi ý chứ chưa phải kết luận cho mọi mô hình. Thứ hai, phần sai số lớn nhất nằm ở các ô thưa và ô chưa thấy. Trung bình sáu tháng chỉ 86.65% region test có dữ liệu train, nên các ô còn lại lấy đi khoảng 13 điểm MRA của mọi mô hình theo ô, và các ô chỉ có vài pickup thì ước lượng rất nhiễu. Thứ ba, official test đã bị quan sát rất nhiều lần trong lúc điều tra, nên mọi cải tiến chọn dựa trên test sẽ bị nghi ngờ là khớp với test. @sec-hsb trình bày một phương pháp nhắm thẳng vào bài học thứ hai, cùng một protocol đánh giá được thiết kế để xử lý bài học thứ ba.

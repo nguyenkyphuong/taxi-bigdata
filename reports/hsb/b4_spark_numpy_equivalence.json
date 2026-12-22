@@ -1,0 +1,10 @@
+{
+ "cells": 24352,
+ "max_abs_prob_diff": 0.0,
+ "pred_agreement_pct": 100.0,
+ "spark_mra_pct": 70.66137860358128,
+ "numpy_mra_pct": 70.66137860358114,
+ "abs_mra_diff_pp": 1.4210854715202004e-13,
+ "spark_job_seconds": 29.6,
+ "pass": true
+}

@@ -1,0 +1,10 @@
+{
+ "source": "dev_2014-04",
+ "month": "2014-04",
+ "alpha": 8.0,
+ "K": 6,
+ "scope": "full validation (val-A + val-B)",
+ "spark_mra_pct": 70.66137860358128,
+ "regions": 24352,
+ "seconds": 29.6
+}

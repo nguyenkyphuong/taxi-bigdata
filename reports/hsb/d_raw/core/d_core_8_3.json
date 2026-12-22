@@ -1,0 +1,1 @@
+{"input": "file:///content/hsb_local/bench_pq_p100", "fmt": "parquet", "job_seconds": 14.471, "out_lines": 304686, "checksum": "2610475636288603342023", "master": "local[8]", "default_parallelism": 8}

@@ -1,0 +1,124 @@
+# Dữ liệu và kiến trúc hệ thống Big Data {#sec-du-lieu-kien-truc}
+
+## Nguồn dữ liệu {#sec-nguon-du-lieu}
+
+Dữ liệu gồm ba nguồn công khai cho giai đoạn tháng 4 đến tháng 9 năm 2014. Dữ liệu taxi vàng và taxi xanh lấy từ trang dữ liệu chuyến đi của NYC TLC. Ở năm 2014, các file này vẫn còn cột tọa độ điểm đón, trước khi TLC chuyển sang chỉ công bố mã taxi zone. Dữ liệu Uber lấy từ bộ dữ liệu điểm đón mà Uber cung cấp cho FiveThirtyEight, mỗi bản ghi gồm thời điểm, vĩ độ, kinh độ và mã base. Đồ án chỉ dùng các trường cần cho bài toán là thời điểm đón và tọa độ đón, cộng với nhãn dịch vụ suy ra từ nguồn file.
+
+| Nguồn | Số file CSV | Số bản ghi thô | Được chấp nhận | Bị loại |
+|:--|--:|--:|--:|--:|
+| Yellow taxi | 97 | 82,375,087 | 80,413,107 | 1,961,980 |
+| Green taxi | 26 | 8,049,224 | 8,034,716 | 14,508 |
+| Uber | 6 | 4,534,327 | 4,534,327 | 0 |
+| **Tổng** | **129** | **94,958,638** | **92,982,150** | **1,976,488** |
+
+: Quy mô dữ liệu theo nguồn (nguồn: `reports/data_quality.md`, `reports/etl_counts.csv`) {#tbl-nguon-du-lieu}
+
+Tổng dung lượng dữ liệu thô là 13.55 GB. Con số này nhỏ so với các hệ thống công nghiệp, và như @sec-scaling sẽ cho thấy, sau khi đã chuyển sang dạng cột gọn thì phép đếm chính vẫn vừa bộ nhớ của một máy. Nền tảng phân tán có ích nhất ở các bước làm việc trực tiếp với dữ liệu thô: đọc và làm sạch 129 file CSV, ghi lại thành Parquet có phân vùng, và lưu nhiều phiên bản dữ liệu trung gian với hệ số nhân bản 2. Dữ liệu thô được giữ bất biến trên Google Drive. Mọi bước xử lý chỉ đọc từ đó và ghi ra thư mục mới, kèm manifest SHA-256.
+
+## Tiền xử lý và chất lượng dữ liệu {#sec-tien-xu-ly}
+
+Bước tiền xử lý được viết bằng Spark và chạy trên YARN. Mỗi file CSV được đọc với schema khai báo trước, chuẩn hóa tên cột giữa các nguồn, rồi gắn hai mã định danh. `record_id` định danh từng bản ghi. `duplicate_group_id` gom các bản ghi trùng hoàn toàn về thời điểm, tọa độ và dịch vụ. Một bản ghi bị loại khi tọa độ bằng 0 hoặc không đọc được. @tbl-nguon-du-lieu cho thấy gần như toàn bộ phần bị loại thuộc taxi vàng: 1,961,938 bản ghi có tọa độ (0, 0) và 42 bản ghi có tọa độ không hợp lệ. Taxi xanh có 14,508 bản ghi tọa độ 0, còn Uber không có bản ghi nào bị loại. Tỷ lệ chấp nhận chung là 97.92%.
+
+Ngoài quy tắc trên, đồ án cố ý không lọc thêm. Không cắt theo ranh giới thành phố, không bỏ bản ghi trùng, không cân bằng lớp. Lý do là bài báo gốc không mô tả bước lọc nào ngoài làm tròn tọa độ, nên thêm bộ lọc sẽ làm sai lệch so sánh. Bản ghi trùng được giữ lại nhưng luôn được xếp cùng phía khi chia train/test. Kiểm tra đối soát cho thấy tổng số bản ghi thô bằng đúng tổng số được chấp nhận cộng số bị loại, cho từng file trong 129 file, và 132/132 file payload trên HDFS khớp mã băm.
+
+Một chi tiết nhỏ nhưng gây ra sai lệch đáng kể trong một thí nghiệm sơ bộ là múi giờ. Cột `pickup_datetime` sau ETL là một thời điểm tuyệt đối (lưu theo UTC). Vì vậy giờ trong ngày phải được tính theo múi giờ America/New_York. Nếu tính theo UTC, mọi khung giờ sẽ lệch 4 tiếng (tháng 4–9 là giờ mùa hè EDT). Lỗi này đã được phát hiện ở giai đoạn thăm dò và được kiểm tra tự động khi tạo bộ dữ liệu cho HSB: giờ tính ra phải khớp với giờ trong chuỗi gốc cho 100% bản ghi, và giờ thấp điểm nhất trong ngày phải rơi vào khoảng 3–5 giờ sáng.
+
+## Biểu diễn không gian và chia tập dữ liệu {#sec-luoi-split}
+
+Mỗi tọa độ được làm tròn đến ba chữ số thập phân theo quy tắc `HALF_UP` trên giá trị tuyệt đối, giữ nguyên dấu. Cặp số nguyên $(g_i, g_j) = (\text{round}(1000\cdot\text{lat}), \text{round}(1000\cdot\text{lon}))$ xác định `region_id`. Ở vĩ độ New York, một ô như vậy có kích thước khoảng 111 m × 84 m. Phép làm tròn được cài bằng `BigDecimal` trong cả Spark lẫn MapReduce để tránh sai số dấu phẩy động ở các giá trị nằm đúng giữa hai ô. Kiểm tra tự động trên toàn bộ 92,982,150 dòng xác nhận ánh xạ giữa $(g_i, g_j)$ và `region_id` là một song ánh.
+
+@fig-chia-tap tóm tắt các tầng chia dữ liệu dùng trong đồ án. Dữ liệu mỗi tháng được chia 80/20 thành train và test. Phép chia không dùng số ngẫu nhiên theo thứ tự dòng mà dùng hàm băm: với khóa `2026|split|yyyy-MM|duplicate_group_id`, lấy 15 chữ số hex đầu của SHA-256 làm số nguyên $h$, bản ghi thuộc train nếu $5h < 4\cdot 16^{15}$. Cách này cho kết quả giống nhau bất kể Spark đọc dữ liệu theo thứ tự nào, và bảo đảm các bản ghi trùng luôn nằm cùng một phía, tránh rò rỉ từ train sang test. Trong train, một khóa băm thứ hai chia tiếp 80/20 thành `fit` và `validation`. Kết quả cuối cùng có 74,385,047 bản ghi train và 18,597,103 bản ghi test.
+
+![Các tầng chia dữ liệu và vai trò của từng phần trong đánh giá.](figures/fig_chia_tap.png){#fig-chia-tap width=100%}
+
+Cấu trúc thưa của dữ liệu thể hiện rõ khi nhìn theo region. Tính trên cả sáu tháng có 272,414 region-tháng có dữ liệu train và 167,532 region-tháng xuất hiện trong test. Trong số region test, 22,397 region hoàn toàn không có pickup nào trong train của cùng tháng. @fig-support-region cho thấy phân bố support (số pickup train) của các region test, tính trung bình theo tháng. Số region có từ 5 đến 49 pickup là đông nhất, còn những ô có trên 500 pickup chỉ chiếm khoảng 12%. Vì MRA lấy trung bình đều theo region, chính các ô thưa này quyết định phần lớn điểm số.
+
+![Phân bố support của các region trong official test (trung bình một tháng). Nguồn: `reports/hsb/t1_support_bins.csv`.](figures/fig_support_region.png){#fig-support-region width=80%}
+
+## Kiến trúc hệ thống {#sec-kien-truc}
+
+@fig-kien-truc mô tả kiến trúc của hệ thống. Do điều kiện tài nguyên, toàn bộ cụm Hadoop chạy trên một máy ảo Colab High-RAM (8 vCPU, khoảng 51 GiB RAM). Tuy vậy, cụm được cấu hình ở chế độ đa tiến trình: một NameNode, ba DataNode, một ResourceManager, ba NodeManager, Secondary NameNode và Job History Server, tổng cộng 10 daemon. HDFS dùng hệ số nhân bản 2 và block 128 MB. YARN quản lý 24 GB bộ nhớ và 6 vcore. Spark chạy ở chế độ client trên YARN với 2 executor, mỗi executor 2 core và 5 GB bộ nhớ. Cấu hình này không thay thế được một cụm nhiều máy thật. Nó vẫn buộc mọi job đi qua đúng các thành phần phân tán (đọc block qua DataNode, xin container từ YARN, shuffle qua mạng loopback), nên lỗi cấu hình hay giả định sai về dữ liệu cục bộ sẽ lộ ra như trên cụm thật. Khả năng chịu lỗi của cụm được kiểm tra bằng hai thí nghiệm, trình bày ở @sec-chiu-loi.
+
+![Kiến trúc hệ thống Big Data của đồ án.](figures/hinh_kien_truc.png){#fig-kien-truc width=72%}
+
+| Thành phần | Phiên bản | Vai trò trong đồ án |
+|:--|:--|:--|
+| HDFS | Hadoop 3.4.1 (Java 11) | Lưu raw, processed, features và count cube cho các job Spark/MR |
+| YARN | Hadoop 3.4.1 | Cấp phát container cho Spark executor và MapReduce task |
+| Spark / PySpark | 4.0.4 (Scala 2.13, Java 17) | ETL, gán lưới, chia tập, huấn luyện HSB (đếm), suy luận, đánh giá, bootstrap |
+| Hadoop MapReduce | 3.4.1 | Cài đặt đối chứng của job đếm, dùng cho so sánh đầu ra và benchmark |
+| Hive metastore | 2.3.10, Derby 10.16 | Catalog cho các bảng ngoài `baseline_2014_v1`, `hsb_v1`, `hsb_counts` |
+| Structured Streaming | Spark 4.0.4 | Cập nhật count cube tăng dần khi phát lại dữ liệu tháng 9 |
+| Google Drive | — | Lưu trữ bền: dữ liệu thô bất biến, artifact, manifest SHA-256 |
+
+: Các thành phần phần mềm (nguồn: `reports/environment_release.json`) {#tbl-thanh-phan}
+
+Một điểm cần nói rõ là vì sao Drive và HDFS cùng tồn tại. Máy ảo Colab bị thu hồi sau mỗi phiên làm việc, nên HDFS chỉ là nơi tính toán tạm thời. Mỗi phiên mới, một notebook khởi tạo (bootstrap) cài lại Hadoop và Spark, khởi động các daemon, rồi nạp lại dữ liệu từ Drive lên HDFS và kiểm tra mã băm của từng file trước khi cho phép chạy job. Nhờ vậy, mọi kết quả trong báo cáo đều đã được chạy lại trên nhiều máy ảo khác nhau. Ví dụ, bộ count cube của HSB được tạo ba lần trên ba máy ảo và cho cùng một checksum.
+
+@fig-quy-trinh tóm tắt toàn bộ quy trình xử lý. Phần trên cùng là bước chuẩn bị dữ liệu dùng chung. Từ đó quy trình tách thành hai nhánh: Baseline V2 huấn luyện các mô hình hồi quy logistic theo ô, còn HSB chọn cấu hình trên Dev, khóa protocol rồi tạo count cube. Phần dưới cùng là đánh giá theo protocol, đo hiệu năng và demo. Mỗi bước có một file nghiệm thu ghi lại các kiểm tra tự động, và chỉ được coi là xong khi mọi kiểm tra đều đạt.
+
+![Quy trình xử lý từ dữ liệu thô đến kết quả.](figures/hinh_quy_trinh.png){#fig-quy-trinh width=100%}
+
+### Vì sao chọn kiến trúc này {#sec-ly-do-kien-truc}
+
+@fig-kien-truc nên đọc từ trên xuống theo bốn lớp: lưu trữ bền (Google Drive), hạ tầng Hadoop (HDFS và YARN), công cụ xử lý (Spark, MapReduce, Hive) và các job của đồ án. Mỗi lớp được chọn vì một yêu cầu cụ thể. @tbl-ly-do-kien-truc ghi lại yêu cầu đó, vì sao không dùng phương án thay thế, và cái giá phải trả.
+
+| Thành phần | Yêu cầu cần đáp ứng | Vì sao không làm cách khác | Cái giá |
+|:--|:--|:--|:--|
+| Google Drive và Bootstrap | Máy ảo Colab bị thu hồi sau mỗi phiên | Chỉ dùng HDFS thì mất hết dữ liệu khi máy bị thu hồi | Mỗi phiên phải nạp lại dữ liệu và kiểm tra mã băm |
+| HDFS: 3 DataNode, 2 bản sao | Đọc song song theo block và thử được tình huống mất một node | Một DataNode thì không thử được. Ba bản sao trên cùng một đĩa chỉ tốn chỗ. Với ba node, mất một node vẫn còn hai node để nhân bản lại cho đủ | Tốn gấp đôi dung lượng |
+| YARN | Spark và MapReduce dùng chung một nơi cấp tài nguyên để so sánh được | Spark Standalone không chạy được MapReduce | Thêm thời gian xin container |
+| Spark: 2 executor, mỗi cái 2 core và 5 GB | Một engine cho cả ETL, huấn luyện, đánh giá và streaming | Một executor thì không có shuffle giữa các tiến trình và không thử được việc mất executor. Phần còn lại chừa cho driver và 10 daemon | Chưa dò cấu hình tối ưu |
+| MapReduce | Một cài đặt độc lập để kiểm tra kết quả của Spark, đồng thời là engine mà bài báo dùng | Chỉ có Spark thì không có gì để đối chiếu | Phải viết cùng một phép đếm hai lần |
+| Hive metastore (Derby) | Các job gọi dữ liệu bằng tên bảng, dùng chung một schema | Derby nhúng là đủ vì mỗi lúc chỉ có một phiên làm việc | Nhiều người dùng cùng lúc thì phải đổi sang MySQL hoặc PostgreSQL |
+
+: Lý do chọn từng thành phần trong kiến trúc {#tbl-ly-do-kien-truc tbl-colwidths="[19,26,35,20]"}
+
+Lý do quan trọng nhất nằm ở lớp dưới cùng của sơ đồ. Vì mô hình HSB chỉ là một bảng đếm, huấn luyện theo lô, cập nhật bằng Structured Streaming và tra cứu đều dùng chung bảng này, nên kiến trúc không cần thêm kho mô hình hay một bước huấn luyện riêng cho luồng. Với phương pháp của bài báo thì khác: hệ thống phải lưu 134,374 mô hình, nạp đúng mô hình của ô được hỏi (p95 khi lạnh là 6.3 giây), và huấn luyện lại khi có dữ liệu mới. Cụm được dựng từ giai đoạn tái lập bài báo, trước khi có HSB. Khi chuyển sang HSB, đồ án dùng lại nguyên cụm này và bỏ được phần kho mô hình, đó là lợi ích của đóng góp thứ ba ở @sec-dong-gop.
+
+Kiến trúc này cũng có giới hạn. Cả cụm nằm trên một máy ảo, nên hỏng máy là hỏng cả cụm, và các tiến trình phải chia nhau cùng một CPU và đĩa. Với dữ liệu đã rút gọn, chạy Spark trong một tiến trình với 8 core còn nhanh hơn chạy qua YARN với 4 core (14.6 so với 24.6 giây, @tbl-dieu-kien-do). Đồ án vẫn dùng YARN và HDFS cho kết quả chính vì mục tiêu là một pipeline chuyển được sang cụm nhiều máy mà không phải viết lại, không phải đạt thời gian ngắn nhất trên một máy.
+
+### Đối chiếu kết quả giữa Spark và MapReduce {#sec-doi-chieu-engine}
+
+Để kiểm tra rằng hai engine xử lý cho cùng một kết quả, đồ án cài cùng một phép tổng hợp, đếm pickup theo (tháng, region, dịch vụ), bằng cả Spark DataFrame và một chương trình MapReduce Java có Mapper, Combiner và Reducer. Hai chương trình đọc cùng snapshot Parquet trên HDFS. Phép nối ngoài toàn phần giữa hai đầu ra cho 508,403 khóa khớp hoàn toàn, không thiếu khóa nào và không lệch số đếm nào. Kiểm tra này cũng xác nhận rằng cách gán ô lưới trong Java và trong Spark là như nhau.
+
+## Vận hành Spark: phân vùng, shuffle và lệch dữ liệu {#sec-van-hanh-spark}
+
+Job quan trọng nhất của đồ án là phép đếm `groupBy(level, a, b, label).count()` dùng để huấn luyện HSB. Spark biên dịch câu lệnh này thành hai stage. Stage đầu đọc dữ liệu đầu vào theo từng block (mỗi block 128 MB của HDFS là một task) và thực hiện *gộp cục bộ*: mỗi task tự đếm theo khóa trên phần dữ liệu của mình, tương tự Combiner trong MapReduce. Kết quả đếm cục bộ được shuffle theo khóa sang stage thứ hai, nơi các số đếm cùng khóa được cộng lại. Đồ án đặt số partition sau shuffle là 101 cho mọi job nghiên cứu. Lý do là cụm chỉ có 4 core executor, nên vài chục đến hơn một trăm partition đủ để chia việc đều mà không tạo quá nhiều task nhỏ. Số này được giữ cố định để các phép đo thời gian so sánh được với nhau.
+
+Dữ liệu taxi lệch rất mạnh theo không gian. Đo trên count cube của tháng 4: ở mức 0 có 41,359 ô, ô đông nhất có 52,853 pickup trong khi trung vị chỉ là 4, và 1% số ô chiếm 36.4% số pickup. Ở mức 6 (khoảng 6.4 km), một ô duy nhất phủ Midtown chứa 4,948,378 trên tổng số 12,956,743 pickup, tức 38%. Nếu Spark shuffle nguyên các bản ghi thì partition chứa khóa này sẽ nặng gấp hàng trăm lần các partition khác. Nhờ gộp cục bộ, mỗi task ở stage đầu chỉ gửi đi một dòng cho mỗi khóa nó gặp, nên lượng dữ liệu shuffle tỷ lệ với số khóa (76,548 khóa cho cả 7 mức của tháng 4) chứ không tỷ lệ với số bản ghi. Vì vậy job đếm không cần các kỹ thuật xử lý lệch như salting. Phân tích này dựa trên kế hoạch thực thi chuẩn của Spark cho phép tổng hợp, kết hợp với phân bố khóa đo được. Đồ án không lưu lại số byte shuffle của từng stage nên không đưa ra con số đo trực tiếp.
+
+| Dữ liệu | Định dạng | Dung lượng |
+|:--|:--|--:|
+| Dữ liệu thô 129 file | CSV | 13.55 GB |
+| Dữ liệu đã làm sạch (snapshot) | Parquet | 16.65 GB |
+| Dữ liệu đã chia tập kèm đặc trưng ô | Parquet | 13.82 GB |
+| Dự đoán của V2 trên toàn bộ test | Parquet | 1.23 GB |
+| Mô hình V2 của 6 tháng (134,374 LR + 138,040 ô một lớp) | — | 88.3 MB |
+| Count cube HSB (14 nguồn × 3 cách chia thời gian × 7 mức) | Parquet | 137.8 MB |
+| Count cube HSB chỉ cho demo (tháng 8, không chia thời gian) | Parquet | 0.6 MB |
+| 24 micro-batch tháng 9 cho phần cập nhật luồng của demo | Parquet | 3.1 MB |
+
+: Dung lượng lưu trữ của các artifact chính (đo trên Drive ngày 14/12/2026) {#tbl-dung-luong}
+
+@tbl-dung-luong so sánh dung lượng lưu trữ. Snapshot sau làm sạch lớn hơn dữ liệu thô vì giữ thêm các cột kiểm tra chất lượng, mã định danh bản ghi và chuỗi thời gian gốc phục vụ đối soát. Phần mô hình thì ngược lại: toàn bộ count cube của mọi biến thể chỉ cỡ mô hình V2, và phần thực sự cần để phục vụ một tháng chỉ 0.6 MB.
+
+## Khả năng chịu lỗi của cụm {#sec-chiu-loi}
+
+Hai thí nghiệm chịu lỗi được chạy khi nghiệm thu hạ tầng. Trong thí nghiệm thứ nhất, tiến trình DataNode của worker 3 bị tắt trong khi HDFS đang chứa toàn bộ 129 file dữ liệu thô (163 block, mỗi block 2 bản sao). Worker này giữ 112 block của 97 file. NameNode phát hiện DataNode mất sau 40.6 giây (với chu kỳ kiểm tra heartbeat được hạ xuống 5 giây cho thí nghiệm). Trong lúc worker 3 ngừng, ba file thử thuộc ba dịch vụ vẫn đọc được bình thường trong khoảng 2 giây mỗi file và đúng mã băm, nhờ bản sao trên hai worker còn lại. HDFS tự nhân bản lại các block bị thiếu trong 399 giây, đưa số bản sao sống về đủ 326. Sau khi DataNode được khởi động lại (3 giây), cả 129 file đều được kiểm tra lại mã băm SHA-256 và khớp.
+
+Thí nghiệm thứ hai giết tiến trình JVM của một Spark executor trên YARN khi nó đang chạy task. YARN báo container thoát với mã 137, Spark đánh dấu task thất bại vì mất executor rồi chạy lại task đó trên executor khác. Job vẫn hoàn thành đủ 24 partition, và tổng kiểm tra của đầu ra (240,000 bản ghi, tổng 28,799,880,000) đúng bằng giá trị kỳ vọng. Cả hai thí nghiệm đều chạy trên một máy vật lý, nên chúng chứng minh cơ chế phục hồi ở mức tiến trình chứ không chứng minh khả năng chịu được việc mất cả một máy.
+
+## Phân tích mô tả {#sec-phan-tich-mo-ta}
+
+@fig-chuyen-theo-thang cho thấy tổng số chuyến mỗi tháng dao động quanh 15–16.5 triệu, trong đó taxi vàng chiếm áp đảo với 84.6–88.4%. Uber là dịch vụ duy nhất tăng đều: từ 3.49% số chuyến trong tháng 4 lên 6.63% trong tháng 9, tức gần gấp đôi chỉ trong nửa năm. Taxi xanh giữ khoảng 8–9%. Mức trung bình mỗi tháng trên dữ liệu đã làm sạch là 13.40 triệu chuyến taxi vàng, 1.34 triệu taxi xanh và 0.76 triệu Uber, cùng bậc độ lớn với các con số 14, 1.2 và 0.7 triệu mà bài báo gốc nêu.
+
+![Số chuyến được chấp nhận theo tháng và dịch vụ, kèm tỷ phần Uber. Nguồn: `reports/task9a_data/monthly_pickups.csv`.](figures/fig_chuyen_theo_thang.png){#fig-chuyen-theo-thang width=85%}
+
+Sự mất cân bằng lớp ở cấp chuyến đi không phản ánh đúng bức tranh ở cấp không gian. Taxi vàng chiếm 92.65% số chuyến ở Manhattan nhưng chỉ 7.61% ở Bronx, nơi taxi xanh chiếm 88.10%. Ở Brooklyn, taxi xanh dẫn đầu với 51.36%, và Uber chiếm 11.37%. @fig-dich-vu-chiem-uu-the đếm số region theo dịch vụ chiếm ưu thế: số region mà taxi xanh chiếm ưu thế xấp xỉ số region của taxi vàng, và có hàng nghìn region do Uber chiếm ưu thế. Do đó, một mô hình luôn đoán "yellow" có thể đạt pickup accuracy trên 86% nhưng MRA chỉ khoảng 40%. Đó là lý do bài toán dùng MRA làm thước đo chính.
+
+![Số region theo dịch vụ chiếm ưu thế trong từng tháng. Nguồn: `reports/task9a_data/regional_dominance.csv`.](figures/fig_dich_vu_chiem_uu_the.png){#fig-dich-vu-chiem-uu-the width=85%}
+
+@fig-heatmap tái tạo các heatmap mật độ đón khách ở Manhattan như hình 5–6 của bài báo, dùng thang log để thấy được cả Uber, cho taxi vàng và Uber vào hai ngày thứ Ba (15/4 và 16/9/2014). Bài báo không nêu ngày cụ thể nên đồ án chọn hai ngày làm việc cùng thứ trong tuần để so sánh công bằng. Bốn ô dùng chung khung tọa độ và một thang màu. Trên thang tuyến tính (bản gốc của task này), Uber gần như không nhìn thấy được. Taxi vàng tập trung dày đặc ở Midtown, với 439,441 lượt đón trong Manhattan vào ngày 15/4 và 409,846 lượt vào ngày 16/9. Uber chỉ có 17,334 lượt ngày 15/4. Dù vậy, con số này tăng lên 28,853 vào ngày 16/9, tức thêm khoảng 66% sau năm tháng, trong khi taxi vàng giảm khoảng 7%. Hình này minh họa rõ hai đặc điểm mà mô hình phải đối mặt: lớp Uber rất nhỏ so với taxi vàng ở trung tâm, và cơ cấu dịch vụ thay đổi theo thời gian.
+
+![Heatmap mật độ đón khách tại Manhattan, taxi vàng và Uber, ngày 15/04 và 16/09/2014, thang màu log chung cho cả bốn ô (tái tạo hình 5–6 của bài báo gốc).](figures/t9a_08_manhattan_heatmaps_log.png){#fig-heatmap width=70%}

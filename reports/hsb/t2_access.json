@@ -1,0 +1,18 @@
+{
+ "status": "COMPLETED",
+ "started_utc": "2026-12-13T12:06:17.580534+00:00",
+ "lock_sha256": "73b907af23dbff366e4d33dd57b7ddd3dfc8fa45eb2a9ec1b486271c26409bb5",
+ "predictions_sha256": "d3bd4065dd8d0b7af48b550dd9e06435f506735b573cb01003238fa5d823a449",
+ "previous_attempt": {
+  "status": "FAILED",
+  "started_utc": "2026-12-13T12:04:08.064582+00:00",
+  "lock_sha256": "9133e65c82f378d1fc0d6a363fc3ccf4c397f14301f5af8cce64f70b024f9825",
+  "predictions_sha256": "d3bd4065dd8d0b7af48b550dd9e06435f506735b573cb01003238fa5d823a449",
+  "previous_attempt": null,
+  "failed_utc": "2026-12-13T12:05:25.637678+00:00",
+  "error": "RuntimeError('Submit process exit code: 1')",
+  "traceback": "Traceback (most recent call last):\n  File \"/content/drive/MyDrive/taxi-bigdata/src/hsb/hsb_c_evaluate.py\", line 211, in main\n    res = submit(f\"{R}/src/hsb/hsb_c_eval_join.py\",\n                 [cfg[\"hsb_v1\"], cfg[\"preds_hdfs\"], cfg[\"joined_hdfs\"], f\"{rep}/c_label_join.json\"], \"hsb_c_eval_join\")\n  File \"/tmp/ipykernel_1618/336079426.py\", line 7, in <lambda>\n    OUT = ev.main(submit=lambda script, args, name: BOOTSTRAP.submit(script, args=args, hive=True, name=name, timeout=7200),\n                                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/taxi_bootstrap_v2_candidate/src/bootstrap.py\", line 192, in submit\n    result=n['run_benchmark_command'](cmd,n['SPARK_ENV_V2'],log,monitor,name,timeout=timeout)\n  File \"/content/taxi_bootstrap_v2_candidate/src/_bootstrap_supervisor.py\", line 149, in run_benchmark_command\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Submit process exit code: 1\n"
+ },
+ "completed_utc": "2026-12-13T12:14:26.721681+00:00",
+ "results_sha256": "dc87c38c6780a7bdd4373229e349512d4bd3660b04dc06e9b5580672847f8c56"
+}

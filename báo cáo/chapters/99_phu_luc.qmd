@@ -1,0 +1,54 @@
+# Phụ lục {.appendix .unnumbered}
+
+## A. Protocol đánh giá đã khóa và các deviation {.unnumbered}
+
+Protocol đầy đủ nằm ở `docs/hsb_protocol.md` (phiên bản 1.1, SHA-256 `56bc8d3dc514c276…`). File khóa `configs/hsb_protocol_lock.json` có SHA-256 `73b907af23dbff366e4d33dd57b7ddd3dfc8fa45eb2a9ec1b486271c26409bb5`. File này ghi mã băm của protocol, của 8 file mã nguồn HSB (tạo dữ liệu, đếm, suy luận, đánh giá), của mã nguồn baseline và của hai bảng chọn cấu hình ở Dev, cùng mã băm của dữ liệu đã chia tập và các dự đoán V2. Ngày 14/12/2026, cả 12 mã băm trong file khóa đều được kiểm tra lại và khớp với file trên Drive.
+
+| Mã | Nội dung | Ảnh hưởng |
+|:--|:--|:--|
+| D1 | Notebook khởi tạo bỏ dòng mount Drive (mount từ dòng lệnh) | Không |
+| D2 | Lần tạo dữ liệu HSB đầu dùng múi giờ UTC, bị hủy và chạy lại | Không |
+| D3 | Validation tháng 9 đã góp vào chọn cấu hình; chọn lại trên tháng 4–8 (cùng kết quả), T2 chấm trên fit tháng 9 | Không |
+| D4 | Khoảng tin cậy ở Dev tính theo region, không tính lại theo khối | Không (Dev chỉ để chọn) |
+| D5 | Mẫu 5 triệu dòng của A8 thay đổi giữa hai lần trích, lệch 0.058 điểm | Không với H1 |
+| D6 | Lần chấm đầu lỗi kiểu dữ liệu Parquet trước khi đọc nhãn; sửa và khóa lại | Không |
+| D7 | MapReduce chạy 1 lần mỗi mức dữ liệu thay vì 3 | Không |
+| D8 | Máy ảo treo, tạo máy mới và chạy lại; checksum giống hệt | Không |
+
+: Các deviation so với protocol (nguồn: `reports/hsb/deviations.md`, sha `6051d8d8…`) {#tbl-deviation tbl-colwidths="[8,72,20]"}
+
+## B. Manifest artifact và hướng dẫn tái lập {.unnumbered}
+
+File `reports/hsb/SHA256SUMS.txt` liệt kê mã băm của 133 file (ngày 14/12/2026): mã nguồn HSB, protocol, file khóa, cấu hình và mã nguồn baseline, toàn bộ báo cáo kết quả, các phân tích bổ sung và log benchmark. Lệnh `sha256sum -c reports/hsb/SHA256SUMS.txt` chạy ở thư mục gốc dự án trên Drive phải trả về OK cho mọi dòng. Bảng dưới đây liệt kê các artifact mà số liệu trong báo cáo được lấy trực tiếp.
+
+| Artifact | SHA-256 (12 ký tự đầu) | Dùng ở |
+|:--|:--|:--|
+| `c_results.json` | `dc87c38c6780` | Kết quả T1/T2, Holm, phân rã |
+| `t1_metrics.json` | `7b38c0f7c758` | Chỉ số chi tiết T1 |
+| `t2_metrics.json` | `e9801e6d3bb4` | Chỉ số chi tiết T2 |
+| `d_benchmarks.json` | `8a2f58a0a077` | Benchmark |
+| `ablation_validation.json` | `f986014cbc22` | Ablation trên Dev |
+| `dev_selection_report.json` | `5eb50fde455f` | Chọn cấu hình |
+| `e_extra.json` | `01480a854a45` | Dung lượng, thí nghiệm Uber |
+| `t1_strata_borough.csv` | `a8da03c5bb9c` | Phân tầng theo borough |
+| `t1_strata_lvl.csv` | `e01dc8dff50f` | Phân tầng theo mức back-off |
+| `src/hsb/hsb_core.py` | `6d4f05472877` | Cài đặt HSB, bootstrap |
+
+: Các artifact chính (thư mục `reports/hsb/` trừ dòng cuối) và mã băm. Count cube (138 MB) có danh sách mã băm riêng `models/hsb/hsb_counts_SHA256SUMS.txt` {#tbl-artifact tbl-colwidths="[38,24,38]"}
+
+Để tái lập từ đầu: (1) tạo máy ảo Colab High-RAM và mount Drive; (2) chạy notebook `notebooks/00_bootstrap_environment.ipynb` để cài Hadoop/Spark, khởi động 10 daemon và nạp dữ liệu từ Drive lên HDFS kèm kiểm tra mã băm; (3) chạy `src/hsb/hsb_b2_dataset.py` để tạo `hsb_v1` và `hsb_b3_counts.py` để tạo count cube, rồi so checksum với `b3_counts_checks.json`; (4) chạy các script `hsb_c_*` theo thứ tự infer records → infer models → eval join → evaluate, trong đó script cuối kiểm tra file khóa trước khi tính; (5) chạy `src/hsb/hsb_d_run.py` cho benchmark. Các hình trong báo cáo được sinh bằng `report/scripts/make_figures.py` chỉ từ các artifact trên.
+
+## C. Cấu hình môi trường {.unnumbered}
+
+| Hạng mục | Giá trị |
+|:--|:--|
+| Máy ảo | Colab High-RAM CPU, Intel Xeon 2.20 GHz, 8 vCPU, 50.99 GiB RAM, Linux 6.6 |
+| Python | 3.13 |
+| Hadoop | 3.4.1 (Java 11): 1 NameNode, 3 DataNode, 1 ResourceManager, 3 NodeManager, Secondary NameNode, Job History Server |
+| HDFS | Replication 2, block 128 MB |
+| YARN | 24,576 MB, 6 vcore |
+| Spark | 4.0.4 (Scala 2.13.16, Java 17), YARN client mode, 2 executor × 2 core × 5 GB (+1 GB overhead), driver 3 GB, 101 shuffle partition |
+| Hive | 2.3.10, metastore Derby 10.16.1.1 nhúng, qua Spark SQL |
+| HSB | α = 8, K = 6; không có thành phần ngẫu nhiên; seed 2026 chỉ dùng cho chia tập và bootstrap |
+
+: Cấu hình môi trường (nguồn: `reports/environment_release.json`, `reports/hsb/env_manifest.json`) {#tbl-moi-truong}

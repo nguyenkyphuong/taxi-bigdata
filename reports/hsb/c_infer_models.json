@@ -1,0 +1,112 @@
+{
+ "task": "C stage a2 (label-free)",
+ "lightgbm": "4.6.0",
+ "parts": {
+  "T1_2014-04": {
+   "rows": 3236290,
+   "seconds": 183.7,
+   "a8": {
+    "best_iter": 100,
+    "valA_mra": 73.88097056683182,
+    "fit_rows": 10365242
+   }
+  },
+  "T1_2014-05": {
+   "rows": 3298592,
+   "seconds": 225.5,
+   "a8": {
+    "best_iter": 242,
+    "valA_mra": 73.16374430620229,
+    "fit_rows": 10556198
+   }
+  },
+  "T1_2014-06": {
+   "rows": 3090637,
+   "seconds": 274.6,
+   "a8": {
+    "best_iter": 407,
+    "valA_mra": 72.45012874812947,
+    "fit_rows": 9885911
+   }
+  },
+  "T1_2014-07": {
+   "rows": 2963096,
+   "seconds": 125.6,
+   "a8": {
+    "best_iter": 115,
+    "valA_mra": 70.51505163447973,
+    "fit_rows": 9487391
+   }
+  },
+  "T1_2014-08": {
+   "rows": 2906615,
+   "seconds": 158.7,
+   "a8": {
+    "best_iter": 96,
+    "valA_mra": 70.26815415257953,
+    "fit_rows": 9297788
+   }
+  },
+  "T1_2014-09": {
+   "rows": 3101873,
+   "seconds": 134.8,
+   "a8": {
+    "best_iter": 95,
+    "valA_mra": 70.2435566354897,
+    "fit_rows": 9922015
+   }
+  },
+  "T2_2014-09": {
+   "rows": 12397980,
+   "seconds": 25.8
+  }
+ },
+ "a8_reproduction": {
+  "valA_mean_mra": 71.75360100728543,
+  "dev_value": 71.8122794541814,
+  "abs_diff_pp": 0.058678446895967795,
+  "pass_le_0.05pp": false,
+  "per_month": {
+   "2014-04": {
+    "best_iter": 100,
+    "valA_mra": 73.88097056683182,
+    "fit_rows": 10365242
+   },
+   "2014-05": {
+    "best_iter": 242,
+    "valA_mra": 73.16374430620229,
+    "fit_rows": 10556198
+   },
+   "2014-06": {
+    "best_iter": 407,
+    "valA_mra": 72.45012874812947,
+    "fit_rows": 9885911
+   },
+   "2014-07": {
+    "best_iter": 115,
+    "valA_mra": 70.51505163447973,
+    "fit_rows": 9487391
+   },
+   "2014-08": {
+    "best_iter": 96,
+    "valA_mra": 70.26815415257953,
+    "fit_rows": 9297788
+   },
+   "2014-09": {
+    "best_iter": 95,
+    "valA_mra": 70.2435566354897,
+    "fit_rows": 9922015
+   }
+  }
+ },
+ "files_sha256": {
+  "T1_2014-04.parquet": "6701e1b5e6e3231835c8dda4f5a4b82de9136475cc626dd913a6d7664b36dd43",
+  "T1_2014-05.parquet": "05b0dc4bd9e5081ef159f2f20133d9f579a5ea9dc96a8f039bfe5dcd9bbcd59d",
+  "T1_2014-06.parquet": "c2952cd266a631b1dc453935e17452c7f028879b44805d68f0e0371a3e63d3c8",
+  "T1_2014-07.parquet": "35f2105e8ebb4e995d3980bb44a7685ec8647c3204e3aeae086fb11e77c78fd8",
+  "T1_2014-08.parquet": "8f84848ddfb4e37aa3c04882ebc2fe88df1f66343144aeb39f9b6dcb5f23f527",
+  "T1_2014-09.parquet": "0f9bac6f27dc4c446cadaf6cdd9dabe3dc0f7b7be557ab13dc7dd26fc5af4ac5",
+  "T2_2014-09.parquet": "c827fd11a351c53b68d195911a5a5ee552c257f79992a609cc9310da7c6c397b"
+ },
+ "elapsed_s": 1149.1
+}

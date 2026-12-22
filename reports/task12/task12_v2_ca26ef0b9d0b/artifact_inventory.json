@@ -1,0 +1,146 @@
+[
+  {
+    "path": "data/features/paper_lr_b5b681361c83_predictions",
+    "status": "COMMITTED",
+    "fingerprint": "f285e884c5d72fefe4c79979725f741f802fd71de3bff697d3335b2c0f55d31f",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "data/features/task10",
+    "status": "COMMITTED",
+    "fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+    "disposition": "REQUIRED_FOR_V2"
+  },
+  {
+    "path": "data/features/task11_24281c6d8b5a_predictions",
+    "status": "COMMITTED",
+    "fingerprint": "4df2bb7cf7117dcf3957f96497f4c8d7ee96c40390502e10fee0600dc837881b",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "data/features/task11_v2_32f6340a068f_predictions",
+    "status": "COMMITTED",
+    "fingerprint": "167996d0dd0214bc31e93c18d815f30ece035e63a868339af7a3bcef6f8a4ea5",
+    "disposition": "REQUIRED_FOR_V2"
+  },
+  {
+    "path": "data/features/task9",
+    "status": "COMMITTED",
+    "fingerprint": "c8685df4eed92b3e0b4f7611506a6a568fd15e7c318a77a778732291efe1da31",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "data/features/task9a",
+    "status": "COMMITTED",
+    "fingerprint": "360103973d3e49b1f76a8cadcc5a30f1a65ffb1a4a2b1f44250e3860805809d7",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/paper_lr_b5b681361c83_2014_04",
+    "status": "COMMITTED",
+    "fingerprint": "f508dacf9827af6a04699c10f4e5e336d4f012e614647a1e35bc9df1e8cac9f2",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/paper_lr_b5b681361c83_2014_05",
+    "status": "COMMITTED",
+    "fingerprint": "8d0cf2476f604d5a2a4f92192fa1bc179fcbf453a3b2ec6ec4cb9dac865733c4",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/paper_lr_b5b681361c83_2014_06",
+    "status": "COMMITTED",
+    "fingerprint": "9aafe3a0c23dad7af24efc8727108b58e3fa5124ea0f026ba329c22d75d4c8bd",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/paper_lr_b5b681361c83_2014_07",
+    "status": "COMMITTED",
+    "fingerprint": "cf3191ee777837c5ff9dd306a5c2d1c034fe1a130026c1651409cebd051b3887",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/paper_lr_b5b681361c83_2014_08",
+    "status": "COMMITTED",
+    "fingerprint": "b22d996235d011278d0e6f8a0172af1826f73a283d7875e5eb21a9a196c50d40",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/paper_lr_b5b681361c83_2014_09",
+    "status": "COMMITTED",
+    "fingerprint": "9e482a17ce30f9c6db13d6a2bc8d4fa6709ed88e19df4d49816ea87fc0096003",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/task11_24281c6d8b5a_2014_04",
+    "status": "COMMITTED",
+    "fingerprint": "8fae32d7a35f6c14c0539399e40bca703c09f8aa7462e537a63b6bc5621a6573",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/task11_24281c6d8b5a_2014_05",
+    "status": "COMMITTED",
+    "fingerprint": "7480d46f0509385e478561547c5ad6250b1f7c08bb8f048ed864bcf161b38e7b",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/task11_24281c6d8b5a_2014_06",
+    "status": "COMMITTED",
+    "fingerprint": "a9cf00003a0b9c7513c2885bd7fc4d7a815f591711d64ef242628b18407d90bf",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/task11_24281c6d8b5a_2014_07",
+    "status": "COMMITTED",
+    "fingerprint": "9e3c320439cdce03e2017a2c27a5b19e11dc2bdc25c0aeabe4d94f38ea2395e1",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/task11_24281c6d8b5a_2014_08",
+    "status": "COMMITTED",
+    "fingerprint": "b655e4769295780319251c5f018db13766ec8d0c3c53b6bdf48598e3210fb69e",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/task11_24281c6d8b5a_2014_09",
+    "status": "COMMITTED",
+    "fingerprint": "13f59fa8eee11ada53b69f0990fd36073d966bf0b02a11e99c46b213b13e5bdc",
+    "disposition": "RETAIN_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "path": "models/task11_v2_32f6340a068f_2014_04",
+    "status": "COMMITTED",
+    "fingerprint": "cbd5833db697e307b4edb3baa6d4d93fc5d8b2acce2f9353ef3002e1b1e86f88",
+    "disposition": "REQUIRED_FOR_V2"
+  },
+  {
+    "path": "models/task11_v2_32f6340a068f_2014_05",
+    "status": "COMMITTED",
+    "fingerprint": "1918e928faec711c2d193a22f842cac5b41ea1fbc4d2bba6d54d88381dadf8fe",
+    "disposition": "REQUIRED_FOR_V2"
+  },
+  {
+    "path": "models/task11_v2_32f6340a068f_2014_06",
+    "status": "COMMITTED",
+    "fingerprint": "335ee44cab8167f59624762d22592ec03b536bbb530c353812465be2504ca50e",
+    "disposition": "REQUIRED_FOR_V2"
+  },
+  {
+    "path": "models/task11_v2_32f6340a068f_2014_07",
+    "status": "COMMITTED",
+    "fingerprint": "b4d79914ed277a74b4cd7b2dbc24dc6e6f2e538691983df8f829244db3f1104d",
+    "disposition": "REQUIRED_FOR_V2"
+  },
+  {
+    "path": "models/task11_v2_32f6340a068f_2014_08",
+    "status": "COMMITTED",
+    "fingerprint": "efece4b1519c70604c779a16259bc78c566828010021187c4fd811134c6950db",
+    "disposition": "REQUIRED_FOR_V2"
+  },
+  {
+    "path": "models/task11_v2_32f6340a068f_2014_09",
+    "status": "COMMITTED",
+    "fingerprint": "c1af30f8086fbe750411928fefbe064a81e5fecc23c2b037be0725e54acdb380",
+    "disposition": "REQUIRED_FOR_V2"
+  }
+]

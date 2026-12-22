@@ -1,0 +1,14 @@
+# Deviations — HSB protocol (docs/hsb_protocol.md)
+
+Quy tắc: protocol v1.1 §10.7. Mỗi dòng: thời gian, mục §, loại (nhỏ/lớn), mô tả, lý do, đã thấy kết quả T1/T2 chưa.
+
+| # | Thời gian (UTC+7) | § | Loại | Mô tả | Lý do | Đã thấy T1/T2? |
+|---|---|---|---|---|---|---|
+| D1 | 2026-12-13 | §2 (B0) | nhỏ | Notebook bootstrap chạy với dòng `drive.mount()` bị bỏ (Drive được mount từ CLI) | `drive.mount()` trong kernel treo khi không có trình duyệt | Không |
+| D2 | 2026-12-13 | §2 (B2) | nhỏ | Lần chạy B2 đầu với session timezone UTC bị hủy; chạy lại với America/New_York | Kiểm tra giờ thô thất bại 100% (giờ lệch +4 h); quy tắc đã có trong §2 | Không |
+| D3 | 2026-12-13 | §7.2, §4.1 | lớn → xử lý bằng amendment v1.1 | val-A tháng 9 góp vào chọn cấu hình 6 tháng trong khi T2 (v1.0) chấm trên train tháng 9 | Phát hiện bởi review độc lập; chọn lại trên tháng 4–8 cho cùng cấu hình; T2 chính chuyển sang fit tháng 9 | Không |
+| D4 | 2026-12-13 | §6.1 | nhỏ | CI Dev (B4/B5) tính bằng bootstrap theo region (v1.0); sẽ tính lại bằng block bootstrap v1.1 để báo cáo | Thống nhất phương pháp | Không |
+| D5 | 2026-12-13 | §8 (A8 reproduction) | nhỏ (chỉ A8, exploratory) | Kiểm tra tái lập A8 thất bại: mean val-A 71.754 vs Dev 71.812 (lệch 0.058 > 0.05 pp); từng tháng lệch tới 0.42 pp, best_iter khác | Thứ tự dòng của Spark extract (`repartition`) không tất định → `rng.choice` 5M lấy mẫu khác; LightGBM tất định nhưng dữ liệu huấn luyện khác. A8 T1/T2 được báo cáo với ghi chú biến thiên do lấy mẫu (~±0.1 pp trên trung bình); không ảnh hưởng H1 (A3 tất định) | Không (ghi trước evaluation) |
+| D6 | 2026-12-13 | §10.4b–5 (evaluation attempt 1) | nhỏ (kỹ thuật) | Lần evaluation 1 FAILED ngay khi Spark đọc bảng dự đoán (`parquetColumnDataTypeMismatch`: `train_subset` kiểu null ở file T1, string ở T2). Không có nhãn nào được join, không metric nào được tính/in. Sửa `hsb_c_eval_join.py` (đọc T1/T2 riêng, ép kiểu, unionByName); lock được phát hành lại với SHA mới, lock cũ lưu `configs/archive/hsb_protocol_lock_attempt1.json` | Lỗi schema, không liên quan kết quả | Không |
+| D7 | 2026-12-14 | §11 (D, MR vs Spark) | nhỏ (benchmark) | MapReduce (Hadoop Streaming) chỉ chạy 1 lần/điểm dữ liệu (25/50/75/100 %) thay vì 3 lần; Spark giữ 3 lần + warm-up. Thêm 1 lần MR probe 25 % (350 s) trước kế hoạch | MR 25 % = 350 s → 3 lần × 4 điểm ≈ 2.7 h compute; MR chậm hơn Spark nhiều bậc nên 1 lần đủ cho kết luận so sánh; IQR MR = 0 (không có biến thiên) được ghi rõ | Không |
+| D8 | 2026-12-14 | §11 (D, hạ tầng) | nhỏ (kỹ thuật) | VM3 đầu bị treo kernel (mất kết nối CLI); tạo VM mới, bootstrap + B2/B3 lại (PASS, cube checksum giống hệt). Job D chạy trong thread nền của kernel ghi log ra file. Sửa `hsb_d_run.py`: không glob toàn ổ (/ gồm Drive FUSE), lệnh cluster dùng timeout 7200 s thay vì 120 s | Lỗi hạ tầng, không ảnh hưởng số liệu | Không |

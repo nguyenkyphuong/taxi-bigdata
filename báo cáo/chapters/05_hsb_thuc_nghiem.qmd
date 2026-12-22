@@ -1,0 +1,247 @@
+# Phương pháp HSB và thực nghiệm {#sec-hsb}
+
+## Động cơ: điểm nghẽn có bằng chứng {#sec-dong-co}
+
+Chương trước cho thấy thay bộ phân lớp bên trong mỗi ô gần như không đem lại gì, vì tọa độ trong phạm vi 100 m hầu như không chứa thêm thông tin về dịch vụ. Phần sai số lớn nằm ở chỗ khác: trung bình sáu tháng có 13.35% số region trong test không có một pickup nào trong train. Với những ô như vậy, V2 hoặc trả `UNKNOWN`, hoặc dựa vào vài điểm dữ liệu rất nhiễu. Trên validation tháng 4, 33.2% số region có dưới 5 pickup trong tập fit. Trong khi đó, xung quanh mỗi ô thưa thường có các ô lân cận nhiều dữ liệu, và cơ cấu dịch vụ thay đổi khá mượt theo không gian: một con phố ở Brooklyn mà taxi xanh chiếm ưu thế thì các phố bên cạnh nhiều khả năng cũng vậy. Nếu ô thưa được "mượn" thông tin từ vùng rộng hơn chứa nó, phần lớn sai số này có thể được sửa.
+
+Trước khi chọn hướng này, đồ án chạy một thí nghiệm khả thi nhỏ trên tháng 4. Thí nghiệm chỉ dùng tập fit để ước lượng và tập validation để chấm, không chạm tới test. Dự đoán nhãn đa số theo ô (xấp xỉ V2) đạt MRA 65.36%. Phiên bản HSB đầu tiên đạt 72.20%, tức tăng 6.84 điểm. Phân rã theo support cho thấy 4.63 điểm đến từ các ô không có dữ liệu fit, 2.15 điểm từ các ô có 1–49 pickup và gần như không có thay đổi ở các ô dày. Thí nghiệm cũng thử thêm khung giờ trong ngày nhưng MRA không tăng (71.99% so với 72.20%), chỉ có log loss và Brier tốt lên một chút. Kết quả này khớp với cơ chế đã giả thuyết và là căn cứ để chọn HSB làm hướng chính. Các hướng khác như đổi sang Random Forest/XGBoost, chuyển lưới sang H3 hay thêm feature thời gian được giữ lại làm thí nghiệm đối chứng (ablation) chứ không làm hướng chính.
+
+## Mô hình Hierarchical Spatial Back-off {#sec-mo-hinh-hsb}
+
+HSB xây dựng một cây quadtree thẳng hàng với lưới của V2. Với ô gốc $g_0 = (g_i, g_j)$, ô cha ở mức $k$ là $g_k = (\lfloor g_i / 2^k \rfloor, \lfloor g_j / 2^k \rfloor)$, tức gộp $2^k \times 2^k$ ô gốc. Với $K = 6$, các mức có kích thước từ khoảng 100 m (mức 0, trùng region của V2) đến khoảng 6.4 km (mức 6). Trong mã nguồn, phép chia này viết bằng phép dịch bit `gi >> k`, và với số nguyên thì dịch phải $k$ bit đúng bằng $\lfloor g_i / 2^k \rfloor$, kể cả khi số âm. Điểm cần cẩn thận là kinh độ ở New York âm (khoảng −74°, tức $g_j \approx -74000$). Lệnh `CAST(gj / 8 AS INT)` trong SQL làm tròn về phía 0 chứ không làm tròn xuống, nên nếu dùng nó thì ô cha tính trong Spark SQL sẽ lệch một ô so với ô cha tính bằng Python. Protocol vì vậy ghi rõ phải dùng phép floor, và có kiểm tra tự động rằng mọi cài đặt cho cùng ô cha.
+
+Gọi $n_c(g_k)$ là số pickup của dịch vụ $c$ trong ô $g_k$, đếm trên dữ liệu train. Ước lượng đi từ thô tới mịn: bắt đầu từ prior toàn cục có làm mượt Laplace $p_{K+1}(c) = (N_c + 1)/(N + 3)$, rồi ở mỗi mức dùng ước lượng của mức cha làm tiên nghiệm Dirichlet cho mức con:
+$$
+p_k(c \mid g) = \frac{n_c(g_k) + \alpha \, p_{k+1}(c \mid g)}{n(g_k) + \alpha}, \qquad k = K, K-1, \dots, 0.
+$$ {#eq-hsb}
+
+Dự đoán là $\hat y = \arg\max_c p_0(c \mid g)$. Nếu hai lớp có xác suất bằng nhau tuyệt đối thì kết quả là `TIE` và bị tính là sai như V2. @eq-hsb có thể hiểu đơn giản như sau. Ở một ô Midtown với hàng chục nghìn pickup, $n(g_0) \gg \alpha$ nên $p_0$ gần như bằng tần suất quan sát của chính ô đó. Ở một ô chỉ có 2 pickup, tần suất quan sát chỉ được trọng số $2/(2+8) = 20\%$, còn 80% đến từ ước lượng của ô cha. Ở một ô chưa từng có pickup, $n(g_0) = 0$ nên $p_0$ bằng nguyên ước lượng của ô cha. Quá trình này lặp lại cho tới mức có dữ liệu. Vì vậy HSB không bao giờ trả `UNKNOWN`. Hằng số $\alpha$ được hiểu là "số pickup giả" mà ô cha đóng góp: với $\alpha = 8$, một ô phải có đúng 8 pickup thật thì tần suất của nó mới có trọng số ngang với ô cha (50/50).
+
+![Cơ chế back-off phân cấp của HSB: quadtree thẳng hàng lưới V2 (trái) và chuỗi ước lượng từ prior toàn cục xuống ô 100 m (phải).](figures/fig_hsb_backoff.png){#fig-hsb-backoff width=100%}
+
+Điểm làm HSB hợp với nền tảng Big Data là việc huấn luyện chỉ là phép đếm. Toàn bộ "mô hình" là bảng $n_c(g_k)$ cho 7 mức, được tính bằng một job Spark `groupBy(level, a, b, label).count()` trên toàn bộ dữ liệu, ghi ra Parquet và khai báo thành bảng Hive `hsb_counts`. Các số đếm này là thống kê đủ (sufficient statistics) và cộng được với nhau: gộp hai tháng chỉ là cộng hai bảng, cập nhật khi có dữ liệu mới chỉ là cộng thêm số đếm của phần mới. Đây là điều kiện để cập nhật bằng Structured Streaming ở @sec-benchmark. Bên cạnh nhãn, mỗi dự đoán còn kèm phân phối $p_0(\cdot)$, support $n(g_0)$ và mức back-off chi phối (mức mịn nhất có $n(g_k) \ge \alpha$), nên người dùng biết dự đoán dựa trên bao nhiêu dữ liệu và ở phạm vi nào.
+
+@tbl-ke-thua tách phần kế thừa khỏi phần đồ án làm, kèm mức đóng góp đo được của từng thành phần trên Dev (@sec-ablation).
+
+| Thành phần của HSB | Đã có sẵn | Phần của đồ án | Tác dụng đo được (MRA, Dev) |
+|:--|:--|:--|:--|
+| Làm mượt Dirichlet | Mô hình phân cấp Bayes [@gelman2013bayesian] | Dùng cho ô lưới thay cho một mô hình LR mỗi ô | +5.04 điểm so với nhãn đa số của ô |
+| Back-off nhiều mức | Katz [@katz1987estimation], Micci-Barreca [@micci2001preprocessing] | Đi từ 6.4 km xuống 100 m, mức nào cũng góp phần theo lượng dữ liệu | Thêm +2.78 điểm |
+| Quadtree | Samet [@samet1984quadtree] | Căn thẳng hàng với lưới 0.001° của bài báo, đúng cả với kinh độ âm | Hơn cây H3 không thẳng hàng 1.83 điểm |
+| Phép đếm phân tán | `groupBy` của Spark | Đếm cả 7 mức trong một job, cộng dồn được khi có dữ liệu mới | Không đổi độ chính xác, huấn luyện nhanh hơn khoảng 70 lần |
+
+: Phần kế thừa và phần của đồ án trong HSB (nguồn: `reports/hsb/ablation_validation.md`, `d_benchmarks.json`) {#tbl-ke-thua tbl-colwidths="[18,26,32,24]"}
+
+Đồ án có hai cài đặt độc lập của cùng công thức: một bằng Spark SQL (dùng cho kết quả chính thức) và một bằng NumPy (dùng để đối chiếu). Trên tập kiểm tra, hai cài đặt cho kết quả trùng tuyệt đối ở 24,352 ô, chênh lệch xác suất bằng 0. Bộ count cube được tạo lại trên ba máy ảo khác nhau và cho cùng một checksum `25035861589543006299337`, cho thấy kết quả không phụ thuộc vào thứ tự xử lý của Spark.
+
+## Protocol đánh giá {#sec-protocol}
+
+Vì official test đã bị quan sát nhiều lần trong giai đoạn tái lập, cách duy nhất để kết quả trên test còn đáng tin là quyết định mọi thứ trước khi nhìn vào nó. Protocol của đồ án được viết thành văn bản (`docs/hsb_protocol.md`, phiên bản 1.1), qua một vòng review độc lập, và được *khóa* bằng một file ghi mã SHA-256 của protocol, mã nguồn đánh giá và dữ liệu đầu vào. Script đánh giá kiểm tra lại toàn bộ mã băm trước khi chạy và từ chối chạy nếu có gì thay đổi. @fig-protocol tóm tắt quy trình.
+
+![Quy trình đánh giá đăng ký trước: chọn cấu hình trên Dev, khóa protocol, rồi chấm T1 và T2 đúng một lần.](figures/fig_protocol.png){#fig-protocol width=100%}
+
+Dữ liệu được dùng ở ba tầng. Tầng **Dev** dùng tập fit làm nguồn đếm và tập validation để chấm. Validation lại được chia đôi bằng hàm băm thành val-A (dùng cho mọi lựa chọn cấu hình) và val-B (chỉ để báo cáo). Tầng **T1 (comparability)** dùng toàn bộ train của mỗi tháng làm nguồn đếm, chấm trên official test của tháng đó, và so trực tiếp với các dự đoán V2 đã có sẵn, không huấn luyện lại V2. Tầng **T2 (temporal transfer)** trả lời câu hỏi RQ4: HSB đếm trên train của tháng 8, V2 dùng đúng mô hình tháng 8 của nó, rồi cả hai cùng được chấm trên tập fit của tháng 9. T2 dùng cùng lượng lịch sử cho hai bên để so sánh công bằng. Biến thể gộp cả tháng 4–8 được báo cáo riêng để xem có phải lợi ích đến từ việc có thêm dữ liệu hay không.
+
+Giả thuyết chính H1 là HSB (cấu hình A3: $\alpha = 8$, $K = 6$) có MRA cao hơn V2. H1 chỉ được công nhận khi *cả* T1 và T2 cho hiệu $\Delta > 0$ với cận dưới khoảng tin cậy 95% lớn hơn 0. Nếu cận dưới còn vượt +1.0 điểm (ngưỡng hiệu ứng nhỏ nhất có ý nghĩa thực tế, SESOI) thì cải tiến được coi là có ý nghĩa thực tế. Khoảng tin cậy được tính bằng *paired spatial block bootstrap*: các region được gom thành khối theo ô mức 4 của quadtree (khoảng 1.6 km), mỗi lần lấy mẫu lại chọn khối chứ không chọn region đơn lẻ, đồng bộ giữa các tháng, lặp $B = 10{,}000$ lần. Cách này giữ được tương quan không gian giữa các ô gần nhau. Trên dữ liệu mô phỏng, khoảng tin cậy của nó rộng hơn khoảng 2.6 lần so với bootstrap theo region. Ba giả thuyết phụ được viết ra từ trước nhưng chỉ có vai trò mô tả: H2 (lợi ích chủ yếu đến từ ô thưa), H3 (thêm khung giờ không cải thiện MRA nhưng cải thiện log loss) và H4 (LightGBM không vượt HSB). Bảy chỉ số phụ được hiệu chỉnh đa kiểm định bằng thủ tục Holm: sắp các p-value tăng dần, so p-value nhỏ nhất với 0.05/7, p-value tiếp theo với 0.05/6, và dừng ở chỉ số đầu tiên không đạt. Cách này giữ xác suất có ít nhất một kết luận sai dương dưới 5%.
+
+| Ký hiệu | Ý nghĩa |
+|:--|:--|
+| Dev | Fit → validation trong train; val-A để chọn cấu hình, val-B để báo cáo |
+| T1 | Đếm trên train, chấm trên official test cùng tháng, 6 tháng; so với dự đoán V2 có sẵn |
+| T2 | Đếm trên train tháng 8, chấm trên fit tháng 9; so với mô hình V2 tháng 8 |
+| A1 | Nhãn đa số theo ô (xấp xỉ V2), dùng ở Dev |
+| A2 | Làm mượt thẳng về prior toàn cục, không phân cấp |
+| **A3** | **HSB quadtree, α = 8, K = 6: cấu hình chính** |
+| A4 | A3 + 10 khung giờ (5 khung trong ngày × ngày thường/cuối tuần) |
+| A5 | Khung giờ nhưng không phân cấp không gian |
+| A6 | Cây cha theo lưới lục giác H3 thay cho quadtree |
+| A7 / A7′ | Gộp thêm các tháng trước, không giảm / giảm trọng số 0.5 mỗi tháng |
+| A8 | LightGBM trên tọa độ 4 chữ số, giờ, thứ, cùng các số đếm HSB tính ngoài fold |
+| A9 | Độ nhạy theo lưới α × K |
+| R1 | Bỏ cả khối 1.6 km khỏi nguồn đếm, chỉ chấm trong khối đó |
+| H1 | Giả thuyết chính: A3 có MRA cao hơn V2 trên cả T1 và T2 |
+| H2–H4 | Giả thuyết phụ về ô thưa, khung giờ và LightGBM |
+
+: Các ký hiệu cấu hình và tầng đánh giá dùng trong chương này {#tbl-ky-hieu tbl-colwidths="[15,85]"}
+
+Có tám điểm phải làm khác so với kế hoạch, tất cả được ghi lại kèm lý do ở Phụ lục A. Điểm quan trọng nhất được phát hiện khi nhờ người khác đọc lại protocol: ở Dev, validation của tháng 9 đã góp vào việc chọn cấu hình, trong khi phiên bản protocol đầu tiên định chấm T2 trên chính train tháng 9. Ngoài ra, vì val-A và val-B được chia theo bản ghi chứ không theo nhóm bản ghi trùng, có 6,636 nhóm (13,304 dòng, 0.089% validation) nằm ở cả hai nửa. Con số này nhỏ và chỉ ảnh hưởng số liệu Dev. Cách xử lý là chọn lại cấu hình chỉ trên tháng 4–8 (cho đúng cùng cấu hình), đổi tập chấm T2 chính sang tập fit tháng 9 vốn chưa từng được dùng để chấm, và gọi T2 một cách trung thực là "đánh giá hồi cứu đã khóa" chứ không gọi là dữ liệu chưa chạm.
+
+## Kết quả chất lượng: so sánh với phương pháp của bài báo {#sec-ket-qua-chat-luong}
+
+Trong toàn bộ chương này, mốc so sánh là phương pháp của bài báo gốc [@sun2018bigdata]: một mô hình Logistic Regression cho mỗi ô, được cài đặt lại và chạy trên đúng dữ liệu, cách chia tập và cách tính điểm của đồ án. Phiên bản cài đặt này được gọi là Baseline V2 (@sec-baseline-v2). Đồ án không so trực tiếp với con số 85% mà bài báo tự báo cáo, vì con số đó không tái lập được và không rõ cách tính (@sec-dieu-tra). So sánh trên cùng dữ liệu với phương pháp của bài báo là cách duy nhất để biết HSB tốt hơn hay kém hơn.
+
+### Chọn cấu hình và ablation trên Dev {#sec-ablation}
+
+Trên Dev, lưới tìm kiếm gồm $\alpha \in \{0.5, 2, 8, 32\}$ và $K \in \{4, 6\}$. Cấu hình $\alpha = 8, K = 6$ tốt nhất trên val-A và cũng tốt nhất trên val-B. MRA trên val-B dao động trong khoảng 68.28–69.79% trên toàn lưới, và $K = 6$ luôn tốt hơn $K = 4$, nên kết quả không quá nhạy với siêu tham số. @fig-ablation so sánh các biến thể. HSB (A3) hơn nhãn đa số theo ô (A1) 7.82 điểm. Làm mượt phẳng thẳng về prior toàn cục (A2) chỉ lấy lại được khoảng 5 điểm, cho thấy cấu trúc phân cấp đóng góp gần 3 điểm. Thay quadtree bằng cây H3 (A6) kém hơn 1.83 điểm, nhiều khả năng vì ô H3 không thẳng hàng với region của V2. Thêm khung giờ mà không có phân cấp (A5) còn tệ hơn cả A1, vì mỗi ô bị chia nhỏ thêm mười lần và càng thưa. Gộp dữ liệu các tháng trước không giúp gì nếu coi mọi tháng như nhau (A7), nhưng có ích một chút khi giảm trọng số dữ liệu cũ (A7′, +0.38 điểm), phù hợp với việc Uber thay đổi nhanh theo tháng.
+
+![MRA trên val-B (trung bình 6 tháng) của các cấu hình ablation. Nguồn: `reports/hsb/ablation_validation.md`.](figures/fig_ablation.png){#fig-ablation width=90%}
+
+Hai thí nghiệm độ bền bổ sung cho kết quả trên. Trong thí nghiệm R1, cả một khối 1.6 km × 1.6 km bị bỏ khỏi nguồn đếm và chỉ các ô trong khối đó được chấm, mô phỏng một khu vực hoàn toàn mới. Khi đó nhãn đa số theo ô đạt 0% (mọi ô đều chưa thấy), làm mượt phẳng đạt 42.29%, còn HSB đạt 62.21%. Như vậy cấu trúc phân cấp vẫn cho dự đoán hữu ích ở vùng không có dữ liệu. Với LightGBM (A8), đồ án thêm nhiễu nhỏ vào tọa độ ($|\varepsilon| < 5\cdot 10^{-5}$ độ) để kiểm tra xem mô hình có dựa vào độ chính xác của tọa độ hay không. Lý do là 100% bản ghi Uber có tối đa 4 chữ số thập phân, so với chỉ 1.5% của taxi vàng, nên một mô hình có thể học "nguồn dữ liệu" thay vì "vị trí". Kết quả thay đổi tối đa 0.0005 điểm, tức A8 không dùng lối tắt này.
+
+### Kết quả chính: T1 và T2 {#sec-ket-qua-t1-t2}
+
+Kết quả đánh giá chính thức được chạy một lần duy nhất sau khi khóa protocol. Bước đầu tiên của script là tái tạo lại kết quả V2 từ các dự đoán có sẵn, và kết quả khớp chính xác với con số đã công bố (MRA 59.6361%, pickup accuracy 91.4734%). Điều này xác nhận rằng HSB và V2 được chấm trên đúng cùng một population. @tbl-h1 và @fig-h1-forest trình bày kết quả.
+
+| Tầng đánh giá | HSB (A3) | Baseline V2 | Δ (điểm %) | CI 95% |
+|:--|--:|--:|--:|:--:|
+| T1 — official test, 6 tháng | 68.41 | 59.64 | **+8.77** | [7.86; 9.90] |
+| T2 chính — tháng 8 → fit tháng 9 | 64.60 | 46.40 | **+18.20** | [16.71; 19.85] |
+| T2 phụ — gộp tháng 4–8 → fit tháng 9 | 64.52 | 46.40 | +18.12 | [16.60; 19.80] |
+| T2 độ nhạy — tháng 8 → toàn bộ train tháng 9 | 64.57 | 44.60 | +19.98 | [18.45; 21.69] |
+| T2 độ nhạy — gộp tháng 4–8 → toàn bộ train tháng 9 | 64.49 | 44.60 | +19.90 | [18.34; 21.64] |
+
+: Mean Region Accuracy của HSB và V2. CI: paired spatial block bootstrap mức 4, B = 10,000 (nguồn: `reports/hsb/c_results.json`, sha `dc87c38c…`) {#tbl-h1}
+
+![Hiệu MRA giữa HSB và V2 với khoảng tin cậy 95%. Đường nét đứt màu cam là ngưỡng SESOI +1 điểm.](figures/fig_h1_forest.png){#fig-h1-forest width=95%}
+
+Cả hai tầng đều dương với cận dưới khoảng tin cậy vượt xa ngưỡng +1 điểm, nên theo đúng quy tắc đã khóa, **H1 được xác nhận và có ý nghĩa thực tế**. Kết luận không đổi khi thay cách tính khoảng tin cậy: với khối mức 5 (lớn hơn), khoảng của T1 là [7.27; 10.87], còn với bootstrap theo region của protocol v1.0 là [8.60; 8.96]. Ở T1 có 3,084 khối không gian. @fig-t1-theo-thang cho thấy HSB tốt hơn V2 ở cả sáu tháng, với mức chênh từ 6.73 điểm (tháng 4) đến 9.62 điểm (tháng 7).
+
+![MRA theo tháng trên official test (T1).](figures/fig_t1_theo_thang.png){#fig-t1-theo-thang width=85%}
+
+Mức tăng ở T2 lớn gấp đôi T1, và lý do khá rõ. Khi dùng mô hình tháng 8 để dự đoán tháng 9, rất nhiều ô có pickup trong tháng 9 nhưng không có trong tháng 8, nên V2 phải trả `UNKNOWN` cho các ô đó và MRA của nó tụt xuống 46.40%. HSB vẫn dự đoán được nhờ ô cha. Biến thể gộp tháng 4–8 cho kết quả gần như bằng biến thể chỉ dùng tháng 8 (+18.12 so với +18.20). Trong thí nghiệm này chưa thấy lợi ích nào từ việc thêm dữ liệu các tháng trước, nên mức tăng không thể quy cho lượng dữ liệu lịch sử. Điều đó không có nghĩa dữ liệu lịch sử vô ích: ở Dev, gộp có giảm trọng số dữ liệu cũ (A7′) vẫn cho thêm 0.38 điểm.
+
+### Lợi ích đến từ đâu {#sec-phan-ra}
+
+@fig-phan-ra-support phân rã hiệu MRA theo support của region. Ở T1, các region không có dữ liệu train đóng góp +8.06 điểm, region có 1–4 pickup đóng góp +0.36 và region có 5–49 pickup đóng góp +0.52. Ở các region dày, HSB kém V2 một chút: −0.12 điểm ở nhóm 50–499 và −0.04 ở nhóm ≥ 500. Tổng đóng góp của ba nhóm thưa (8.94 điểm) lớn hơn một nửa tổng hiệu, nên H2 được ủng hộ ở cả T1 và T2. Một cách nhìn khác: 91.8% mức tăng ở T1 và 93.0% ở T2 đến từ các region mà V2 trả `UNKNOWN`. Tuy vậy HSB không chỉ "lấp chỗ trống". Trên các region mà V2 có dự đoán, MRA của HSB vẫn cao hơn 0.83 điểm ở T1 (CI [0.59; 1.09]) và 1.77 điểm ở T2.
+
+![Đóng góp vào hiệu MRA theo nhóm support của region.](figures/fig_phan_ra_support.png){#fig-phan-ra-support width=100%}
+
+Phần hơi âm ở các ô dày cũng có lời giải thích. V2 dùng tọa độ bên trong ô nên có thể vẽ ranh giới giữa hai dịch vụ ngay trong một ô 100 m. HSB coi cả ô là đồng nhất, và với các ô có hàng trăm pickup thì tiên nghiệm từ ô cha còn kéo xác suất về phía lớp phổ biến của vùng. Mức thiệt này nhỏ (dưới 0.2 điểm) so với phần được, nhưng nó cho thấy hai cách tiếp cận bổ sung cho nhau và có thể kết hợp trong tương lai.
+
+@fig-ban-do so sánh dự đoán của hai mô hình trên một khung bản đồ Manhattan và phía tây Brooklyn–Queens cho tháng 4. Các vùng màu xám nhạt trên bản đồ của V2 là những ô `UNKNOWN`, nằm rải rác ở rìa các khu vực có dữ liệu và dọc bờ sông. HSB lấp đầy các ô đó bằng màu của vùng xung quanh, và bức tranh tổng thể (vàng ở Manhattan, xanh lá ở Brooklyn và Queens) giữ nguyên. Trong khung này, MRA của V2 là 74.4% và của HSB là 76.8%.
+
+![Dịch vụ chiếm ưu thế thực tế, dự đoán của V2 và của HSB trên official test tháng 4/2014 (khung 40.70–40.82°N, 74.02–73.90°W, 8,971 region). Kết quả tính lại từ count cube khớp tuyệt đối với `c_results.json` cho cả tháng.](figures/fig_ban_do_v2_hsb.png){#fig-ban-do width=100%}
+
+### Các chỉ số phụ và hạn chế với lớp thiểu số {#sec-chi-so-phu}
+
+@fig-secondary-t1 và @tbl-holm trình bày các chỉ số phụ. Pickup accuracy gần như không đổi (−0.09 điểm; khoảng tin cậy bootstrap hơi lệch về phía âm nhưng p sau hiệu chỉnh Holm là 0.128), vì các ô dày quyết định chỉ số này và ở đó hai mô hình gần như giống nhau. Độ khớp nhãn chiếm ưu thế theo region tăng 10.97 điểm, phù hợp với việc HSB dự đoán được ở nhiều ô hơn. Ngược lại, **macro-F1 giảm 1.60 điểm và recall của Uber giảm 2.83 điểm (từ 9.66% xuống 6.83%), cả hai đều có ý nghĩa sau hiệu chỉnh Holm**. Balanced accuracy, trung bình recall của ba lớp, cũng giảm 0.70 điểm (p sau Holm 0.039). Đây là cùng một hiện tượng nhìn từ góc khác, vì recall Uber giảm nhiều hơn mức tăng của recall green. Ở T2 xu hướng tương tự: macro-F1 −1.48 và recall Uber −2.77 điểm, còn balanced accuracy giảm 0.52 điểm nhưng không còn ý nghĩa sau hiệu chỉnh.
+
+| Chỉ số | Δ T1 | CI 95% | p | p (Holm) | Δ T2 | p (Holm) |
+|:--|--:|:--:|--:|--:|--:|--:|
+| Pickup accuracy | −0.09 | [−0.20; −0.01] | 0.064 | 0.128 | −0.10 | 0.102 |
+| Balanced accuracy | −0.70 | [−1.29; −0.18] | 0.013 | 0.039 | −0.52 | 0.102 |
+| Macro-F1 | −1.60 | [−2.21; −1.03] | 0.0001 | 0.0007 | −1.48 | 0.0007 |
+| Recall green | +0.73 | [−0.31; 1.77] | 0.167 | 0.167 | +1.24 | 0.039 |
+| Recall Uber | −2.83 | [−4.27; −1.74] | 0.0006 | 0.0024 | −2.77 | 0.0007 |
+| Dominant agreement | +10.97 | [10.00; 12.12] | 0.0001 | 0.0007 | +20.14 | 0.0007 |
+| MRA trên ô V2 có dự đoán | +0.83 | [0.59; 1.09] | 0.0001 | 0.0007 | +1.77 | 0.0007 |
+
+: Các chỉ số phụ (A3 − V2, điểm %) với p-value trước và sau hiệu chỉnh Holm. p = 0.0001 là giá trị nhỏ nhất đo được với B = 10,000 {#tbl-holm tbl-colwidths="[29,10,19,10,11,10,11]"}
+
+![Hiệu các chỉ số phụ giữa HSB và V2 trên T1 với CI 95%. Dấu * đánh dấu chỉ số có ý nghĩa sau hiệu chỉnh Holm.](figures/fig_secondary_t1.png){#fig-secondary-t1 width=90%}
+
+Mức giảm này đủ lớn để coi là một hạn chế của phương pháp. Back-off kéo xác suất của các ô thưa về phía phân phối của vùng rộng hơn, mà ở hầu hết các vùng thì Uber là lớp nhỏ nhất, nên những ô Uber lẻ tẻ dễ bị "nuốt" vào màu của vùng xung quanh. V2 với mô hình riêng cho từng ô đôi khi giữ lại được các ô đó. Nói gọn lại, HSB thắng ở khả năng bao phủ và ở các ô thưa, nhưng V2 vẫn tốt hơn trong việc nhận ra lớp thiểu số bên trong những ô mà nó có dữ liệu. 
+
+Về chất lượng xác suất, HSB có log loss 0.247, Brier 0.133 và ECE 0.0007 trên T1. ECE ở đây tính trên xác suất của lớp được dự đoán, gộp mọi lớp, nên nó cho biết độ tin cậy tổng thể khớp với tần suất đúng, nhưng chưa chứng minh xác suất của riêng lớp Uber được hiệu chỉnh tốt. Đồ án không tính calibration theo từng lớp. V2 trả nhãn từ các mô hình riêng lẻ và không có phân phối xác suất chung cho các ô `UNKNOWN`, nên không so được các chỉ số này một cách công bằng.
+
+### Phân tầng theo borough và mức back-off {#sec-phan-tang}
+
+Protocol yêu cầu mô tả thêm kết quả T1 theo borough và theo mức back-off chi phối (@fig-phan-tang-t1). Kết quả theo borough làm rõ một điều mà con số tổng không cho thấy: 4.82 trong 8.77 điểm tăng đến từ các ô nằm ngoài ranh giới năm borough. Nhóm này, trung bình khoảng 4,065 ô mỗi tháng, gồm các ô ở mép sông và trên cầu, các ô phía New Jersey, sân bay ngoài thành phố, và cả những tọa độ nằm xa thành phố do lỗi GPS mà bước làm sạch không loại bỏ (vì bài báo không có bộ lọc địa lý). Ở đó V2 chỉ đạt 40.1% vì phần lớn ô thưa hoặc chưa thấy, còn HSB đạt 73.1%. Trong năm borough, mức tăng lớn nhất ở Queens (+1.63), Bronx (+1.12) và Brooklyn (+0.99). Ở Manhattan, nơi gần như ô nào cũng dày dữ liệu, hai mô hình gần như bằng nhau (81.9% so với 82.5%). Phân tầng theo mức back-off cho cùng kết luận: ở các ô mà chính ô 100 m đã đủ dữ liệu (mức 0, khoảng 15,900 ô mỗi tháng) hai mô hình gần như ngang nhau (71.6% so với 71.8%). Khi phải lùi lên mức 2–6, V2 tụt xuống 14–42% còn HSB vẫn giữ quanh 61–69%.
+
+![MRA trên T1 theo borough (trái) và theo mức back-off chi phối của HSB (phải), trung bình 6 tháng. Kết quả tính lại từng tháng khớp tuyệt đối với `c_results.json`.](figures/fig_phan_tang_t1.png){#fig-phan-tang-t1 width=100%}
+
+### Thử cải thiện lớp Uber (thí nghiệm khám phá) {#sec-uber}
+
+Để xem điểm yếu với lớp Uber có khắc phục được hay không, đồ án chạy thêm một thí nghiệm nhỏ sau khi đã có kết quả chính. Thí nghiệm này nằm ngoài protocol và chỉ dùng dữ liệu Dev, không đọc test. Thay vì lấy argmax của $p_0$, ta nhân xác suất Uber với một trọng số $w$ trước khi chọn nhãn: $\hat y = \arg\max_c w_c\, p_0(c)$ với $w = (1, 1, w)$. Validation của cả sáu tháng được chia đôi theo hàm băm của region. Trọng số được chọn trên nửa A theo quy tắc viết sẵn: lấy $w$ cho macro-F1 cao nhất trong số các giá trị làm MRA giảm không quá 1 điểm. Kết quả được báo cáo trên nửa B.
+
+![Đánh đổi giữa MRA và recall Uber khi tăng trọng số của lớp Uber (Dev, nửa B). Nguồn: `reports/hsb/e_extra.json`.](figures/fig_uber_tradeoff.png){#fig-uber-tradeoff width=100%}
+
+Quy tắc chọn ra $w = 1.5$. Trên nửa B, recall Uber tăng từ 6.70% lên 10.14%, macro-F1 tăng từ 61.26% lên 62.80%, balanced accuracy từ 62.21% lên 62.88%, trong khi MRA chỉ giảm 0.33 điểm (68.82% xuống 68.49%). @fig-uber-tradeoff cho thấy đây là một đường đánh đổi liên tục: với $w = 4$, recall Uber lên 20.50% và macro-F1 đạt mức cao nhất 64.91%, nhưng MRA giảm hơn 5 điểm. Như vậy điểm yếu với Uber không phải do giới hạn của cách ước lượng mà do quy tắc quyết định argmax ưu tiên lớp đông. Tùy mục đích sử dụng, người dùng có thể chọn điểm làm việc phù hợp trên đường này. Vì thí nghiệm này không được đăng ký trước và chưa được chấm trên T1/T2, kết quả chỉ được dùng như bằng chứng về khả năng khắc phục chứ không thay đổi kết luận chính.
+
+### Các giả thuyết phụ: khung giờ và LightGBM {#sec-h3-h4}
+
+Thêm khung giờ (A4, 10 khung theo giờ và ngày cuối tuần, back-off từ chuỗi không gian của A3) làm MRA tăng thêm 0.59 điểm ở T1 (CI [0.49; 0.68]) và 0.25 điểm ở T2, đồng thời log loss giảm từ 0.247 xuống 0.241. H3 dự đoán rằng MRA sẽ không tăng, nên phần này của H3 không đúng. Tuy nhiên mức tăng nhỏ hơn nhiều so với tác động của back-off không gian, phù hợp với nhận xét ở @sec-taxi-nyc rằng thời gian chủ yếu làm thay đổi tỷ lệ chứ ít khi đảo ngược dịch vụ chiếm ưu thế. A4 cũng cải thiện recall Uber thêm 1.49 điểm so với A3.
+
+LightGBM [@ke2017lightgbm] (A8, 127 lá mỗi cây) dùng tọa độ làm tròn 4 chữ số, giờ, thứ trong tuần, cùng các số đếm theo từng mức của HSB. Các số đếm này được tính kiểu out-of-fold: dữ liệu fit được chia thành nhiều fold theo nhóm bản ghi trùng, và số đếm dùng cho một dòng chỉ tính từ các fold khác, để mô hình không "nhìn thấy" chính nhãn của dòng đó. Mô hình này tốt hơn A3 thêm 1.77 điểm ở T1 và 2.37 điểm ở T2, có log loss tốt nhất (0.235), và thu hẹp được một phần khoảng cách về recall Uber. Như vậy H4 bị bác bỏ. Cần đọc kết quả này đúng cách: A8 không phải một đối thủ độc lập với HSB, vì nó dùng chính các số đếm phân cấp của HSB làm feature. Kết quả nói lên rằng một bộ học mạnh có thể khai thác thêm từ feature HSB và từ thời gian. Cái giá là A8 phải huấn luyện một mô hình GBDT trên mẫu 5 triệu dòng mỗi tháng, mất tính cộng được của count cube (không cập nhật tăng dần được), và kết quả hơi biến thiên theo mẫu (deviation D5: lệch 0.058 điểm giữa hai lần trích dữ liệu). Với mục tiêu phục vụ và cập nhật thời gian thực, A3 vẫn là lựa chọn hợp lý. A8 là bằng chứng rằng vẫn còn dư địa nếu chấp nhận chi phí cao hơn.
+
+## Hiệu năng hệ thống: so sánh với phương pháp của bài báo {#sec-benchmark}
+
+Mọi phép đo hiệu năng được chạy trên một máy ảo Colab High-RAM (8 vCPU, khoảng 51 GiB RAM). Mỗi điểm đo chạy 3 lần sau một lần khởi động, báo cáo trung vị và khoảng tứ phân vị. Các điều kiện này được ghi trong protocol trước khi đo. Vì đây là cụm giả lập phân tán trên một máy, kết quả không được suy rộng sang cụm nhiều máy.
+
+### Thời gian huấn luyện, dự đoán và truy vấn {#sec-he-thong-v2}
+
+Bài báo gốc không báo cáo thời gian chạy, nên phần so sánh hiệu năng dùng các phép đo của đồ án cho phương pháp của bài báo (V2) và cho HSB trên cùng cụm (@fig-v2-hsb-he-thong). Huấn luyện là phép so sánh sát nhất: cả hai cùng chạy trên YARN với 2 executor × 2 core và cùng 74.4 triệu dòng train của sáu tháng. V2 phải huấn luyện 134,374 mô hình LR, mất 1,718 giây. HSB chỉ cần một phép đếm, mất 24.6 giây, nhanh hơn khoảng 70 lần. Lý do là chi phí của V2 tỷ lệ với số mô hình phải tối ưu (mỗi mô hình là một bài toán L-BFGS riêng, chạy trong một tiến trình Python), còn chi phí của HSB tỷ lệ với số dòng và gần như toàn bộ nằm trong engine của Spark.
+
+![So sánh hiệu năng giữa phương pháp của bài báo (Baseline V2) và HSB. Nguồn: V2 từ `reports/research_gate_task13.json`, HSB từ `reports/hsb/d_benchmarks.json`.](figures/fig_v2_hsb_he_thong.png){#fig-v2-hsb-he-thong width=100%}
+
+Với dự đoán trên toàn bộ 18.6 triệu pickup của test, V2 mất 909 giây trên Spark vì phải nạp và áp từng mô hình theo ô. HSB chưa được đo riêng bước này trên Spark. Dựa trên tốc độ đo được của bản NumPy (1.49 triệu pickup mỗi giây trên 9.92 triệu pickup tháng 9), cùng khối lượng đó ước tính mất khoảng 12.5 giây. Vì hai bên chạy trên hai engine khác nhau, con số này chỉ cho biết chênh lệch về bậc độ lớn. Với truy vấn đơn lẻ, khác biệt lớn nhất là khi hệ thống còn "lạnh": V2 phải nạp mô hình của ô được hỏi nên p95 lên tới 6,257 ms, còn HSB nạp toàn bộ count cube một lần khi khởi động (1.6 giây) và truy vấn đầu tiên chỉ mất 2.3 ms. Khi đã "nóng", hai bên cùng cỡ một mili-giây (V2 p95 1.68 ms đo trong tiến trình, HSB p95 1.16 ms đo qua HTTP).
+
+| Tiêu chí | Bài báo tự báo cáo | Phương pháp của bài báo, đồ án chạy lại (V2) | HSB |
+|:--|:--|:--|:--|
+| Mean Region Accuracy, 6 tháng | 85% (cách tính không rõ) | 59.64% | **68.41%** (+8.77, CI [7.86; 9.90]) |
+| MRA tháng 4 | 90% | 63.76% | **70.48%** |
+| MRA khi dự đoán tháng 9 từ mô hình tháng 8 | Không báo cáo | 46.40% | **64.60%** |
+| Pickup accuracy | Không báo cáo | 91.47% | 91.39% (−0.09, không có ý nghĩa) |
+| Macro-F1 / recall Uber | Không báo cáo | **62.76% / 9.66%** | 61.17% / 6.83% |
+| Tỷ lệ ô test có dự đoán | Không báo cáo | 86.63% | **100%** |
+| Truy vấn kiểu §6.1 có gợi ý | Không báo cáo | 61.3% | **100%** |
+| Huấn luyện 6 tháng (cùng cụm YARN) | Không báo cáo | 1,718 s | **24.6 s** |
+| Dự đoán toàn bộ test | Không báo cáo | 909 s (Spark) | **~12.5 s** (ước tính, NumPy) |
+| Truy vấn lạnh / nóng | Không báo cáo | 6,257 ms / 1.68 ms (p95) | **2.3 ms / 1.16 ms** |
+| Dung lượng mô hình một tháng | Không báo cáo | ~14.7 MB | **0.54 MB** |
+| Cập nhật khi có dữ liệu mới | Không mô tả | Huấn luyện lại các mô hình | **Cộng dồn bằng streaming, độ tươi 2.13 s** |
+
+: Tổng hợp so sánh HSB với phương pháp của bài báo. Chữ đậm đánh dấu bên tốt hơn {#tbl-tong-hop tbl-colwidths="[28,18,27,27]"}
+
+@tbl-tong-hop gom toàn bộ so sánh với phương pháp của bài báo vào một chỗ. HSB tốt hơn ở độ chính xác theo ô, ở khả năng bao phủ và ở mọi tiêu chí hệ thống đã đo. Phương pháp của bài báo vẫn tốt hơn với lớp thiểu số Uber, và hai bên gần như bằng nhau về pickup accuracy.
+
+### So sánh bổ sung: MapReduce và Spark trên cùng một job {#sec-mr-spark}
+
+Job được chọn để so sánh chính là bước huấn luyện của HSB: đếm pickup theo (mức, ô, nhãn) cho cả 7 mức trên tập train, đọc từ CSV. Phiên bản MapReduce viết bằng Hadoop Streaming với mapper và reducer Python, phiên bản Spark dùng DataFrame. Trước khi đo thời gian, đồ án kiểm tra rằng hai phiên bản cho cùng kết quả: ở cả bốn mức dữ liệu (25%, 50%, 75% và 100%), số khóa đầu ra và checksum của MapReduce trùng với Spark, với 304,686 khóa ở mức 100%.
+
+![Thời gian job đếm của HSB: Hadoop MapReduce so với Spark ở 4 mức dữ liệu. Nguồn: `reports/hsb/d_benchmarks.json` (sha `8a2f58a0…`).](figures/fig_mr_vs_spark.png){#fig-mr-vs-spark width=85%}
+
+@fig-mr-vs-spark so sánh hai engine. Phép so sánh chính dùng cùng ranh giới đo cho cả hai, tức thời gian từ lúc gửi job đến lúc job kết thúc: trên toàn bộ 74.4 triệu dòng, MapReduce mất 540 giây còn Spark mất 67.0 giây, nhanh hơn khoảng 8 lần. Nếu chỉ tính phần xử lý bên trong job Spark (41.2 giây, bỏ thời gian khởi động `spark-submit`) thì tỷ lệ lên khoảng 13 lần. Một phần khoảng cách đến từ kiến trúc như đã nói ở @sec-he-sinh-thai: MapReduce ghi kết quả trung gian xuống đĩa giữa map và reduce, còn Spark giữ trong bộ nhớ. Phần còn lại đến từ cách cài đặt: bản MapReduce dùng Hadoop Streaming với mapper và reducer viết bằng Python, nên mỗi bản ghi phải đi qua stdin/stdout giữa JVM và tiến trình Python. Ở giai đoạn đầu, khi đối chiếu đầu ra, đồ án có chạy một bản MapReduce viết bằng Java (có Combiner) cho phép đếm theo (tháng, region, dịch vụ) trên toàn bộ 92.98 triệu dòng. Bản này mất 449.8 giây, còn Spark mất 542.9 giây. Hai con số đó dùng ranh giới đo và định dạng đầu ra khác nhau nên không được dùng làm benchmark, nhưng chúng cho thấy một bản MapReduce Java được tối ưu có thể nhanh hơn nhiều so với bản Streaming. Vì vậy con số 8 lần nên được hiểu là "Spark so với MapReduce Streaming bằng Python", không phải so với MapReduce nói chung. Thêm một giới hạn nữa: MapReduce chỉ chạy một lần mỗi mức dữ liệu thay vì ba (mỗi lần 5–9 phút), nên không ước lượng được độ biến thiên của nó.
+
+| Phép đo | Chế độ chạy | Đầu vào | Số dòng | Thời gian Spark (trung vị) | IQR |
+|:--|:--|:--|--:|--:|--:|
+| MR so với Spark (@fig-mr-vs-spark) | YARN, 2 executor × 2 core | CSV trên HDFS | 74.4 triệu | 41.2 s (job), 67.0 s (cả spark-submit) | 8.9 s / 4.4 s |
+| Mở rộng theo dữ liệu (@fig-scaling trái) | YARN, 2 executor × 2 core | Parquet trên HDFS | 13.0–74.4 triệu | 13.2–24.6 s | 0.2–2.2 s |
+| Mở rộng theo core (@fig-scaling phải) | `local[1..8]`, một JVM | Parquet trên đĩa cục bộ | 74.4 triệu | 39.8 s (1 core) – 14.6 s (8 core) | 0.1–1.2 s |
+| Mốc COST | NumPy, 1 luồng | Parquet trên đĩa cục bộ | 74.4 triệu | 12.7 s | 1.5 s |
+
+: Điều kiện của các phép đo thời gian trên cùng phép đếm. Mỗi điểm Spark là trung vị của 3 lần chạy sau một lần khởi động {#tbl-dieu-kien-do tbl-colwidths="[22,20,18,12,18,10]"}
+
+@tbl-dieu-kien-do giải thích vì sao cùng 74.4 triệu dòng mà thời gian Spark lại khác nhau giữa các hình. Đọc CSV chậm hơn Parquet nhiều vì phải phân tích cú pháp văn bản cho từng dòng (41.2 so với 24.6 giây). Chế độ `local[8]` dùng 8 core trong một JVM và đọc từ đĩa cục bộ, trong khi cụm YARN chỉ có 4 core executor và đọc qua HDFS (24.6 so với 14.6 giây).
+
+### Khả năng mở rộng và chỉ số COST {#sec-scaling}
+
+@fig-scaling (trái) đo thời gian job Spark khi tăng dữ liệu từ 1 tháng (13.0 triệu dòng) lên 6 tháng (74.4 triệu dòng). Dữ liệu tăng 5.7 lần nhưng thời gian chỉ tăng từ 13.2 lên 24.6 giây, khoảng 1.9 lần. Đường cong thấp hơn nhiều so với đường tuyến tính lý tưởng vì một phần lớn thời gian là chi phí cố định (lập lịch, khởi tạo task), và ở quy mô này phần xử lý dữ liệu thật vẫn chưa chiếm ưu thế. @fig-scaling (phải) cố định toàn bộ 74.4 triệu dòng và thay đổi số core cho Spark ở chế độ local: 39.8 giây với 1 core, 27.3 giây với 2 core, 20.3 giây với 4 core và 14.6 giây với 8 core. Tốc độ tăng 2.7 lần khi dùng 8 core, tức hiệu suất khoảng 34%.
+
+![Mở rộng theo dữ liệu (trái) và theo số core (phải), kèm mốc COST là chương trình NumPy đơn luồng.](figures/fig_scaling.png){#fig-scaling width=100%}
+
+Đường nằm ngang trên hình phải là thời gian của một chương trình NumPy đơn luồng làm đúng phép đếm đó trên cùng dữ liệu: 12.7 giây, nhanh hơn cả Spark với 8 core. Theo cách đo COST [@mcsherry2015scalability], trên máy này Spark chưa bao giờ nhanh hơn một luồng đơn được viết tốt. Kết quả này phản ánh đúng quy mô dữ liệu: 74 triệu dòng với vài cột số nguyên vừa đủ nằm trong RAM của một máy, và khi đó Spark phải trả chi phí điều phối mà không được bù lại. Lợi thế của Spark trong đồ án là: đọc và ghi trực tiếp trên HDFS, xử lý được khi dữ liệu vượt quá bộ nhớ một máy (ví dụ ETL trên CSV gốc), dùng chung một mã nguồn cho batch và streaming, và có thể chạy trên cụm nhiều máy mà không phải viết lại.
+
+### Độ trễ phục vụ {#sec-latency}
+
+Dịch vụ tra cứu HSB là một HTTP server viết bằng thư viện chuẩn Python. Khi khởi động, nó nạp count cube của tháng 8 vào bảy bảng băm (mỗi mức một bảng), mất 1.6 giây. Mỗi truy vấn chỉ cần 7 lần tra bảng băm và vài phép nhân, nên độ phức tạp là hằng số. Với 10,000 truy vấn tuần tự tại các vị trí lấy từ dữ liệu tháng 9, độ trễ đầu-cuối qua HTTP có trung vị 0.78 ms, p95 1.16 ms và p99 1.38 ms. Truy vấn đầu tiên (lạnh) mất 2.3 ms. Với 8 luồng đồng thời, server đạt 1,672 truy vấn mỗi giây và p99 5.4 ms. Khi dự đoán hàng loạt bằng NumPy, 9.92 triệu pickup của tháng 9 được xử lý trong 6.66 giây, tương đương 1.49 triệu pickup mỗi giây.
+
+So với V2, khác biệt rõ nhất là ở truy vấn lạnh. V2 phải nạp mô hình của ô được hỏi nên p95 khi lạnh là 6.3 giây, còn HSB chỉ có một cấu trúc dữ liệu nạp một lần và mọi truy vấn sau đó đều "nóng". Hai phép đo không hoàn toàn cùng điều kiện (phép đo của V2 không đi qua HTTP), nên con số chỉ dùng để so sánh bậc độ lớn.
+
+### Cập nhật tăng dần bằng Structured Streaming {#sec-streaming}
+
+Để kiểm tra khả năng cập nhật mô hình khi có dữ liệu mới, dữ liệu tập fit tháng 9 (9,922,015 pickup) được chia thành 24 file và thả dần vào một thư mục nguồn, cứ 5 giây một file. Một truy vấn Structured Streaming đọc thư mục này, tính số đếm của 7 mức cho mỗi micro-batch và cộng dồn vào trạng thái. Độ tươi (freshness), tức khoảng thời gian từ lúc file xuất hiện đến lúc số đếm của nó có trong kết quả, có trung vị 2.13 giây và p95 4.54 giây. Tốc độ xử lý khoảng 253 nghìn dòng mỗi giây. Quan trọng nhất, count cube thu được sau khi stream hết 24 file trùng khớp hoàn toàn (theo checksum) với count cube tính bằng một job batch trên cùng dữ liệu. Nói cách khác, cập nhật tăng dần cho đúng kết quả như huấn luyện lại từ đầu, chỉ khác là chi phí tỷ lệ với lượng dữ liệu mới.
+
+![Độ tươi của 24 micro-batch khi phát lại dữ liệu tháng 9, xếp theo thứ tự tăng dần.](figures/fig_streaming.png){#fig-streaming width=85%}
+
+@fig-streaming xếp 24 micro-batch theo độ tươi: 20 batch dưới 3 giây, và chỉ một batch vượt 5 giây (9.8 giây). Batch chậm này có thể do tranh chấp tài nguyên trên máy ảo, nhưng số liệu đã lưu không đủ để khẳng định nguyên nhân. Với mô hình V2, cập nhật nghĩa là huấn luyện lại hàng chục nghìn mô hình LR (khoảng 1,718 giây cho cả sáu tháng), và không có cách nào cộng dồn kết quả. Cơ chế cộng dồn này được đưa vào bản demo để quan sát trực tiếp (@sec-demo-luong).
+
+## Demo hệ thống {#sec-demo}
+
+Bản demo gồm hai phần chạy trên máy cá nhân, không cần cụm Hadoop: dịch vụ tra cứu HSB đã đo ở @sec-latency và một trang web bản đồ (@fig-demo-kien-truc). Dữ liệu demo là bản trích từ count cube trên Drive, gồm cube của tháng 8 (nguồn T2, dùng để dự đoán), 24 micro-batch của tháng 9 (dùng cho phần cập nhật luồng) và bảng so sánh theo region của official test tháng 4. Khi người dùng bấm vào một điểm trên bản đồ, trang web gửi tọa độ tới `GET /predict`, nhận về dịch vụ dự đoán, xác suất của ba dịch vụ, support của ô và mức back-off, rồi hiển thị trong một bảng nhỏ. Một lớp bản đồ khác tô màu các ô theo dự đoán của HSB và V2 để người xem tự so sánh, giống @fig-ban-do. Trang web còn có chế độ gợi ý theo kiểu mục 6.1 của bài báo: lấy 32 điểm trong bán kính 100 m quanh vị trí đã chọn và bỏ phiếu đa số. Khác với V2, chế độ này với HSB luôn trả được gợi ý.
+
+![Kiến trúc demo: nhánh trên phục vụ tra cứu, nhánh dưới cộng dồn dữ liệu mới vào count cube đang phục vụ.](figures/fig_demo_kien_truc.png){#fig-demo-kien-truc width=95%}
+
+@fig-demo-giao-dien là giao diện khi chọn một điểm ở Bed-Stuy (Brooklyn). Ô này có 876 pickup trong tháng 8, HSB dự đoán taxi xanh với xác suất 88.8%, và mức back-off chi phối là chính ô 100 m. Khi chọn một điểm ở Staten Island chưa có pickup nào, giao diện cho thấy support bằng 0 và mức back-off chi phối là mức 5 (khoảng 3.2 km). Đây chính là trường hợp mà V2 trả `UNKNOWN`. Sau truy vấn đầu tiên, thời gian xử lý ở server cho mỗi truy vấn thường dưới 0.1 ms. Mã nguồn và hướng dẫn chạy nằm trong thư mục `demo/` của dự án.
+
+![Giao diện demo: lớp dự đoán HSB trên bản đồ, thẻ cập nhật luồng và bảng chi tiết của điểm được chọn.](figures/demo_giao_dien.jpg){#fig-demo-giao-dien width=100%}
+
+### Cập nhật luồng trực tiếp trên demo {#sec-demo-luong}
+
+Phép đo ở @sec-streaming cho biết count cube cập nhật nhanh và đúng, nhưng chưa cho thấy điều đó có ý nghĩa gì với người tra cứu. Vì vậy demo có thêm thẻ "Cập nhật luồng". Trong lúc phục vụ truy vấn, server quét thư mục `deltas/` mỗi 0.5 giây và cộng số đếm trong các file mới vào count cube đang nằm trong RAM. Các file này có cùng schema với đầu ra của job Structured Streaming (`hsb_d_stream.py`). Khi trình diễn, một bộ phát lại thả lần lượt 24 file, cứ 1.5 giây một file, tổng cộng 12,397,980 chuyến thuộc train tháng 9. Con số này lớn hơn 9,922,015 ở @sec-streaming vì phép đo đó chỉ dùng tập fit, còn demo dùng toàn bộ train, cùng loại tập với cube tháng 8 ban đầu.
+
+@fig-demo-luong là một ô cạnh bến phà St. George (Staten Island). Tháng 8 ô này chưa có pickup nào, nên HSB phải dựa vào ô cha ở mức 3 (khoảng 800 m) và dự đoán Uber với xác suất 73.2%. Khi các batch tháng 9 được cộng vào, mức back-off chi phối giảm dần từ 3 xuống 0. Sau 24 batch, ô có 15 pickup và dự đoán chuyển sang taxi xanh với xác suất 90.2%. Trong suốt quá trình này, dòng của phương pháp trong bài báo vẫn là `UNKNOWN`, vì V2 chỉ có câu trả lời cho ô này sau khi được huấn luyện lại với dữ liệu tháng 9. Không có bước huấn luyện nào diễn ra và server không phải khởi động lại. Script kiểm thử đi kèm xác nhận rằng sau 24 batch, dự đoán tại năm điểm kiểm tra trùng với kết quả tính từ tổng hai cube tháng 8 và tháng 9.
+
+![Cùng một ô trước khi chạy luồng (trái) và sau khi cộng đủ 24 batch tháng 9 (phải). Nguồn: `demo/data/stream_presets.json`.](figures/demo_luong.jpg){#fig-demo-luong width=100%}
+
+Phần trình diễn này có hai giới hạn. Thứ nhất, Spark không chạy trong demo: bộ phát lại đóng vai trò của job streaming, còn kết quả với Spark thật trên YARN là phép đo ở @sec-streaming. Độ trễ hiển thị trên giao diện vì thế chỉ là thời gian cộng dồn ở server demo, không thay cho độ tươi 2.13 giây. Thứ hai, count cube đã gộp theo ô nên không còn thứ tự thời gian của từng chuyến. Số chuyến được chia ngẫu nhiên vào 24 batch với seed cố định, nên diễn biến giữa chừng chỉ mang tính minh họa, còn tổng của 24 batch bằng đúng cube tháng 9 ở cả bảy mức. Ô trong hình được chọn có chủ đích để thấy rõ sự thay đổi, không đại diện cho mức cải thiện trung bình.

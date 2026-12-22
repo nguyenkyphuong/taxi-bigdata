@@ -1,0 +1,1 @@
+{"input": "/taxi-bigdata/bench/csv_p25", "fmt": "csv", "job_seconds": 19.399, "out_lines": 180219, "checksum": "2733009277318890851256", "master": "yarn", "default_parallelism": 4}

@@ -1,0 +1,94 @@
+{
+ "hsb_b3_leakage": {
+  "wall_s": 945.4,
+  "result": {
+   "application_id": "application_1797140164565_0004",
+   "application_name": "hsb_b3_leakage",
+   "application_type": "SPARK",
+   "yarn_state": "FINISHED",
+   "yarn_final_status": "SUCCEEDED",
+   "yarn_elapsed_ms": 932583,
+   "yarn_memory_seconds": 12834966,
+   "yarn_vcore_seconds": 4642,
+   "registration_404_count": 2,
+   "log_path": "/content/taxi_distributed_runtime/spark/logs/cd4d0f0163b74e80a7f30205e3e3cd5e.log"
+  },
+  "monitor": {
+   "status": "COMPLETED",
+   "sample_count": 942,
+   "sampling_errors": [],
+   "cpu_mean_percent": 59.0776008492569,
+   "cpu_peak_sampled_percent": 99.0,
+   "physical_ram_peak_sampled_bytes": 30954958848,
+   "physical_ram_min_available_bytes": 23795433472,
+   "disk_used_delta_bytes": -3817922560,
+   "yarn_allocated_memory_peak_mb": 13824,
+   "yarn_allocated_vcores_peak": 5,
+   "yarn_allocated_containers_peak": 3,
+   "daemon_rss_sum_peak_sampled_bytes": 6483750912,
+   "container_rss_sum_peak_sampled_bytes": 12166701056,
+   "observed_container_ids": [
+    "container_1797140164565_0004_01_000001",
+    "container_1797140164565_0004_01_000002",
+    "container_1797140164565_0004_01_000004"
+   ],
+   "observed_executor_container_ids": [
+    "container_1797140164565_0004_01_000002",
+    "container_1797140164565_0004_01_000004"
+   ],
+   "measurement_scope": {
+    "physical_resources": "SYSTEM_WIDE",
+    "yarn_resources": "SCHEDULER_ALLOCATION",
+    "container_memory": "PROCESS_RSS_SUM",
+    "daemon_memory": "PROCESS_RSS_SUM",
+    "hard_resource_isolation": false
+   }
+  }
+ },
+ "hsb_b3_counts": {
+  "wall_s": 251.7,
+  "result": {
+   "application_id": "application_1797140164565_0005",
+   "application_name": "hsb_b3_counts",
+   "application_type": "SPARK",
+   "yarn_state": "FINISHED",
+   "yarn_final_status": "SUCCEEDED",
+   "yarn_elapsed_ms": 236669,
+   "yarn_memory_seconds": 3193315,
+   "yarn_vcore_seconds": 1157,
+   "registration_404_count": 2,
+   "log_path": "/content/taxi_distributed_runtime/spark/logs/0bb9bcc366744767a7b312fab377b222.log"
+  },
+  "monitor": {
+   "status": "COMPLETED",
+   "sample_count": 248,
+   "sampling_errors": [],
+   "cpu_mean_percent": 60.03790322580645,
+   "cpu_peak_sampled_percent": 99.7,
+   "physical_ram_peak_sampled_bytes": 14397706240,
+   "physical_ram_min_available_bytes": 40352686080,
+   "disk_used_delta_bytes": 360562688,
+   "yarn_allocated_memory_peak_mb": 13824,
+   "yarn_allocated_vcores_peak": 5,
+   "yarn_allocated_containers_peak": 3,
+   "daemon_rss_sum_peak_sampled_bytes": 6533054464,
+   "container_rss_sum_peak_sampled_bytes": 4873420800,
+   "observed_container_ids": [
+    "container_1797140164565_0005_01_000001",
+    "container_1797140164565_0005_01_000003",
+    "container_1797140164565_0005_01_000004"
+   ],
+   "observed_executor_container_ids": [
+    "container_1797140164565_0005_01_000003",
+    "container_1797140164565_0005_01_000004"
+   ],
+   "measurement_scope": {
+    "physical_resources": "SYSTEM_WIDE",
+    "yarn_resources": "SCHEDULER_ALLOCATION",
+    "container_memory": "PROCESS_RSS_SUM",
+    "daemon_memory": "PROCESS_RSS_SUM",
+    "hard_resource_isolation": false
+   }
+  }
+ }
+}

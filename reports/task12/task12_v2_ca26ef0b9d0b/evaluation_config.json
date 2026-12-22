@@ -1,0 +1,53 @@
+{
+  "task_id": 12,
+  "baseline_version": "2.0.0",
+  "source_run_id": "task11_v2_32f6340a068f",
+  "months": [
+    "2014-04",
+    "2014-05",
+    "2014-06",
+    "2014-07",
+    "2014-08",
+    "2014-09"
+  ],
+  "expected_test_records": 18597103,
+  "expected_train_records": 74385047,
+  "expected_test_monthly": {
+    "2014-04": 3236290,
+    "2014-05": 3298592,
+    "2014-06": 3090637,
+    "2014-07": 2963096,
+    "2014-08": 2906615,
+    "2014-09": 3101873
+  },
+  "prediction_states": [
+    0,
+    1,
+    2,
+    -1,
+    -2
+  ],
+  "dataset_fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+  "prediction_artifact_fingerprint": "167996d0dd0214bc31e93c18d815f30ece035e63a868339af7a3bcef6f8a4ea5",
+  "model_fingerprints": {
+    "2014-04": "cbd5833db697e307b4edb3baa6d4d93fc5d8b2acce2f9353ef3002e1b1e86f88",
+    "2014-05": "1918e928faec711c2d193a22f842cac5b41ea1fbc4d2bba6d54d88381dadf8fe",
+    "2014-06": "335ee44cab8167f59624762d22592ec03b536bbb530c353812465be2504ca50e",
+    "2014-07": "b4d79914ed277a74b4cd7b2dbc24dc6e6f2e538691983df8f829244db3f1104d",
+    "2014-08": "efece4b1519c70604c779a16259bc78c566828010021187c4fd811134c6950db",
+    "2014-09": "c1af30f8086fbe750411928fefbe064a81e5fecc23c2b037be0725e54acdb380"
+  },
+  "protocol_sha256": "9fcf0dbb14a1e59f582823e3510eb952ed4d258d8d08fee28bd800eeebdd246d",
+  "baseline_config_sha256": "e2e05cbce5972267545ffae859d128759988e1fe6211b01f74a0ff1435914787",
+  "evaluation_source_sha256": "7376770834824da7f4a76a633914b438ca589767e45c2e24f5878884ae6a7dc5",
+  "v1_evaluation_sha256": "fa91aa213eda9acc538324c790d8e87d4709ea63e4874ab4b5710d121615d802",
+  "geography_path": "/content/drive/MyDrive/taxi-bigdata/data/geography/borough_boundaries.geojson",
+  "geography_sha256": "be770a4463b68c2bacc0b0443380fe77936be0fb9c1835b5e9de53ff21effc34",
+  "primary_metric": "MEAN_REGION_ACCURACY",
+  "monthly_aggregation": "UNWEIGHTED_REGION_MEAN",
+  "overall_aggregation": "UNWEIGHTED_MONTHLY_MEAN",
+  "unknown_and_tie_count_as_incorrect": true,
+  "test_previously_observed": true,
+  "retraining_allowed": false,
+  "paper_equivalence_verified": false
+}

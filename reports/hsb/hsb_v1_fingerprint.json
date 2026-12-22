@@ -1,0 +1,24 @@
+{
+ "path": "/taxi-bigdata/features/hsb_v1",
+ "rows": 92982150,
+ "xxhash64_sum": "-72156959701139352623354",
+ "columns": [
+  "dow",
+  "duplicate_group_id",
+  "gi",
+  "gj",
+  "hour",
+  "hour_weekend",
+  "label",
+  "pickup_datetime",
+  "pickup_latitude",
+  "pickup_longitude",
+  "pickup_month",
+  "record_id",
+  "region_id",
+  "split",
+  "timeband",
+  "train_subset",
+  "val_half"
+ ]
+}

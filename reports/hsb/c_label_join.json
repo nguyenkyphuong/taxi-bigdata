@@ -1,0 +1,22 @@
+{
+ "task": "C stage b1 label join",
+ "counts": {
+  "T2": {
+   "tier": "T2",
+   "rows": 12397980,
+   "missing_label": 0,
+   "t1_not_test": 0,
+   "t2_not_train": 0
+  },
+  "T1": {
+   "tier": "T1",
+   "rows": 18597103,
+   "missing_label": 0,
+   "t1_not_test": 0,
+   "t2_not_train": 0
+  }
+ },
+ "pred_rows": 30995083,
+ "pass": true,
+ "elapsed_s": 173.3
+}

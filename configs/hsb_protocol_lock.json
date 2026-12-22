@@ -1,0 +1,112 @@
+{
+ "lock_version": "1.0",
+ "created_utc": "2026-12-13T12:06:05.944041+00:00",
+ "protocol": "docs/hsb_protocol.md v1.1",
+ "sha256": {
+  "docs/hsb_protocol.md": "56bc8d3dc514c27609bebe2304b3fcf3e5178c835771c64210d98796e359c6d7",
+  "src/hsb/hsb_core.py": "6d4f05472877952e8e852670d0730fea2f33ba7e98152b1c7db64e85ea3dd165",
+  "src/hsb/hsb_b2_dataset.py": "c5e2c88a5483125d51f6cf358ec234061f90a2c1565160938f1c56422795af78",
+  "src/hsb/hsb_b3_counts.py": "802ed405aece7bf5c9fd242ae913b22a824bf1ba2895a2b501a99c91578ffb38",
+  "src/hsb/hsb_b5_a8_extract.py": "f38f172221f837203854518e55e8473b89c30e2c889ab0f91a7180cdf09ecffd",
+  "src/hsb/hsb_c_infer_records.py": "034a7175fc89a7bc483cb1d21613609987633a14fdb5c2dc04625d30b4f22ce3",
+  "src/hsb/hsb_c_infer_models.py": "ffb7f159609d6e7b248d343e2a8f60dd1ccbef1c524372d4b7476ff75e1ed903",
+  "src/hsb/hsb_c_eval_join.py": "5e65bc626de0a3cfb1cc3688f0d975b38c89e0bcd68656206031d60490bb6e66",
+  "src/hsb/hsb_c_evaluate.py": "0bdfeca573bed90c5ec4e1c6521c14243074706eb6f3254bdf003e1a28bff963",
+  "src/models/baseline_v2/regional_lr_core.py": "3d78c1ba68bfbe41f91de4bb7d93f96b0c96e5d0a295f32e6a13efa0c6cea5fa",
+  "reports/hsb/dev_selection.csv": "44acf7b343e4c72c0e829dbd4ae23fd3aa47430214c3eab7e682c23502890c5e",
+  "reports/hsb/dev_selection_sensitivity.json": "51b1a7932ee201bd41941f2d8af401ee62369b3240220b605788658c29585ff4"
+ },
+ "data": {
+  "task10_fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+  "hsb_v1": {
+   "path": "/taxi-bigdata/features/hsb_v1",
+   "rows": 92982150,
+   "xxhash64_sum": "-72156959701139352623354",
+   "columns": [
+    "dow",
+    "duplicate_group_id",
+    "gi",
+    "gj",
+    "hour",
+    "hour_weekend",
+    "label",
+    "pickup_datetime",
+    "pickup_latitude",
+    "pickup_longitude",
+    "pickup_month",
+    "record_id",
+    "region_id",
+    "split",
+    "timeband",
+    "train_subset",
+    "val_half"
+   ]
+  },
+  "count_cube_checksum": "25035861589543006299337"
+ },
+ "comparator_v2": {
+  "t1_predictions": "data/features/task11_v2_32f6340a068f_predictions",
+  "t1_predictions_fingerprint": "167996d0dd0214bc31e93c18d815f30ece035e63a868339af7a3bcef6f8a4ea5",
+  "t2_model": "models/task11_v2_32f6340a068f_2014_08",
+  "t2_model_fingerprint": "efece4b1519c70604c779a16259bc78c566828010021187c4fd811134c6950db",
+  "core": "regional_lr_core 0.2.0",
+  "core_sha256": "3d78c1ba68bfbe41f91de4bb7d93f96b0c96e5d0a295f32e6a13efa0c6cea5fa",
+  "expected_t1": {
+   "mean_region_accuracy": 59.6361,
+   "pickup_accuracy": 91.4734
+  }
+ },
+ "models": {
+  "A3": {
+   "alpha": 8.0,
+   "K": 6
+  },
+  "A4": {
+   "alpha": 8.0,
+   "K": 6,
+   "scheme": "tb10",
+   "order": "time"
+  },
+  "A8": {
+   "engine": "lightgbm 4.6.0",
+   "num_leaves": 127,
+   "learning_rate": 0.1,
+   "min_data_in_leaf": 100,
+   "max_rounds": 500,
+   "early_stopping": "30 rounds on val-A",
+   "train_sample": 5000000,
+   "seed": 2026
+  }
+ },
+ "inference": {
+  "primary_ci": "paired spatial block bootstrap, quadtree level 4, synchronized across months",
+  "B": 10000,
+  "seed": 2026,
+  "sensitivity": [
+   "block level 5",
+   "region bootstrap B=1000 (v1.0)"
+  ],
+  "sesoi_pp": 1.0,
+  "holm_family": 7
+ },
+ "manifest": {
+  "T1_A3_vs_V2": "primary T1",
+  "T2_A3_AUG_FIT_vs_V2": "primary T2",
+  "T2_A3_POOL_FIT_vs_V2": "secondary",
+  "T2_A3_AUG_FULL_vs_V2": "sensitivity",
+  "T2_A3_POOL_FULL_vs_V2": "sensitivity",
+  "T1_A4_vs_V2": "exploratory",
+  "T1_A8_vs_V2": "exploratory",
+  "T1_A4_vs_A3": "exploratory",
+  "T1_A8_vs_A3": "exploratory",
+  "T2_A4_AUG_FIT_vs_V2": "exploratory",
+  "T2_A8_AUG_FIT_vs_V2": "exploratory",
+  "T2_A4_AUG_FIT_vs_A3": "exploratory",
+  "T2_A8_AUG_FIT_vs_A3": "exploratory"
+ },
+ "h1_rule": "intersection-union over T1 and T2-primary; 3x3 matrix of protocol v1.1 section 6.2",
+ "owner_signoff": "Owner delegated all B6 decisions to the agent on 2026-12-13 ('ph\u00e2n t\u00edch r\u1ed3i quy\u1ebft \u0111\u1ecbnh').",
+ "amendments": [
+  "D6: eval_join schema fix after FAILED attempt 1 (no outcomes observed); see reports/hsb/deviations.md"
+ ]
+}

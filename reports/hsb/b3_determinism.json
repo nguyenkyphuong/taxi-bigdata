@@ -1,0 +1,35 @@
+{
+ "run1_checksum": "25035861589543006299337",
+ "run2_checksum": "25035861589543006299337",
+ "identical": true,
+ "run1_stages": {
+  "stage1_base_count_write": 49.42,
+  "stage1_reload_cache": 6.56,
+  "stage2_cube_write": 110.4,
+  "hive_sql_crosscheck": 25.23
+ },
+ "run2_stages": {
+  "stage1_base_count_write": 53.51,
+  "stage1_reload_cache": 6.73,
+  "stage2_cube_write": 121.37,
+  "hive_sql_crosscheck": 24.22
+ },
+ "run2_wall_s": 271.3,
+ "cube_rows_by_source": {
+  "t1_2014-07": 1366536,
+  "t1_2014-06": 1360559,
+  "t1_2014-09": 1410345,
+  "t1_2014-08": 1423717,
+  "t1_2014-05": 1375237,
+  "t2": 2485019,
+  "t2aug": 1423717,
+  "dev_2014-07": 1260119,
+  "dev_2014-09": 1302128,
+  "dev_2014-06": 1256226,
+  "dev_2014-05": 1271806,
+  "dev_2014-08": 1312847,
+  "t1_2014-04": 1290748,
+  "dev_2014-04": 1195517
+ },
+ "base_rows": 7065672
+}

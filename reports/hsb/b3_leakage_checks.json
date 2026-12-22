@@ -1,0 +1,14 @@
+{
+ "task": "B3_leakage",
+ "rows": 92982150,
+ "record_id_duplicated_anywhere": 0,
+ "dgid_same_month_across_train_test": 0,
+ "dgid_same_month_across_fit_validation_or_test": 0,
+ "dgid_train_spanning_months": 0,
+ "dgid_shared_train_04_08_vs_train_09": 0,
+ "acceptance": {
+  "record_id_disjoint_all_pairs": true,
+  "dgid_disjoint_T1": true,
+  "dgid_disjoint_Dev": true
+ }
+}

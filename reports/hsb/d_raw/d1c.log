@@ -1,0 +1,29 @@
+STREAM_JAR /opt/hadoop-3.4.1/share/hadoop/tools/lib/hadoop-streaming-3.4.1.jar
+D_SECTION prepare OK 221.7
+Traceback (most recent call last):
+  File "<string>", line 8, in _bg
+  File "bgjob", line 12, in <module>
+  File "<string>", line 31, in mr_once
+  File "<string>", line 14, in sh
+  File "/content/taxi_bootstrap_v2_candidate/src/_bootstrap_hadoop.py", line 855, in run_cluster_command
+    result = subprocess.run(
+    
+    ...<8 lines>...
+        timeout=timeout
+    )
+  File "/usr/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2156, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1270, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/opt/hadoop-3.4.1/bin/hadoop', 'jar', '/opt/hadoop-3.4.1/share/hadoop/tools/lib/hadoop-streaming-3.4.1.jar', '-D', 'mapreduce.job.reduces=6', '-files', '/content/drive/MyDrive/taxi-bigdata/src/hsb/hsb_d_mr_mapper.py,/content/drive/MyDrive/taxi-bigdata/src/hsb/hsb_d_mr_reducer.py', '-mapper', 'python3 hsb_d_mr_mapper.py', '-combiner', 'python3 hsb_d_mr_reducer.py', '-reducer', 'python3 hsb_d_mr_reducer.py', '-input', '/taxi-bigdata/bench/csv_p25', '-output', '/taxi-bigdata/bench/mr_out_p25']' timed out after 120 seconds
+
+BGJOB_FAILED

@@ -1,0 +1,89 @@
+{
+ "task": "C stage a1 (label-free)",
+ "argv": [
+  "/taxi-bigdata/features/hsb_v1",
+  "file:///content/drive/MyDrive/taxi-bigdata/data/features/task11_v2_32f6340a068f_predictions/payload",
+  "file:///content/drive/MyDrive/taxi-bigdata/models/task11_v2_32f6340a068f_2014_08/payload",
+  "/content/drive/MyDrive/taxi-bigdata/src/models/baseline_v2/regional_lr_core.py",
+  "3d78c1ba68bfbe41f91de4bb7d93f96b0c96e5d0a295f32e6a13efa0c6cea5fa",
+  "/taxi-bigdata/eval/hsb_c_records"
+ ],
+ "per_partition": [
+  {
+   "tier": "T1",
+   "pickup_month": "2014-04",
+   "records": 3236290,
+   "unique": 3236290,
+   "v2_missing": 0,
+   "v2_unknown": 3349,
+   "v2_tie": 0
+  },
+  {
+   "tier": "T1",
+   "pickup_month": "2014-05",
+   "records": 3298592,
+   "unique": 3298592,
+   "v2_missing": 0,
+   "v2_unknown": 3856,
+   "v2_tie": 0
+  },
+  {
+   "tier": "T1",
+   "pickup_month": "2014-06",
+   "records": 3090637,
+   "unique": 3090637,
+   "v2_missing": 0,
+   "v2_unknown": 4008,
+   "v2_tie": 0
+  },
+  {
+   "tier": "T1",
+   "pickup_month": "2014-07",
+   "records": 2963096,
+   "unique": 2963096,
+   "v2_missing": 0,
+   "v2_unknown": 4384,
+   "v2_tie": 0
+  },
+  {
+   "tier": "T1",
+   "pickup_month": "2014-08",
+   "records": 2906615,
+   "unique": 2906615,
+   "v2_missing": 0,
+   "v2_unknown": 4456,
+   "v2_tie": 0
+  },
+  {
+   "tier": "T1",
+   "pickup_month": "2014-09",
+   "records": 3101873,
+   "unique": 3101873,
+   "v2_missing": 0,
+   "v2_unknown": 4330,
+   "v2_tie": 0
+  },
+  {
+   "tier": "T2",
+   "pickup_month": "2014-09",
+   "records": 12397980,
+   "unique": 12397980,
+   "v2_missing": 0,
+   "v2_unknown": 20856,
+   "v2_tie": 0
+  }
+ ],
+ "t2_v2_methods": {
+  "SINGLE_CLASS": 52687,
+  "LR": 12324437,
+  "NO_TRAIN_DATA": 20856
+ },
+ "acceptance": {
+  "one_row_per_record": true,
+  "no_missing_v2": true,
+  "t1_records": 18597103,
+  "t2_records": 12397980,
+  "pass": true
+ },
+ "elapsed_s": 479.9
+}

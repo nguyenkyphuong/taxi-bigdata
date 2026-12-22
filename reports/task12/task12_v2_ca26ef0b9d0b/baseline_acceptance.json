@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "technical_acceptance": "PASS",
+  "exact_paper_replication": "NOT_ESTABLISHED",
+  "baseline_version": "2.0.0",
+  "training_run_id": "task11_v2_32f6340a068f",
+  "evaluation_run_id": "task12_v2_ca26ef0b9d0b",
+  "evaluation_type": "POST_HOC_INTERNAL",
+  "independent_confirmatory_test": false,
+  "training": {
+    "records": 74385047,
+    "regions": 272414,
+    "lr_models": 134374,
+    "fit_failures": 0,
+    "single_class_regions": 138040,
+    "runtime_seconds": 1718.0299214979987
+  },
+  "evaluation": {
+    "test_records": 18597103,
+    "test_regions": 167532,
+    "test_only_regions": 22397,
+    "unknown_records": 24383,
+    "tie_records": 0,
+    "lr_v1_mean_region_accuracy": 0.5811230967274088,
+    "lr_v2_mean_region_accuracy": 0.5963607559325134,
+    "region_accuracy_delta_pp": 1.523765920510456,
+    "pickup_accuracy": 0.9147340851959577,
+    "macro_f1": 0.6276141353550029,
+    "dominant_region_agreement": 0.6694512588766947,
+    "regional_majority_accuracy": 0.5764671586004858,
+    "global_majority_accuracy": 0.40051307194255154,
+    "paper_reported_accuracy": 0.85,
+    "numerical_gap_vs_paper_pp": -25.363924406748662,
+    "uber_recall": 0.09661225593835046,
+    "uber_as_yellow_rate": 0.7870131877473737,
+    "confusion_matrix": [
+      [
+        15616512,
+        422450,
+        34579,
+        9266,
+        0
+      ],
+      [
+        267058,
+        1307384,
+        29062,
+        5027,
+        0
+      ],
+      [
+        712849,
+        95318,
+        87508,
+        10090,
+        0
+      ]
+    ]
+  },
+  "research_findings": {
+    "implementation_pilot": "Native Spark and SciPy predictions agreed on all paired pilot records",
+    "eligibility": "Unsupported minimum support restrictions were relaxed",
+    "split": "Original grouped monthly split preserved",
+    "geography": "Geographic scope affects region accuracy; reported separately without filtering the primary evaluation",
+    "evaluation": "Pickup accuracy and dominant-region agreement are distinct metrics",
+    "paper_equivalence": "Insufficient methodological details for exact equivalence",
+    "remaining_limitation": "Severe class-specific error for Uber; causal contribution of class imbalance requires controlled experimentation"
+  },
+  "evidence": [
+    {
+      "path": "docs/baseline_replication_protocol.md",
+      "sha256": "879291e334d92345a6568c54d88a2667475f50d2c889e7a50432b7dca6e4469f"
+    },
+    {
+      "path": "configs/lr_baseline_config.json",
+      "sha256": "7783814cfd917c2b453c6bb37023dcd8c55dff31601cd17fbbcf2918f3e781e9"
+    },
+    {
+      "path": "reports/task12/task12_6705c6f48121/evaluation_result.json",
+      "sha256": "fa91aa213eda9acc538324c790d8e87d4709ea63e4874ab4b5710d121615d802"
+    },
+    {
+      "path": "docs/baseline_replication_protocol_v2.md",
+      "sha256": "9fcf0dbb14a1e59f582823e3510eb952ed4d258d8d08fee28bd800eeebdd246d"
+    },
+    {
+      "path": "configs/lr_baseline_v2_config.json",
+      "sha256": "e2e05cbce5972267545ffae859d128759988e1fe6211b01f74a0ff1435914787"
+    },
+    {
+      "path": "reports/task11/task11_v2_32f6340a068f/training_manifest.json",
+      "sha256": "81784684f085e885a6cf1de986bab1a3f7fffeceaa87beb5a13c82f6a87db1da"
+    },
+    {
+      "path": "reports/task11/task11_v2_32f6340a068f/prediction_report.json",
+      "sha256": "2f9d7bdecb94cb72260e03e0027305492f5a2280da50c245333bc1c3e11768cd"
+    },
+    {
+      "path": "reports/task12/task12_v2_ca26ef0b9d0b/evaluation_config.json",
+      "sha256": "5ba33781963bf8e7cf62ec7eb8730716926728c1abe43c356c80947aaccecf64"
+    },
+    {
+      "path": "reports/task12/task12_v2_ca26ef0b9d0b/evaluation_result.json",
+      "sha256": "7bc1ddb2e905435e42484a92bf14d1dfe73a58cd60ad500b5419a0cd4656eea1"
+    },
+    {
+      "path": "reports/task12/task12_v2_ca26ef0b9d0b/execution_manifest.json",
+      "sha256": "316121883e48f1d2d3064eb071530d37ae6d6686a25df147cf3f58d6862e2142"
+    },
+    {
+      "path": "logs/baseline_recovery/20261211_080853_061273/e7_sparse_lr_101128_146673/sparse_lr_audit.json",
+      "sha256": "852cb0d30348598a157758e2937f49e4e805db8dded79ab78368d78a686b0df1"
+    }
+  ],
+  "verified_artifacts": [
+    {
+      "path": "data/features/task10",
+      "artifact_fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af"
+    },
+    {
+      "path": "models/task11_v2_32f6340a068f_2014_04",
+      "artifact_fingerprint": "cbd5833db697e307b4edb3baa6d4d93fc5d8b2acce2f9353ef3002e1b1e86f88"
+    },
+    {
+      "path": "models/task11_v2_32f6340a068f_2014_05",
+      "artifact_fingerprint": "1918e928faec711c2d193a22f842cac5b41ea1fbc4d2bba6d54d88381dadf8fe"
+    },
+    {
+      "path": "models/task11_v2_32f6340a068f_2014_06",
+      "artifact_fingerprint": "335ee44cab8167f59624762d22592ec03b536bbb530c353812465be2504ca50e"
+    },
+    {
+      "path": "models/task11_v2_32f6340a068f_2014_07",
+      "artifact_fingerprint": "b4d79914ed277a74b4cd7b2dbc24dc6e6f2e538691983df8f829244db3f1104d"
+    },
+    {
+      "path": "models/task11_v2_32f6340a068f_2014_08",
+      "artifact_fingerprint": "efece4b1519c70604c779a16259bc78c566828010021187c4fd811134c6950db"
+    },
+    {
+      "path": "models/task11_v2_32f6340a068f_2014_09",
+      "artifact_fingerprint": "c1af30f8086fbe750411928fefbe064a81e5fecc23c2b037be0725e54acdb380"
+    },
+    {
+      "path": "data/features/task11_v2_32f6340a068f_predictions",
+      "artifact_fingerprint": "167996d0dd0214bc31e93c18d815f30ece035e63a868339af7a3bcef6f8a4ea5"
+    }
+  ],
+  "original_baseline_preserved": true,
+  "original_split_preserved": true,
+  "further_test_based_tuning_allowed": false,
+  "next_stage": "CONTROLLED_IMPROVEMENT_WITH_TRAIN_ONLY_SELECTION"
+}

@@ -1,0 +1,64 @@
+project:
+  type: default
+  output-dir: _output
+  render:
+    - bao_cao.qmd
+
+lang: vi
+bibliography: references.bib
+csl: csl/ieee.csl
+link-citations: true
+
+number-sections: true
+number-depth: 3
+toc: true
+toc-depth: 3
+lof: true
+lot: true
+
+crossref:
+  chapters: true        # đánh số Hình 3.1, Bảng 4.2 … theo chương
+
+# Quarto chưa có sẵn bản dịch tiếng Việt cho các nhãn → khai báo thủ công
+language:
+  toc-title-document: "Mục lục"
+  abstract-title: "Lời mở đầu"
+  section-title-references: "Tài liệu tham khảo"
+  section-title-appendices: "Phụ lục"
+  crossref-fig-title: "Hình"
+  crossref-tbl-title: "Bảng"
+  crossref-eq-title: "Phương trình"
+  crossref-fig-prefix: "Hình"
+  crossref-tbl-prefix: "Bảng"
+  crossref-eq-prefix: "Phương trình"
+  crossref-sec-prefix: "Mục"
+  crossref-ch-prefix: "Chương"
+  crossref-apx-prefix: "Phụ lục"
+  crossref-lof-title: "Danh mục hình"
+  crossref-lot-title: "Danh mục bảng"
+  callout-note-title: "Ghi chú"
+  callout-warning-title: "Lưu ý"
+
+fig-dpi: 200
+fig-align: center
+execute:
+  echo: false           # không in code trong báo cáo
+  warning: false
+
+format:
+  docx:
+    reference-doc: templates/reference.docx
+    toc-title: "Mục lục"
+    fig-width: 6
+  typst:
+    template-partials: [templates/typst-show.typ]   # trang bìa UIT + Lời mở đầu trước Mục lục
+    papersize: a4
+    margin: {left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm}
+    citeproc: true            # dùng CSL IEEE như bản Word (không dùng bibliography riêng của Typst)
+    mainfont: "Times New Roman"
+    fontsize: 13pt
+    toc-title: "Mục lục"
+  html:
+    embed-resources: true
+    toc-location: left
+    theme: cosmo

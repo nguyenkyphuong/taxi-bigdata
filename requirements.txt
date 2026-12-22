@@ -1,0 +1,10 @@
+# Môi trường đã dùng (Colab, Python 3.12) — xem thêm configs/release_manifest.json và reports/hsb/env_manifest.json
+pyspark==4.0.*        # Spark 4.0.4 chạy trên YARN (Hadoop 3.4.1), dựng bằng notebooks/00_bootstrap_environment.ipynb
+numpy>=2.0
+pandas>=2.2
+pyarrow>=16
+lightgbm              # chỉ cho ablation A8
+matplotlib            # report/scripts/make_figures.py
+geopandas             # bản đồ trong báo cáo
+python-docx           # report/scripts/make_cover.py
+python-pptx           # report/scripts/make_slides.py

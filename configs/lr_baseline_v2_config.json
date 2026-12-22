@@ -1,0 +1,184 @@
+{
+  "config_version": "2.0.0",
+  "status": "LOCKED_FOR_BASELINE",
+  "source_task": "BASELINE_RECOVERY_CELL_12",
+  "source_run_id": "baseline_v2_preparation_103110_617615",
+  "created_at_utc": "2026-12-11T10:32:01.539813+00:00",
+  "research_method": "CORRECTED_REGIONAL_LR",
+  "implementation": {
+    "name": "regional_lr_core",
+    "version": "0.2.0",
+    "sha256": "3d78c1ba68bfbe41f91de4bb7d93f96b0c96e5d0a295f32e6a13efa0c6cea5fa",
+    "reference": "Spark MLlib LogisticRegression",
+    "execution": "SPARK_YARN_GROUPED_PANDAS",
+    "optimizer": "SCIPY_L_BFGS_B_UNBOUNDED"
+  },
+  "input": {
+    "artifact_category": "features",
+    "artifact_id": "task10",
+    "artifact_fingerprint": "f6cb238aec3574cfc806a427e00bd787a42b9c17ca89d6a0934a1a28092871af",
+    "source_run_id": "task10_71fc57cccbcd"
+  },
+  "features": [
+    "pickup_latitude",
+    "pickup_longitude"
+  ],
+  "routing_columns": [
+    "pickup_month",
+    "region_id"
+  ],
+  "label_mapping": {
+    "yellow": 0,
+    "green": 1,
+    "uber": 2
+  },
+  "prediction_states": {
+    "UNKNOWN": -1,
+    "TIE": -2
+  },
+  "training": {
+    "population": "FULL_TRAIN",
+    "split": "train",
+    "subsets": [
+      "fit",
+      "validation"
+    ],
+    "expected_records": 74385047,
+    "expected_regions": 272414,
+    "expected_eligible_models": 134374,
+    "monthly_profile": [
+      {
+        "pickup_month": "2014-04",
+        "train_records": 12956743,
+        "train_regions": 41359,
+        "invalid_records": 0,
+        "eligible_v1": 10679,
+        "eligible_models": 20540,
+        "single_class_regions": 20819,
+        "additional_models": 9861
+      },
+      {
+        "pickup_month": "2014-05",
+        "train_records": 13194157,
+        "train_regions": 44783,
+        "invalid_records": 0,
+        "eligible_v1": 11313,
+        "eligible_models": 22392,
+        "single_class_regions": 22391,
+        "additional_models": 11079
+      },
+      {
+        "pickup_month": "2014-06",
+        "train_records": 12357694,
+        "train_regions": 44491,
+        "invalid_records": 0,
+        "eligible_v1": 11236,
+        "eligible_models": 22151,
+        "single_class_regions": 22340,
+        "additional_models": 10915
+      },
+      {
+        "pickup_month": "2014-07",
+        "train_records": 11860246,
+        "train_regions": 46281,
+        "invalid_records": 0,
+        "eligible_v1": 11452,
+        "eligible_models": 22610,
+        "single_class_regions": 23671,
+        "additional_models": 11158
+      },
+      {
+        "pickup_month": "2014-08",
+        "train_records": 11618227,
+        "train_regions": 47916,
+        "invalid_records": 0,
+        "eligible_v1": 11960,
+        "eligible_models": 23434,
+        "single_class_regions": 24482,
+        "additional_models": 11474
+      },
+      {
+        "pickup_month": "2014-09",
+        "train_records": 12397980,
+        "train_regions": 47584,
+        "invalid_records": 0,
+        "eligible_v1": 12261,
+        "eligible_models": 23247,
+        "single_class_regions": 24337,
+        "additional_models": 10986
+      }
+    ]
+  },
+  "eligibility": {
+    "minimum_support": 2,
+    "minimum_classes": 2,
+    "minimum_records_per_observed_class": 1
+  },
+  "hyperparameters": {
+    "family": "multinomial",
+    "fitIntercept": true,
+    "standardization": true,
+    "standardization_ddof": 1,
+    "center_features": true,
+    "regParam": 0.01,
+    "elasticNetParam": 0.0,
+    "maxIter": 100,
+    "ftol": 1e-12,
+    "gtol": 1e-06,
+    "maxcor": 10,
+    "maxls": 50,
+    "class_weighting": false,
+    "resampling": false
+  },
+  "fallback": {
+    "no_training_data": "UNKNOWN",
+    "single_class": "SINGLE_CLASS",
+    "below_support": "TRAIN_MAJORITY",
+    "insufficient_class_support": "TRAIN_MAJORITY",
+    "fit_failure": "TRAIN_MAJORITY",
+    "majority_tie": "TIE",
+    "exact_probability_tie": "TIE"
+  },
+  "resource_policy": {
+    "runtime_budget_seconds": 14400,
+    "expected_executors": 2,
+    "expected_executor_cores": 2,
+    "expected_concurrent_workers": 4,
+    "blas_threads_per_worker": 1,
+    "disk_reserve_gib": 30
+  },
+  "evaluation": {
+    "test_split": "test",
+    "test_access_during_pilot": false,
+    "primary_metric": "MEAN_MONTHLY_REGION_ACCURACY",
+    "unknown_and_tie_count_as_incorrect": true,
+    "secondary_metrics": [
+      "PICKUP_ACCURACY",
+      "MACRO_F1",
+      "DOMINANT_REGION_AGREEMENT",
+      "REGIONAL_MAJORITY",
+      "PREDICTION_COVERAGE",
+      "NYC_GEOGRAPHIC_SENSITIVITY"
+    ],
+    "primary_scope": "ALL_TEST_REGIONS",
+    "test_previously_observed": true,
+    "independent_confirmatory_test": false
+  },
+  "provenance": {
+    "parent_config_sha256": "7783814cfd917c2b453c6bb37023dcd8c55dff31601cd17fbbcf2918f3e781e9",
+    "parent_core_sha256": "5f558d7e44b59ec34602b4fbb1fd562058c7576342d5bd9b253fcb10aaca97e6",
+    "protocol_sha256": "9fcf0dbb14a1e59f582823e3510eb952ed4d258d8d08fee28bd800eeebdd246d",
+    "training_profile_sha256": "2f4c8c3ac84759dee8395ab22832c31389855d503d08c2328549b5584a93642b",
+    "diagnostic_evidence": {
+      "logs/baseline_recovery/20261211_080853_061273/e1_implementation_085148_826854/implementation_audit.json": "11d8539b82b40e08314705cd902b82ec076b71d9c63f4b4fdfcb87bd52825a96",
+      "logs/baseline_recovery/20261211_080853_061273/e2_hyperparameters_085818_454657/hyperparameter_audit.json": "33048cbeb874854089973fe4cffb8e32c8649b4eb9104a15705ee9f59b7c0919",
+      "logs/baseline_recovery/20261211_080853_061273/e3_split_evaluation_090644_672747/split_evaluation.json": "8cf6f8a19dc3eb0b5512c4899a6bb4c8c955d39372a12b18d99b284bcfe7b194",
+      "logs/baseline_recovery/20261211_080853_061273/e4_evaluation_audit_092124_758941/evaluation_audit.json": "ddb0b80eda83477a4e3ee12a50830a1bcb60926251a4e1f5a7874aaa32dd1adf",
+      "logs/baseline_recovery/20261211_080853_061273/e5_geographic_audit_093110_203018/geographic_audit.json": "6527c08b558c27fe67e5d4e45bbb7eb530bfe11d123455f45f4a0552deb1361a",
+      "logs/baseline_recovery/20261211_080853_061273/e6_label_denominator_094104_610729/label_denominator_audit.json": "748d1ce94bbd7bdec0306b7b472c57345e1de2073986a23e33a168d5825c0ebd",
+      "logs/baseline_recovery/20261211_080853_061273/e7_sparse_lr_101128_146673/sparse_lr_audit.json": "852cb0d30348598a157758e2937f49e4e805db8dded79ab78368d78a686b0df1",
+      "logs/baseline_recovery/20261211_080853_061273/baseline_v2_preparation_103110_617615/training_profile.json": "2f4c8c3ac84759dee8395ab22832c31389855d503d08c2328549b5584a93642b"
+    },
+    "paper_equivalence_verified": false
+  }
+}

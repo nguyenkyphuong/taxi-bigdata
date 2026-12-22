@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "removed_bytecode_files": [
+    {
+      "path": "src/features/__pycache__/grid_labeling.cpython-313.pyc",
+      "bytes": 6569
+    },
+    {
+      "path": "src/models/__pycache__/paper_lr_core.cpython-313.pyc",
+      "bytes": 6577
+    },
+    {
+      "path": "src/models/__pycache__/regional_lr_core.cpython-313.pyc",
+      "bytes": 11343
+    },
+    {
+      "path": "src/models/__pycache__/split_paper_reference.cpython-313.pyc",
+      "bytes": 11938
+    }
+  ],
+  "removed_bytes": 36427,
+  "errors": [],
+  "committed_artifacts_deleted": 0,
+  "research_evidence_deleted": 0
+}

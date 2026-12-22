@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "evaluation_run_id": "task12_v2_ca26ef0b9d0b",
+  "configuration_sha256": "5ba33781963bf8e7cf62ec7eb8730716926728c1abe43c356c80947aaccecf64",
+  "source_sha256": "7376770834824da7f4a76a633914b438ca589767e45c2e24f5878884ae6a7dc5",
+  "prediction_artifact_fingerprint": "167996d0dd0214bc31e93c18d815f30ece035e63a868339af7a3bcef6f8a4ea5",
+  "output_sha256": {
+    "evaluation_result.json": "7bc1ddb2e905435e42484a92bf14d1dfe73a58cd60ad500b5419a0cd4656eea1",
+    "evaluation_runtime.json": "2fa584a0c4d8508e1ad5783d28fa77e4ebb6118757e35e74daaeedbea016f465",
+    "evaluation_spark.log": "51cb279bd00c04c28fc8be6e87637b5a6ceb3a83ce8c6e12e53201672dbc96dc"
+  }
+}

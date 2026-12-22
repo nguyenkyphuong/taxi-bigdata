@@ -1,0 +1,6 @@
+D_SECTION mr_vs_spark OK 2565.1
+D_SECTION data_scaling OK 697.4
+D_SECTION core_scaling ERROR RuntimeError("Command failed: ('spark-submit', '--master', 'local[1]')\n\nError: LinkageError occurred while loading main class org.apache.spark.launcher.Main\n\tjava.lang.UnsupportedClassVersionError: org/apache/spark/launcher/Main has been compiled by a more recent version of the Java Runtim 3.8
+D_SECTION latency OK 39.2
+D_SECTION streaming OK 257.7
+BGJOB_DONE
