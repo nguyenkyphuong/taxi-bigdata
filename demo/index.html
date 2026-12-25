@@ -40,6 +40,7 @@
   .flash { animation: flash .9s ease-out; border-radius:4px; }
   .card.flash { animation-name: flashCard; border-radius:8px; }
   .pill { display:inline-block; white-space:nowrap; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; }
+  path.live { transition: fill .8s; }
 </style>
 </head>
 <body>
@@ -97,7 +98,9 @@ const map = L.map("map", {preferCanvas:true}).setView([40.745, -73.95], 12);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
 const renderer = L.canvas({padding:0.3});
-let regions = null, layer = L.layerGroup().addTo(map), marker = null, circle = null;
+let regions = null, layer = L.layerGroup().addTo(map), marker = null, circle = null, cell = null;
+map.createPane("live").style.zIndex = 450;        // ô đang chọn luôn nằm trên lớp bản đồ tháng 4
+const liveRenderer = L.svg({pane: "live"});
 
 function cellBounds(gi, gj) { return [[(gi-0.5)/1000, (gj-0.5)/1000], [(gi+0.5)/1000, (gj+0.5)/1000]]; }
 
@@ -112,7 +115,7 @@ function legend(mode) {
 function draw() {
   if (!regions) return;
   const mode = document.getElementById("layer").value;
-  layer.clearLayers(); legend(mode);
+  layer.clearLayers(); legend(mode); paintCell();
   const c = Object.fromEntries(regions.columns.map((k,i)=>[k,i]));
   for (const r of regions.rows) {
     let color;
@@ -141,6 +144,16 @@ function pick(lat, lon) {
   return refresh();
 }
 
+// Ô đang chọn: tô theo dự đoán HSB hiện tại, nên đổi màu khi luồng làm đổi nhãn. Ở các lớp khác chỉ vẽ viền.
+function paintCell() {
+  if (!last) return;
+  const hsb = document.getElementById("layer").value === "hsb";
+  if (!cell) cell = L.rectangle(cellBounds(...last.cell), {pane:"live", renderer:liveRenderer, interactive:false,
+                                className:"live", color:"#191919", weight:3}).addTo(map);
+  cell.setBounds(cellBounds(...last.cell));
+  cell.setStyle({fillColor: COL[last.label], fillOpacity: hsb ? 1 : 0});
+}
+
 function flash(el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 
 async function refresh() {
@@ -149,7 +162,7 @@ async function refresh() {
   const p = await (await fetch(`/predict?lat=${lat}&lon=${lon}`)).json();
   const rtt = performance.now() - t;
   if (my !== seq) return;                       // đã chọn điểm khác trong lúc chờ
-  const old = last; last = p;
+  const old = last; last = p; paintCell();
   const changed = old && {support: old.support !== p.support, level: old.backoff_level !== p.backoff_level,
                           probs: old.probs.some((v, i) => Math.abs(v - p.probs[i]) >= 0.0005), label: old.label !== p.label};
   const any = changed && Object.values(changed).some(Boolean);
